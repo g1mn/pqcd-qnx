@@ -1,0 +1,2 @@
+pqcd-sockd started: threads=4 prio=10 socket=/data/pqc/pqcd.sock slots=[0:ML-DSA-65]
+pqcd-sockd stopped

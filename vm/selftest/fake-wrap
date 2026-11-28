@@ -1,0 +1,12 @@
+#!/bin/bash
+# Test double for the server wrapper chain (vm/cycle-selftest.sh links flock, systemd-run, setsid and nice here).
+# Drops each wrapper's options; when the wrapped command is vm/loop.sh, runs the canned round instead.
+case "$(basename "$0")" in
+    flock) shift ;;
+    systemd-run) while [ $# -gt 0 ] && [ "${1#-}" != "$1" ]; do case "$1" in -p) shift 2 ;; *) shift ;; esac; done ;;
+    nice) [ "${1:-}" = -n ] && shift 2 ;;
+esac
+for a in "$@"; do
+    [ "$a" = src/vm/loop.sh ] && exec bash "$FAKE_LOOP" "${@: -1}"
+done
+exec "$@"

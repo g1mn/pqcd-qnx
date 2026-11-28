@@ -1,0 +1,20 @@
+start 2026-11-19T08:32:23Z spec_sha256 1791b8e710733ef10762a0844d06ffdb9e032c7b1fbbbecc9042950f3fb13832
+run 1 direct round 1 start 2026-11-19T08:32:24Z
+run 1 direct round 1 exit 0 2026-11-19T08:33:25Z
+run 2 sockd round 1 start 2026-11-19T08:33:25Z
+run 2 sockd round 1 exit 0 2026-11-19T08:34:26Z
+run 3 devpqc round 1 start 2026-11-19T08:34:26Z
+run 3 devpqc round 1 exit 0 2026-11-19T08:35:27Z
+run 4 devpqc round 2 start 2026-11-19T08:35:27Z
+run 4 devpqc round 2 exit 0 2026-11-19T08:36:28Z
+run 5 sockd round 2 start 2026-11-19T08:36:28Z
+run 5 sockd round 2 exit 0 2026-11-19T08:37:29Z
+run 6 direct round 2 start 2026-11-19T08:37:29Z
+run 6 direct round 2 exit 0 2026-11-19T08:38:30Z
+run 7 direct round 3 start 2026-11-19T08:38:30Z
+run 7 direct round 3 exit 0 2026-11-19T08:39:31Z
+run 8 sockd round 3 start 2026-11-19T08:39:31Z
+run 8 sockd round 3 exit 0 2026-11-19T08:40:32Z
+run 9 devpqc round 3 start 2026-11-19T08:40:32Z
+run 9 devpqc round 3 exit 0 2026-11-19T08:41:33Z
+end 2026-11-19T08:41:33Z runs 9 exit 0

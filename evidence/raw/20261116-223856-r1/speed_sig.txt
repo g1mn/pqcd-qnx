@@ -1,0 +1,33 @@
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+Speed test
+==========
+Started at 2026-11-16 13:40:19
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | CPU cycles: mean          | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-DSA-44                            |            |                |                 |            |                           |           
+keypair                              |      15344 |          3.000 |         195.517 |     24.709 |                    546015 |      68956
+sign                                 |       6501 |          3.000 |         461.526 |    235.179 |                   1289240 |     657027
+verify                               |      32526 |          3.000 |          92.235 |      8.215 |                    257605 |      22906
+ML-DSA-65                            |            |                |                 |            |                           |           
+keypair                              |      10817 |          3.000 |         277.346 |     29.540 |                    774602 |      82500
+sign                                 |       4462 |          3.002 |         672.715 |    382.608 |                   1879223 |    1068967
+verify                               |      19985 |          3.000 |         150.119 |     38.570 |                    419331 |     107742
+ML-DSA-87                            |            |                |                 |            |                           |           
+keypair                              |       8707 |          3.000 |         344.564 |     38.050 |                    962424 |     106254
+sign                                 |       3747 |          3.000 |         800.746 |    383.026 |                   2236979 |    1070140
+verify                               |      12322 |          3.000 |         243.486 |     13.372 |                    680085 |      37374
+Ended at 2026-11-16 13:40:46
+# exit=0

@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQC diagnostic authentication on QNX</title>
+<style>
+:root {
+  --bg: #0b0f17;
+  --card-bg: #141b26;
+  --card-border: #232f42;
+  --card-border-focus: #3b82f6;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --btn-bg: #1e293b;
+  --btn-border: #334155;
+  --btn-hover: #2d3b4f;
+  --btn-active-bg: #38bdf8;
+  --btn-active-fg: #0b0f17;
+  --p2-line: #ef4444;
+  --cfg-direct: #38bdf8;
+  --cfg-sockd: #f97316;
+  --cfg-devpqc: #10b981;
+  --badge-sample-bg: #d97706;
+  --badge-sample-fg: #ffffff;
+  --watermark: #64748b;
+  --status-pass-bg: rgba(16, 185, 129, 0.2);
+  --status-pass-fg: #34d399;
+  --status-fail-bg: rgba(239, 68, 68, 0.2);
+  --status-fail-fg: #f87171;
+  --status-warn-bg: rgba(245, 158, 11, 0.2);
+  --status-warn-fg: #fbbf24;
+  --table-stripe: #0f1520;
+  --axis: #475569;
+  --grid: #1e293b;
+  --point-78: #fbbf24;
+}
+
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: #cbd5e1;
+  --card-border-focus: #2563eb;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --btn-bg: #f1f5f9;
+  --btn-border: #cbd5e1;
+  --btn-hover: #e2e8f0;
+  --btn-active-bg: #0284c7;
+  --btn-active-fg: #ffffff;
+  --p2-line: #dc2626;
+  --cfg-direct: #0284c7;
+  --cfg-sockd: #ea580c;
+  --cfg-devpqc: #059669;
+  --badge-sample-bg: #d97706;
+  --badge-sample-fg: #ffffff;
+  --watermark: #94a3b8;
+  --status-pass-bg: #d1fae5;
+  --status-pass-fg: #047857;
+  --status-fail-bg: #fee2e2;
+  --status-fail-fg: #b91c1c;
+  --status-warn-bg: #fef3c7;
+  --status-warn-fg: #b45309;
+  --table-stripe: #f8fafc;
+  --axis: #94a3b8;
+  --grid: #e2e8f0;
+  --point-78: #d97706;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  width: 100%;
+}
+
+:lang(ko), :lang(ja), :lang(zh-Hans), :lang(zh-Hant) {
+  word-break: keep-all;
+}
+
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.alert-banner {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-error {
+  background-color: var(--status-fail-bg);
+  color: var(--status-fail-fg);
+  border: 1px solid var(--status-fail-fg);
+}
+
+.alert-info {
+  background-color: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid var(--card-border);
+}
+
+.dashboard-header {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.badge-sample {
+  display: inline-block;
+  background-color: var(--badge-sample-bg);
+  color: var(--badge-sample-fg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sample-tag {
+  color: var(--badge-sample-bg);
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+select, button {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--btn-border);
+  background-color: var(--btn-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+select:hover, button:hover {
+  background-color: var(--btn-hover);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #0b0f17;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+.btn-active {
+  background-color: var(--btn-active-bg);
+  color: var(--btn-active-fg);
+  border-color: var(--btn-active-bg);
+  font-weight: 600;
+}
+
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.drop-zone {
+  border: 2px dashed var(--card-border);
+  border-radius: 6px;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drop-zone.dragover {
+  border-color: var(--accent);
+  background-color: var(--btn-bg);
+}
+
+.dashboard-section {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-header-flex h2 {
+  margin: 0;
+}
+
+.chart-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-icon {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-circle {
+  border-radius: 50%;
+}
+
+.legend-triangle {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 11px solid currentColor;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.data-table th, .data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.data-table th {
+  background-color: var(--card-bg);
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--table-stripe);
+}
+
+.num-cell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-pass {
+  background-color: var(--status-pass-bg);
+  color: var(--status-pass-fg);
+}
+
+.status-fail {
+  background-color: var(--status-fail-bg);
+  color: var(--status-fail-fg);
+}
+
+.status-warn {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn-fg);
+}
+
+.configs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 16px;
+}
+
+.config-card {
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg);
+}
+
+.config-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 8px;
+}
+
+.config-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.metric-val {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.target-side-box {
+  margin-top: 4px;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.target-side-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.svg-container {
+  width: 100%;
+}
+
+.svg-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.histograms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 16px;
+}
+
+.hist-card {
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 14px;
+  background-color: var(--bg);
+}
+
+.hist-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.watermark {
+  font-size: 72px;
+  font-weight: 900;
+  fill: var(--watermark);
+  opacity: 0.12;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+  <div id="error-banner" class="alert-banner alert-error" style="display:none;" role="alert"></div>
+  <div id="live-banner" class="alert-banner alert-info" style="display:none;" role="status"></div>
+
+  <header class="dashboard-header">
+    <div class="header-top">
+      <div class="header-title-group">
+        <h1 id="app-title">PQC diagnostic authentication on QNX</h1>
+        <div id="sample-badge" class="badge-sample" style="display:none;"></div>
+      </div>
+      <div class="header-controls">
+        <select id="lang-select" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+          <option value="ja">日本語</option>
+          <option value="zh-Hans">简体中文</option>
+          <option value="zh-Hant">繁體中文</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="vi">Tiếng Việt</option>
+        </select>
+        <button id="theme-btn" type="button" class="btn btn-secondary"></button>
+        <button id="file-btn" type="button" class="btn btn-primary"></button>
+        <input type="file" id="file-input" accept=".json,application/json" style="display:none;">
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span id="lbl-source"></span>: <strong id="val-source"></strong></div>
+      <div class="meta-item"><span id="lbl-generated"></span>: <span id="val-generated" class="num-cell"></span></div>
+    </div>
+    <div id="drop-zone" class="drop-zone">
+      <span id="lbl-drop-hint"></span>
+    </div>
+  </header>
+
+  <section class="dashboard-section" aria-labelledby="auth-heading">
+    <h2 id="auth-heading"></h2>
+    <div class="table-container">
+      <table id="auth-table" class="data-table">
+        <thead>
+          <tr>
+            <th id="th-auth-cfg"></th>
+            <th id="th-auth-case"></th>
+            <th id="th-auth-exp"></th>
+            <th id="th-auth-got"></th>
+            <th id="th-auth-status"></th>
+            <th id="th-auth-meaning"></th>
+            <th id="th-auth-latency"></th>
+          </tr>
+        </thead>
+        <tbody id="auth-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="ota-heading">
+    <h2 id="ota-heading"></h2>
+    <div class="table-container">
+      <table id="ota-table" class="data-table">
+        <thead>
+          <tr>
+            <th id="th-ota-cfg"></th>
+            <th id="th-ota-name"></th>
+            <th id="th-ota-result"></th>
+            <th id="th-ota-reason"></th>
+            <th id="th-ota-count"></th>
+            <th id="th-ota-verify"></th>
+            <th id="th-ota-total"></th>
+          </tr>
+        </thead>
+        <tbody id="ota-tbody"></tbody>
+      </table>
+      <p id="ota-note" style="display: none; margin: 8px 0 0; color: var(--text-muted); font-size: 0.85rem;"></p>
+    </div>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="cards-heading">
+    <h2 id="cards-heading"></h2>
+    <div id="configs-grid" class="configs-grid"></div>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="latency-heading">
+    <div class="section-header-flex">
+      <h2 id="latency-heading"></h2>
+      <div class="chart-controls">
+        <button id="btn-scale-linear" type="button" class="btn btn-sm btn-active"></button>
+        <button id="btn-scale-log" type="button" class="btn btn-sm"></button>
+      </div>
+    </div>
+    <div class="chart-legend" id="chart-legend"></div>
+    <div id="latency-chart-container" class="svg-container"></div>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="hist-heading">
+    <h2 id="hist-heading"></h2>
+    <div id="histograms-grid" class="histograms-grid"></div>
+  </section>
+
+  <section class="dashboard-section" aria-labelledby="table-heading">
+    <h2 id="table-heading"></h2>
+    <div class="table-container">
+      <table id="summary-table" class="data-table">
+        <thead>
+          <tr>
+            <th id="th-sum-cfg"></th>
+            <th id="th-sum-req"></th>
+            <th id="th-sum-p2"></th>
+            <th id="th-sum-p2pct"></th>
+            <th id="th-sum-78"></th>
+            <th id="th-sum-p2star"></th>
+            <th id="th-sum-neg"></th>
+            <th id="th-sum-err"></th>
+            <th id="th-sum-p50"></th>
+            <th id="th-sum-p99"></th>
+            <th id="th-sum-max"></th>
+            <th id="th-sum-treq"></th>
+            <th id="th-sum-tp50"></th>
+            <th id="th-sum-tp99"></th>
+            <th id="th-sum-tmax"></th>
+            <th id="th-sum-tpend"></th>
+          </tr>
+        </thead>
+        <tbody id="summary-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- A copy of this page with a summary.json pasted in here shows that data instead of the sample (submission/img-src/render.py). -->
+<script type="application/json" id="embedded-summary"></script>
+<script type="application/json" id="i18n">
+{
+  "en": {
+    "app_title": "PQC diagnostic authentication on QNX",
+    "sample_badge": "SAMPLE DATA, not measured",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "Dark Theme",
+    "theme_light": "Light Theme",
+    "data_source": "Data Source",
+    "source_sample": "Built-in synthetic sample",
+    "generated_utc": "Generated UTC",
+    "load_file_btn": "Load JSON File",
+    "drop_file_hint": "Drop summary.json here or click to select",
+    "live_status_active": "Live updates active",
+    "live_status_error": "Live update failed",
+    "err_invalid_schema": "Invalid schema: expected qnx-pqc-bench/1",
+    "err_live_rejected": "Live path rejected: must be a safe relative path without colons, leading slash, or parent directory traversal",
+    "err_fetch_failed": "Failed to fetch live data",
+    "err_parse_failed": "Failed to parse JSON file",
+    "auth_events_title": "Diagnostic Authentication Events",
+    "ota_events_title": "OTA Bundle Verification Events",
+    "configs_summary_title": "Configuration Performance Cards",
+    "latency_chart_title": "Request Latency Series",
+    "histograms_title": "Latency Distribution Histograms",
+    "data_table_title": "Benchmark Numerical Data Table",
+    "col_config": "Configuration",
+    "col_case": "Test Case",
+    "col_expected": "Expected",
+    "col_got": "Received",
+    "col_status": "Status",
+    "col_nrc_meaning": "NRC Meaning",
+    "col_latency": "Latency",
+    "col_result": "Result",
+    "col_reason": "Reason",
+    "col_payload": "Payload",
+    "col_verify_time": "Verify Time",
+    "col_total_time": "Total Time",
+    "col_requests": "Requests",
+    "col_within_p2": "Within 50 ms",
+    "col_within_p2_pct": "Within 50 ms (%)",
+    "col_needed_0x78": "Needed 0x78",
+    "col_p2star_exceeded": "P2* Exceeded",
+    "col_negative": "Negative",
+    "col_errors": "Errors",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "Max",
+    "col_target_requests": "Target Requests",
+    "col_target_p50": "Target p50",
+    "col_target_p99": "Target p99",
+    "col_target_max": "Target Max",
+    "col_target_pending_sent": "Target Pending Sent",
+    "card_target_side": "Target-side (ECU)",
+    "card_client_side": "Host Tester",
+    "scale_linear": "Linear Scale",
+    "scale_log": "Log Scale",
+    "pass": "PASS",
+    "fail": "FAIL",
+    "na": "n/a",
+    "overflow": "Overflow",
+    "seq_axis": "Request Sequence (seq)",
+    "latency_axis": "Final Latency (ms)",
+    "count_axis": "Count",
+    "legend_0x78": "Received 0x78",
+    "legend_null": "No final response (marked at top edge)",
+    "nrc_0x24": "Request sequence error (0x24)",
+    "nrc_0x34": "Authentication required (0x34)",
+    "nrc_0x50": "Certificate validity period expired or not yet valid (0x50)",
+    "nrc_0x51": "Certificate signature verification failed (0x51)",
+    "nrc_0x52": "Certificate issuer chain of trust invalid (0x52)",
+    "nrc_0x53": "Certificate algorithm type invalid (0x53)",
+    "nrc_0x54": "Certificate DER format invalid (0x54)",
+    "nrc_0x55": "Certificate content or key length invalid (0x55)",
+    "nrc_0x58": "Proof of ownership verification failed (0x58)",
+    "nrc_0x78": "Response pending (0x78)",
+    "positive_meaning": "Authentication succeeded (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "Verification successful (ok)",
+    "ota_reason_signature": "Signature verification failed (signature)",
+    "ota_reason_digest": "Payload digest mismatch (digest)",
+    "ota_reason_size": "Payload size mismatch (size)",
+    "ota_reason_manifest": "Manifest format invalid (manifest)",
+    "ota_reason_io": "File I/O error (io)",
+    "ota_reason_backend": "PQC service backend error (backend)",
+    "col_count": "Passes",
+    "ota_note": "Grouped per result and reason: median time, maximum in parentheses."
+  },
+  "ko": {
+    "app_title": "QNX PQC 진단 인증",
+    "sample_badge": "SAMPLE 견본 데이터, 측정값 아님",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "다크 테마",
+    "theme_light": "라이트 테마",
+    "data_source": "데이터 출처",
+    "source_sample": "내장 합성 견본",
+    "generated_utc": "생성 시각(UTC)",
+    "load_file_btn": "JSON 파일 불러오기",
+    "drop_file_hint": "여기에 summary.json을 끌어다 놓거나 클릭하여 선택",
+    "live_status_active": "실시간 갱신 활성",
+    "live_status_error": "실시간 갱신 실패",
+    "err_invalid_schema": "잘못된 스키마: qnx-pqc-bench/1 필요",
+    "err_live_rejected": "실시간 경로 거부됨: 콜론, 시작 슬래시, 상위 디렉터리 이동이 없는 안전한 상대 경로여야 합니다",
+    "err_fetch_failed": "실시간 데이터 가져오기 실패",
+    "err_parse_failed": "JSON 파일 파싱 실패",
+    "auth_events_title": "진단 인증 사건 기록",
+    "ota_events_title": "OTA 묶음 검증 사건 기록",
+    "configs_summary_title": "구성별 성능 카드",
+    "latency_chart_title": "요청 지연시간 추이",
+    "histograms_title": "지연시간 분포 히스토그램",
+    "data_table_title": "측정 수치 종합 표",
+    "col_config": "구성",
+    "col_case": "시험 사례",
+    "col_expected": "기대 응답",
+    "col_got": "실제 수신",
+    "col_status": "상태",
+    "col_nrc_meaning": "NRC 의미",
+    "col_latency": "지연시간",
+    "col_result": "결과",
+    "col_reason": "원인",
+    "col_payload": "페이로드",
+    "col_verify_time": "검증 시간",
+    "col_total_time": "전체 시간",
+    "col_requests": "요청 수",
+    "col_within_p2": "50 ms 이내 완료",
+    "col_within_p2_pct": "50 ms 이내 비율(%)",
+    "col_needed_0x78": "0x78 수신",
+    "col_p2star_exceeded": "P2* 초과",
+    "col_negative": "부정 응답",
+    "col_errors": "오류",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "최대값",
+    "col_target_requests": "대상측 요청 수",
+    "col_target_p50": "대상측 p50",
+    "col_target_p99": "대상측 p99",
+    "col_target_max": "대상측 최대값",
+    "col_target_pending_sent": "대상측 0x78 전송",
+    "card_target_side": "대상 시스템(ECU)",
+    "card_client_side": "호스트 테스터",
+    "scale_linear": "선형 축",
+    "scale_log": "로그 축",
+    "pass": "성공",
+    "fail": "실패",
+    "na": "없음",
+    "overflow": "초과(Overflow)",
+    "seq_axis": "요청 순번(seq)",
+    "latency_axis": "최종 지연시간(ms)",
+    "count_axis": "빈도수",
+    "legend_0x78": "0x78 응답 수신",
+    "legend_null": "최종 응답 없음(상단 가장자리에 x 표시)",
+    "nrc_0x24": "요청 순서 오류 (0x24)",
+    "nrc_0x34": "인증 필요 (0x34)",
+    "nrc_0x50": "인증서 유효기간 만료 또는 시작 전 (0x50)",
+    "nrc_0x51": "인증서 서명 검증 실패 (0x51)",
+    "nrc_0x52": "인증서 발급자 신뢰 체인 오류 (0x52)",
+    "nrc_0x53": "인증서 알고리즘 유형 오류 (0x53)",
+    "nrc_0x54": "인증서 DER 포맷 오류 (0x54)",
+    "nrc_0x55": "인증서 내용 또는 키 길이 불일치 (0x55)",
+    "nrc_0x58": "소유권 증명 검증 실패 (0x58)",
+    "nrc_0x78": "응답 대기 중 (0x78)",
+    "positive_meaning": "인증 성공 (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "검증 성공 (ok)",
+    "ota_reason_signature": "서명 검증 실패 (signature)",
+    "ota_reason_digest": "다이제스트 불일치 (digest)",
+    "ota_reason_size": "크기 불일치 (size)",
+    "ota_reason_manifest": "매니페스트 포맷 오류 (manifest)",
+    "ota_reason_io": "파일 I/O 오류 (io)",
+    "ota_reason_backend": "PQC 서비스 백엔드 오류 (backend)",
+    "col_count": "처리 횟수",
+    "ota_note": "결과와 이유별로 묶었습니다: 중앙값, 괄호 안은 최댓값."
+  },
+  "ja": {
+    "app_title": "QNXにおけるPQC診断認証",
+    "sample_badge": "SAMPLE サンプルデータ、実測値ではありません",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "ダークテーマ",
+    "theme_light": "ライトテーマ",
+    "data_source": "データソース",
+    "source_sample": "組み込み合成サンプル",
+    "generated_utc": "生成日時(UTC)",
+    "load_file_btn": "JSONファイルの読み込み",
+    "drop_file_hint": "ここにsummary.jsonをドロップするかクリックして選択",
+    "live_status_active": "リアルタイム更新有効",
+    "live_status_error": "リアルタイム更新失敗",
+    "err_invalid_schema": "無効なスキーマ: qnx-pqc-bench/1 が必要です",
+    "err_live_rejected": "ライブパス拒否: コロン、先頭スラッシュ、上位移動のない安全な相対パスである必要があります",
+    "err_fetch_failed": "ライブデータの取得に失敗しました",
+    "err_parse_failed": "JSONファイルの解析に失敗しました",
+    "auth_events_title": "診断認証イベント記録",
+    "ota_events_title": "OTAバンドル検証イベント記録",
+    "configs_summary_title": "構成別パフォーマンスカード",
+    "latency_chart_title": "リクエスト遅延時間の推移",
+    "histograms_title": "遅延分布ヒストグラム",
+    "data_table_title": "測定数値データ一覧表",
+    "col_config": "構成",
+    "col_case": "テストケース",
+    "col_expected": "期待値",
+    "col_got": "受信値",
+    "col_status": "状態",
+    "col_nrc_meaning": "NRCの意味",
+    "col_latency": "遅延時間",
+    "col_result": "結果",
+    "col_reason": "要因",
+    "col_payload": "ペイロード",
+    "col_verify_time": "検証時間",
+    "col_total_time": "総処理時間",
+    "col_requests": "リクエスト数",
+    "col_within_p2": "50 ms以内完了",
+    "col_within_p2_pct": "50 ms以内率(%)",
+    "col_needed_0x78": "0x78受信",
+    "col_p2star_exceeded": "P2*超過",
+    "col_negative": "否定応答",
+    "col_errors": "エラー",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "最大値",
+    "col_target_requests": "ターゲット側リクエスト数",
+    "col_target_p50": "ターゲット側p50",
+    "col_target_p99": "ターゲット側p99",
+    "col_target_max": "ターゲット側最大値",
+    "col_target_pending_sent": "ターゲット側0x78送信数",
+    "card_target_side": "ターゲット側(ECU)",
+    "card_client_side": "ホストテスター",
+    "scale_linear": "線形スケール",
+    "scale_log": "対数スケール",
+    "pass": "合格",
+    "fail": "不合格",
+    "na": "なし",
+    "overflow": "オーバーフロー",
+    "seq_axis": "リクエスト番号(seq)",
+    "latency_axis": "最終遅延(ms)",
+    "count_axis": "度数",
+    "legend_0x78": "0x78を受信",
+    "legend_null": "最終応答なし(上端にx表示)",
+    "nrc_0x24": "リクエスト順序エラー (0x24)",
+    "nrc_0x34": "認証が必要です (0x34)",
+    "nrc_0x50": "証明書の有効期間外または期限切れ (0x50)",
+    "nrc_0x51": "証明書署名検証エラー (0x51)",
+    "nrc_0x52": "証明書発行者信頼チェーン不一致 (0x52)",
+    "nrc_0x53": "証明書アルゴリズム種別不正 (0x53)",
+    "nrc_0x54": "証明書DERフォーマットエラー (0x54)",
+    "nrc_0x55": "証明書内容または鍵長不整合 (0x55)",
+    "nrc_0x58": "所有権証明検証エラー (0x58)",
+    "nrc_0x78": "応答処理中 (0x78)",
+    "positive_meaning": "認証成功 (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "検証成功 (ok)",
+    "ota_reason_signature": "署名検証エラー (signature)",
+    "ota_reason_digest": "ダイジェスト不一致 (digest)",
+    "ota_reason_size": "サイズ不一致 (size)",
+    "ota_reason_manifest": "マニフェスト形式不正 (manifest)",
+    "ota_reason_io": "ファイルI/Oエラー (io)",
+    "ota_reason_backend": "PQCサービスバックエンドエラー (backend)",
+    "col_count": "処理回数",
+    "ota_note": "結果と理由ごとに集計: 中央値、括弧内は最大値。"
+  },
+  "zh-Hans": {
+    "app_title": "QNX上的PQC诊断认证",
+    "sample_badge": "SAMPLE 示例数据，非实测",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "深色主题",
+    "theme_light": "浅色主题",
+    "data_source": "数据来源",
+    "source_sample": "内置合成样本",
+    "generated_utc": "生成时间(UTC)",
+    "load_file_btn": "加载JSON文件",
+    "drop_file_hint": "拖拽summary.json到此处或点击选择",
+    "live_status_active": "实时更新已激活",
+    "live_status_error": "实时更新失败",
+    "err_invalid_schema": "无效架构: 需要 qnx-pqc-bench/1",
+    "err_live_rejected": "实时路径被拒绝: 必须是不含冒号、起始斜杠或上级目录跳转的安全相对路径",
+    "err_fetch_failed": "获取实时数据失败",
+    "err_parse_failed": "解析JSON文件失败",
+    "auth_events_title": "诊断认证事件记录",
+    "ota_events_title": "OTA包验证事件记录",
+    "configs_summary_title": "各配置性能卡片",
+    "latency_chart_title": "请求延迟时序图",
+    "histograms_title": "延迟分布直方图",
+    "data_table_title": "基准测试数值汇总表",
+    "col_config": "配置",
+    "col_case": "测试用例",
+    "col_expected": "预期值",
+    "col_got": "实际接收",
+    "col_status": "状态",
+    "col_nrc_meaning": "NRC含义",
+    "col_latency": "延迟时间",
+    "col_result": "结果",
+    "col_reason": "原因",
+    "col_payload": "载荷",
+    "col_verify_time": "验证时间",
+    "col_total_time": "总耗时",
+    "col_requests": "请求数",
+    "col_within_p2": "50 ms以内完成",
+    "col_within_p2_pct": "50 ms以内比例(%)",
+    "col_needed_0x78": "收到0x78",
+    "col_p2star_exceeded": "P2*超时",
+    "col_negative": "否定响应",
+    "col_errors": "错误",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "最大值",
+    "col_target_requests": "目标端请求数",
+    "col_target_p50": "目标端p50",
+    "col_target_p99": "目标端p99",
+    "col_target_max": "目标端最大值",
+    "col_target_pending_sent": "目标端0x78发送数",
+    "card_target_side": "目标系统(ECU)",
+    "card_client_side": "主机测试端",
+    "scale_linear": "线性刻度",
+    "scale_log": "对数刻度",
+    "pass": "通过",
+    "fail": "未通过",
+    "na": "无",
+    "overflow": "溢出(Overflow)",
+    "seq_axis": "请求序号(seq)",
+    "latency_axis": "最终延迟(ms)",
+    "count_axis": "频次",
+    "legend_0x78": "收到0x78响应",
+    "legend_null": "无最终响应(在顶部标记x)",
+    "nrc_0x24": "请求序列错误 (0x24)",
+    "nrc_0x34": "需要身份认证 (0x34)",
+    "nrc_0x50": "证书不在有效期内或已过期 (0x50)",
+    "nrc_0x51": "证书签名验证失败 (0x51)",
+    "nrc_0x52": "证书颁发者信任链无效 (0x52)",
+    "nrc_0x53": "证书算法类型不支持 (0x53)",
+    "nrc_0x54": "证书DER格式错误 (0x54)",
+    "nrc_0x55": "证书内容或公钥长度不匹配 (0x55)",
+    "nrc_0x58": "所有权证明验证失败 (0x58)",
+    "nrc_0x78": "响应处理中 (0x78)",
+    "positive_meaning": "认证成功 (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "验证成功 (ok)",
+    "ota_reason_signature": "签名验证失败 (signature)",
+    "ota_reason_digest": "摘要不匹配 (digest)",
+    "ota_reason_size": "文件大小不匹配 (size)",
+    "ota_reason_manifest": "清单格式错误 (manifest)",
+    "ota_reason_io": "文件I/O错误 (io)",
+    "ota_reason_backend": "PQC服务后端错误 (backend)",
+    "col_count": "处理次数",
+    "ota_note": "按结果和原因分组：中位数，括号内为最大值。"
+  },
+  "zh-Hant": {
+    "app_title": "QNX上的PQC診斷認證",
+    "sample_badge": "SAMPLE 範例資料，非實測",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "深色主題",
+    "theme_light": "淺色主題",
+    "data_source": "資料來源",
+    "source_sample": "內建合成樣本",
+    "generated_utc": "產生時間(UTC)",
+    "load_file_btn": "載入JSON檔案",
+    "drop_file_hint": "拖放summary.json至此或點擊選取",
+    "live_status_active": "即時更新已啟用",
+    "live_status_error": "即時更新失敗",
+    "err_invalid_schema": "無效架構: 需要 qnx-pqc-bench/1",
+    "err_live_rejected": "即時路徑被拒絕: 必須是不含冒號、起始斜線或上層目錄跳轉的安全相對路徑",
+    "err_fetch_failed": "獲取即時資料失敗",
+    "err_parse_failed": "解析JSON檔案失敗",
+    "auth_events_title": "診斷認證事件記錄",
+    "ota_events_title": "OTA包驗證事件記錄",
+    "configs_summary_title": "各配置效能卡片",
+    "latency_chart_title": "請求延遲時序圖",
+    "histograms_title": "延遲分佈直方圖",
+    "data_table_title": "基準測試數值彙總表",
+    "col_config": "配置",
+    "col_case": "測試案例",
+    "col_expected": "預期值",
+    "col_got": "實際接收",
+    "col_status": "狀態",
+    "col_nrc_meaning": "NRC含義",
+    "col_latency": "延遲時間",
+    "col_result": "結果",
+    "col_reason": "原因",
+    "col_payload": "負載",
+    "col_verify_time": "驗證時間",
+    "col_total_time": "總耗時",
+    "col_requests": "請求數",
+    "col_within_p2": "50 ms以內完成",
+    "col_within_p2_pct": "50 ms以內比例(%)",
+    "col_needed_0x78": "收到0x78",
+    "col_p2star_exceeded": "P2*超時",
+    "col_negative": "否定回應",
+    "col_errors": "錯誤",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "最大值",
+    "col_target_requests": "目標端請求數",
+    "col_target_p50": "目標端p50",
+    "col_target_p99": "目標端p99",
+    "col_target_max": "目標端最大值",
+    "col_target_pending_sent": "目標端0x78發送數",
+    "card_target_side": "目標系統(ECU)",
+    "card_client_side": "主機測試端",
+    "scale_linear": "線性刻度",
+    "scale_log": "對數刻度",
+    "pass": "通過",
+    "fail": "未通過",
+    "na": "無",
+    "overflow": "溢位(Overflow)",
+    "seq_axis": "請求序號(seq)",
+    "latency_axis": "最終延遲(ms)",
+    "count_axis": "頻次",
+    "legend_0x78": "收到0x78回應",
+    "legend_null": "無最終回應(於頂部標記x)",
+    "nrc_0x24": "請求序列錯誤 (0x24)",
+    "nrc_0x34": "需要身份認證 (0x34)",
+    "nrc_0x50": "憑證不在有效期間內或已過期 (0x50)",
+    "nrc_0x51": "憑證簽章驗證失敗 (0x51)",
+    "nrc_0x52": "憑證簽發者信任鏈無效 (0x52)",
+    "nrc_0x53": "憑證演算法類型不支援 (0x53)",
+    "nrc_0x54": "憑證DER格式錯誤 (0x54)",
+    "nrc_0x55": "憑證內容或公鑰長度不匹配 (0x55)",
+    "nrc_0x58": "所有權證明驗證失敗 (0x58)",
+    "nrc_0x78": "回應處理中 (0x78)",
+    "positive_meaning": "認證成功 (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "驗證成功 (ok)",
+    "ota_reason_signature": "簽章驗證失敗 (signature)",
+    "ota_reason_digest": "摘要不符合 (digest)",
+    "ota_reason_size": "檔案大小不符合 (size)",
+    "ota_reason_manifest": "清單格式錯誤 (manifest)",
+    "ota_reason_io": "檔案I/O錯誤 (io)",
+    "ota_reason_backend": "PQC服務後端錯誤 (backend)",
+    "col_count": "處理次數",
+    "ota_note": "依結果與原因分組：中位數，括號內為最大值。"
+  },
+  "es": {
+    "app_title": "Autenticación de diagnóstico PQC en QNX",
+    "sample_badge": "SAMPLE: datos de ejemplo, no medidos",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "Tema oscuro",
+    "theme_light": "Tema claro",
+    "data_source": "Fuente de datos",
+    "source_sample": "Muestra sintética integrada",
+    "generated_utc": "Generado UTC",
+    "load_file_btn": "Cargar archivo JSON",
+    "drop_file_hint": "Arrastre summary.json aquí o haga clic para seleccionar",
+    "live_status_active": "Actualizaciones en vivo activas",
+    "live_status_error": "Error en actualización en vivo",
+    "err_invalid_schema": "Esquema no válido: se esperaba qnx-pqc-bench/1",
+    "err_live_rejected": "Ruta en vivo rechazada: debe ser una ruta relativa segura sin dos puntos, barra inicial ni retroceso de directorio",
+    "err_fetch_failed": "Error al obtener datos en vivo",
+    "err_parse_failed": "Error al analizar el archivo JSON",
+    "auth_events_title": "Eventos de autenticación de diagnóstico",
+    "ota_events_title": "Eventos de verificación de paquetes OTA",
+    "configs_summary_title": "Tarjetas de rendimiento por configuración",
+    "latency_chart_title": "Serie de latencia de solicitudes",
+    "histograms_title": "Histogramas de distribución de latencia",
+    "data_table_title": "Tabla numérica de pruebas comparativas",
+    "col_config": "Configuración",
+    "col_case": "Caso de prueba",
+    "col_expected": "Esperado",
+    "col_got": "Recibido",
+    "col_status": "Estado",
+    "col_nrc_meaning": "Significado NRC",
+    "col_latency": "Latencia",
+    "col_result": "Resultado",
+    "col_reason": "Motivo",
+    "col_payload": "Carga útil",
+    "col_verify_time": "Tiempo de verificación",
+    "col_total_time": "Tiempo total",
+    "col_requests": "Solicitudes",
+    "col_within_p2": "Dentro de 50 ms",
+    "col_within_p2_pct": "Dentro de 50 ms (%)",
+    "col_needed_0x78": "Necesitó 0x78",
+    "col_p2star_exceeded": "P2* excedido",
+    "col_negative": "Negativo",
+    "col_errors": "Errores",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "Máx",
+    "col_target_requests": "Solicitudes objetivo",
+    "col_target_p50": "p50 objetivo",
+    "col_target_p99": "p99 objetivo",
+    "col_target_max": "Máx objetivo",
+    "col_target_pending_sent": "0x78 enviados por objetivo",
+    "card_target_side": "Lado del objetivo (ECU)",
+    "card_client_side": "Probador anfitrión",
+    "scale_linear": "Escala lineal",
+    "scale_log": "Escala logarítmica",
+    "pass": "APROBADO",
+    "fail": "REPROBADO",
+    "na": "n/d",
+    "overflow": "Desbordamiento",
+    "seq_axis": "Secuencia de solicitudes (seq)",
+    "latency_axis": "Latencia final (ms)",
+    "count_axis": "Recuento",
+    "legend_0x78": "Recibió 0x78",
+    "legend_null": "Sin respuesta final (marcado con x arriba)",
+    "nrc_0x24": "Error de secuencia de solicitud (0x24)",
+    "nrc_0x34": "Autenticación requerida (0x34)",
+    "nrc_0x50": "Período de validez del certificado expirado o aún no válido (0x50)",
+    "nrc_0x51": "Fallo de verificación de firma del certificado (0x51)",
+    "nrc_0x52": "Cadena de confianza del emisor del certificado no válida (0x52)",
+    "nrc_0x53": "Tipo de algoritmo del certificado no válido (0x53)",
+    "nrc_0x54": "Formato DER del certificado no válido (0x54)",
+    "nrc_0x55": "Contenido del certificado o longitud de clave no válida (0x55)",
+    "nrc_0x58": "Fallo de verificación de prueba de propiedad (0x58)",
+    "nrc_0x78": "Respuesta pendiente (0x78)",
+    "positive_meaning": "Autenticación exitosa (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "Verificación exitosa (ok)",
+    "ota_reason_signature": "Fallo de verificación de firma (signature)",
+    "ota_reason_digest": "Discrepancia de resumen (digest)",
+    "ota_reason_size": "Discrepancia de tamaño (size)",
+    "ota_reason_manifest": "Formato de manifiesto no válido (manifest)",
+    "ota_reason_io": "Error de E/S de archivo (io)",
+    "ota_reason_backend": "Error del servicio backend PQC (backend)",
+    "col_count": "Pasadas",
+    "ota_note": "Agrupado por resultado y motivo: mediana, máximo entre paréntesis."
+  },
+  "fr": {
+    "app_title": "Authentification de diagnostic PQC sur QNX",
+    "sample_badge": "SAMPLE : données d'exemple, non mesurées",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "Thème sombre",
+    "theme_light": "Thème clair",
+    "data_source": "Source de données",
+    "source_sample": "Échantillon synthétique intégré",
+    "generated_utc": "Généré UTC",
+    "load_file_btn": "Charger un fichier JSON",
+    "drop_file_hint": "Déposez summary.json ici ou cliquez pour choisir",
+    "live_status_active": "Mises à jour en direct actives",
+    "live_status_error": "Échec de mise à jour en direct",
+    "err_invalid_schema": "Schéma non valide: qnx-pqc-bench/1 attendu",
+    "err_live_rejected": "Chemin direct rejeté: doit être un chemin relatif sécurisé sans deux-points, barre oblique initiale ni traversée de dossier",
+    "err_fetch_failed": "Échec de récupération des données en direct",
+    "err_parse_failed": "Échec d'analyse du fichier JSON",
+    "auth_events_title": "Événements d'authentification de diagnostic",
+    "ota_events_title": "Événements de vérification de paquet OTA",
+    "configs_summary_title": "Cartes de performance par configuration",
+    "latency_chart_title": "Série temporelle de latence",
+    "histograms_title": "Histogrammes de distribution de latence",
+    "data_table_title": "Tableau numérique des mesures",
+    "col_config": "Configuration",
+    "col_case": "Cas de test",
+    "col_expected": "Attendu",
+    "col_got": "Reçu",
+    "col_status": "Statut",
+    "col_nrc_meaning": "Signification NRC",
+    "col_latency": "Latence",
+    "col_result": "Résultat",
+    "col_reason": "Raison",
+    "col_payload": "Charge utile",
+    "col_verify_time": "Temps de vérification",
+    "col_total_time": "Temps total",
+    "col_requests": "Requêtes",
+    "col_within_p2": "En moins de 50 ms",
+    "col_within_p2_pct": "En moins de 50 ms (%)",
+    "col_needed_0x78": "0x78 nécessaire",
+    "col_p2star_exceeded": "P2* dépassé",
+    "col_negative": "Négatif",
+    "col_errors": "Erreurs",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "Max",
+    "col_target_requests": "Requêtes cible",
+    "col_target_p50": "p50 cible",
+    "col_target_p99": "p99 cible",
+    "col_target_max": "Max cible",
+    "col_target_pending_sent": "0x78 envoyés par la cible",
+    "card_target_side": "Côté cible (ECU)",
+    "card_client_side": "Testeur hôte",
+    "scale_linear": "Échelle linéaire",
+    "scale_log": "Échelle logarithmique",
+    "pass": "SUCCÈS",
+    "fail": "ÉCHEC",
+    "na": "n.d.",
+    "overflow": "Débordement",
+    "seq_axis": "Séquence de requêtes (seq)",
+    "latency_axis": "Latence finale (ms)",
+    "count_axis": "Effectif",
+    "legend_0x78": "0x78 reçu",
+    "legend_null": "Aucune réponse finale (marqué d'un x en haut)",
+    "nrc_0x24": "Erreur de séquence de requête (0x24)",
+    "nrc_0x34": "Authentification requise (0x34)",
+    "nrc_0x50": "Période de validité du certificat expirée ou non valide (0x50)",
+    "nrc_0x51": "Échec de vérification de signature du certificat (0x51)",
+    "nrc_0x52": "Chaîne de confiance de l'émetteur invalide (0x52)",
+    "nrc_0x53": "Type d'algorithme du certificat invalide (0x53)",
+    "nrc_0x54": "Format DER du certificat non valide (0x54)",
+    "nrc_0x55": "Contenu du certificat ou longueur de clé invalide (0x55)",
+    "nrc_0x58": "Échec de vérification de preuve de possession (0x58)",
+    "nrc_0x78": "Réponse en attente (0x78)",
+    "positive_meaning": "Authentification réussie (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "Vérification réussie (ok)",
+    "ota_reason_signature": "Échec de vérification de signature (signature)",
+    "ota_reason_digest": "Condensat non concordant (digest)",
+    "ota_reason_size": "Taille non concordante (size)",
+    "ota_reason_manifest": "Format de manifeste non valide (manifest)",
+    "ota_reason_io": "Erreur d'E/S de fichier (io)",
+    "ota_reason_backend": "Erreur du service backend PQC (backend)",
+    "col_count": "Passages",
+    "ota_note": "Regroupé par résultat et motif : médiane, maximum entre parenthèses."
+  },
+  "de": {
+    "app_title": "PQC-Diagnoseauthentifizierung auf QNX",
+    "sample_badge": "SAMPLE: Beispieldaten, nicht gemessen",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "Dunkles Design",
+    "theme_light": "Helles Design",
+    "data_source": "Datenquelle",
+    "source_sample": "Integrierte synthetische Stichprobe",
+    "generated_utc": "Erstellt UTC",
+    "load_file_btn": "JSON-Datei laden",
+    "drop_file_hint": "summary.json hierher ziehen oder klicken zum Auswählen",
+    "live_status_active": "Live-Aktualisierung aktiv",
+    "live_status_error": "Live-Aktualisierung fehlgeschlagen",
+    "err_invalid_schema": "Ungültiges Schema: qnx-pqc-bench/1 erwartet",
+    "err_live_rejected": "Live-Pfad abgelehnt: muss ein sicherer relativer Pfad ohne Doppelpunkt, führenden Schrägstrich oder Verzeichnissprung sein",
+    "err_fetch_failed": "Abrufen der Live-Daten fehlgeschlagen",
+    "err_parse_failed": "Parsen der JSON-Datei fehlgeschlagen",
+    "auth_events_title": "Ereignisse der Diagnoseauthentifizierung",
+    "ota_events_title": "Ereignisse der OTA-Paketprüfung",
+    "configs_summary_title": "Leistungskarten nach Konfiguration",
+    "latency_chart_title": "Anfragelatenz-Zeitreihe",
+    "histograms_title": "Latenzverteilungs-Histogramme",
+    "data_table_title": "Numerische Benchmark-Übersichtstabelle",
+    "col_config": "Konfiguration",
+    "col_case": "Testfall",
+    "col_expected": "Erwartet",
+    "col_got": "Empfangen",
+    "col_status": "Status",
+    "col_nrc_meaning": "NRC-Bedeutung",
+    "col_latency": "Latenz",
+    "col_result": "Ergebnis",
+    "col_reason": "Grund",
+    "col_payload": "Nutzlast",
+    "col_verify_time": "Prüfzeit",
+    "col_total_time": "Gesamtzeit",
+    "col_requests": "Anfragen",
+    "col_within_p2": "Innerhalb von 50 ms",
+    "col_within_p2_pct": "Innerhalb von 50 ms (%)",
+    "col_needed_0x78": "0x78 benötigt",
+    "col_p2star_exceeded": "P2* überschritten",
+    "col_negative": "Negativ",
+    "col_errors": "Fehler",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "Max",
+    "col_target_requests": "Zielanfragen",
+    "col_target_p50": "Ziel p50",
+    "col_target_p99": "Ziel p99",
+    "col_target_max": "Ziel Max",
+    "col_target_pending_sent": "Ziel 0x78 gesendet",
+    "card_target_side": "Zielseite (ECU)",
+    "card_client_side": "Host-Tester",
+    "scale_linear": "Lineare Skala",
+    "scale_log": "Logarithmische Skala",
+    "pass": "BESTANDEN",
+    "fail": "FEHLGESCHLAGEN",
+    "na": "k. A.",
+    "overflow": "Überlauf",
+    "seq_axis": "Anfragesequenz (seq)",
+    "latency_axis": "Endlatenz (ms)",
+    "count_axis": "Anzahl",
+    "legend_0x78": "0x78 erhalten",
+    "legend_null": "Keine finale Antwort (am oberen Rand als x markiert)",
+    "nrc_0x24": "Anfragesequenzfehler (0x24)",
+    "nrc_0x34": "Authentifizierung erforderlich (0x34)",
+    "nrc_0x50": "Zertifikatsgültigkeitszeitraum abgelaufen oder noch nicht gültig (0x50)",
+    "nrc_0x51": "Prüfung der Zertifikatssignatur fehlgeschlagen (0x51)",
+    "nrc_0x52": "Vertrauenskette des Zertifikatsausstellers ungültig (0x52)",
+    "nrc_0x53": "Zertifikatsalgorithmentyp ungültig (0x53)",
+    "nrc_0x54": "DER-Format des Zertifikats ungültig (0x54)",
+    "nrc_0x55": "Zertifikatsinhalt oder Schlüssellänge ungültig (0x55)",
+    "nrc_0x58": "Besitznachweisprüfung fehlgeschlagen (0x58)",
+    "nrc_0x78": "Antwort ausstehend (0x78)",
+    "positive_meaning": "Authentifizierung erfolgreich (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "Prüfung erfolgreich (ok)",
+    "ota_reason_signature": "Signaturprüfung fehlgeschlagen (signature)",
+    "ota_reason_digest": "Digest-Abweichung (digest)",
+    "ota_reason_size": "Größenabweichung (size)",
+    "ota_reason_manifest": "Manifestformat ungültig (manifest)",
+    "ota_reason_io": "Datei-E/A-Fehler (io)",
+    "ota_reason_backend": "Fehler im PQC-Dienst-Backend (backend)",
+    "col_count": "Durchläufe",
+    "ota_note": "Nach Ergebnis und Grund gruppiert: Median, Maximum in Klammern."
+  },
+  "pt": {
+    "app_title": "Autenticação de diagnóstico PQC no QNX",
+    "sample_badge": "SAMPLE: dados de exemplo, não medidos",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "Tema escuro",
+    "theme_light": "Tema claro",
+    "data_source": "Fonte de dados",
+    "source_sample": "Amostra sintética integrada",
+    "generated_utc": "Gerado UTC",
+    "load_file_btn": "Carregar arquivo JSON",
+    "drop_file_hint": "Arraste summary.json aqui ou clique para selecionar",
+    "live_status_active": "Atualizações em tempo real ativas",
+    "live_status_error": "Falha na atualização em tempo real",
+    "err_invalid_schema": "Esquema inválido: esperado qnx-pqc-bench/1",
+    "err_live_rejected": "Caminho em tempo real rejeitado: deve ser um caminho relativo seguro sem dois pontos, barra inicial ou navegação de diretório pai",
+    "err_fetch_failed": "Falha ao obter dados em tempo real",
+    "err_parse_failed": "Falha ao analisar o arquivo JSON",
+    "auth_events_title": "Eventos de autenticação de diagnóstico",
+    "ota_events_title": "Eventos de verificação de pacote OTA",
+    "configs_summary_title": "Cartões de desempenho por configuração",
+    "latency_chart_title": "Série temporal de latência de solicitações",
+    "histograms_title": "Histogramas de distribuição de latência",
+    "data_table_title": "Tabela numérica de referência",
+    "col_config": "Configuração",
+    "col_case": "Caso de teste",
+    "col_expected": "Esperado",
+    "col_got": "Recebido",
+    "col_status": "Status",
+    "col_nrc_meaning": "Significado NRC",
+    "col_latency": "Latência",
+    "col_result": "Resultado",
+    "col_reason": "Motivo",
+    "col_payload": "Carga útil",
+    "col_verify_time": "Tempo de verificação",
+    "col_total_time": "Tempo total",
+    "col_requests": "Solicitações",
+    "col_within_p2": "Dentro de 50 ms",
+    "col_within_p2_pct": "Dentro de 50 ms (%)",
+    "col_needed_0x78": "0x78 necessário",
+    "col_p2star_exceeded": "P2* excedido",
+    "col_negative": "Negativo",
+    "col_errors": "Erros",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "Máx",
+    "col_target_requests": "Solicitações do alvo",
+    "col_target_p50": "p50 do alvo",
+    "col_target_p99": "p99 do alvo",
+    "col_target_max": "Máx do alvo",
+    "col_target_pending_sent": "0x78 enviados pelo alvo",
+    "card_target_side": "Lado do alvo (ECU)",
+    "card_client_side": "Testador anfitrião",
+    "scale_linear": "Escala linear",
+    "scale_log": "Escala logarítmica",
+    "pass": "APROVADO",
+    "fail": "FALHA",
+    "na": "n/d",
+    "overflow": "Transbordamento",
+    "seq_axis": "Sequência de solicitações (seq)",
+    "latency_axis": "Latência final (ms)",
+    "count_axis": "Contagem",
+    "legend_0x78": "Recebeu 0x78",
+    "legend_null": "Sem resposta final (marcado com x no topo)",
+    "nrc_0x24": "Erro de sequência de solicitação (0x24)",
+    "nrc_0x34": "Autenticação necessária (0x34)",
+    "nrc_0x50": "Período de validade do certificado expirado ou ainda inválido (0x50)",
+    "nrc_0x51": "Falha na verificação de assinatura do certificado (0x51)",
+    "nrc_0x52": "Cadeia de confiança do emissor do certificado inválida (0x52)",
+    "nrc_0x53": "Tipo de algoritmo do certificado inválido (0x53)",
+    "nrc_0x54": "Formato DER do certificado inválido (0x54)",
+    "nrc_0x55": "Conteúdo do certificado ou tamanho de chave inválido (0x55)",
+    "nrc_0x58": "Falha na verificação de prova de posse (0x58)",
+    "nrc_0x78": "Resposta pendente (0x78)",
+    "positive_meaning": "Autenticação bem-sucedida (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "Verificação bem-sucedida (ok)",
+    "ota_reason_signature": "Falha na verificação de assinatura (signature)",
+    "ota_reason_digest": "Discrepância de resumo (digest)",
+    "ota_reason_size": "Discrepância de tamanho (size)",
+    "ota_reason_manifest": "Formato de manifesto inválido (manifest)",
+    "ota_reason_io": "Erro de E/S de arquivo (io)",
+    "ota_reason_backend": "Erro no serviço backend PQC (backend)",
+    "col_count": "Execuções",
+    "ota_note": "Agrupado por resultado e motivo: mediana, máximo entre parênteses."
+  },
+  "vi": {
+    "app_title": "Xác thực chẩn đoán PQC trên QNX",
+    "sample_badge": "SAMPLE: dữ liệu mẫu, không phải số đo",
+    "sample_tag": "(SAMPLE)",
+    "theme_dark": "Giao diện tối",
+    "theme_light": "Giao diện sáng",
+    "data_source": "Nguồn dữ liệu",
+    "source_sample": "Mẫu tổng hợp tích hợp sẵn",
+    "generated_utc": "Thời gian tạo UTC",
+    "load_file_btn": "Tải tệp JSON",
+    "drop_file_hint": "Thả summary.json vào đây hoặc bấm để chọn",
+    "live_status_active": "Đang cập nhật trực tiếp",
+    "live_status_error": "Cập nhật trực tiếp thất bại",
+    "err_invalid_schema": "Lược đồ không hợp lệ: yêu cầu qnx-pqc-bench/1",
+    "err_live_rejected": "Đường dẫn trực tiếp bị từ chối: phải là đường dẫn tương đối an toàn không chứa dấu hai chấm, dấu gạch chéo đầu hoặc dấu chuyển thư mục cha",
+    "err_fetch_failed": "Không thể lấy dữ liệu trực tiếp",
+    "err_parse_failed": "Phân tích tệp JSON thất bại",
+    "auth_events_title": "Nhật ký sự kiện xác thực chẩn đoán",
+    "ota_events_title": "Nhật ký sự kiện xác minh gói OTA",
+    "configs_summary_title": "Thẻ hiệu năng theo cấu hình",
+    "latency_chart_title": "Chuỗi độ trễ yêu cầu",
+    "histograms_title": "Biểu đồ phân bố độ trễ",
+    "data_table_title": "Bảng tổng hợp số liệu đo lường",
+    "col_config": "Cấu hình",
+    "col_case": "Trường hợp kiểm thử",
+    "col_expected": "Kỳ vọng",
+    "col_got": "Nhận được",
+    "col_status": "Trạng thái",
+    "col_nrc_meaning": "Ý nghĩa NRC",
+    "col_latency": "Độ trễ",
+    "col_result": "Kết quả",
+    "col_reason": "Nguyên nhân",
+    "col_payload": "Dung lượng tải",
+    "col_verify_time": "Thời gian xác minh",
+    "col_total_time": "Tổng thời gian",
+    "col_requests": "Số yêu cầu",
+    "col_within_p2": "Hoàn tất trong 50 ms",
+    "col_within_p2_pct": "Tỷ lệ trong 50 ms (%)",
+    "col_needed_0x78": "Cần 0x78",
+    "col_p2star_exceeded": "Vượt quá P2*",
+    "col_negative": "Phản hồi phủ định",
+    "col_errors": "Lỗi",
+    "col_p50": "p50",
+    "col_p99": "p99",
+    "col_max": "Tối đa",
+    "col_target_requests": "Yêu cầu phía mục tiêu",
+    "col_target_p50": "p50 phía mục tiêu",
+    "col_target_p99": "p99 phía mục tiêu",
+    "col_target_max": "Tối đa phía mục tiêu",
+    "col_target_pending_sent": "0x78 đã gửi phía mục tiêu",
+    "card_target_side": "Phía mục tiêu (ECU)",
+    "card_client_side": "Bộ kiểm thử máy chủ",
+    "scale_linear": "Thang tuyến tính",
+    "scale_log": "Thang logarit",
+    "pass": "ĐẠT",
+    "fail": "HỎNG",
+    "na": "không có",
+    "overflow": "Tràn (Overflow)",
+    "seq_axis": "Thứ tự yêu cầu (seq)",
+    "latency_axis": "Độ trễ cuối cùng (ms)",
+    "count_axis": "Tần số",
+    "legend_0x78": "Đã nhận phản hồi 0x78",
+    "legend_null": "Không có phản hồi cuối (đánh dấu x ở mép trên)",
+    "nrc_0x24": "Lỗi trình tự yêu cầu (0x24)",
+    "nrc_0x34": "Yêu cầu xác thực (0x34)",
+    "nrc_0x50": "Thời hạn chứng chỉ đã hết hạn hoặc chưa có hiệu lực (0x50)",
+    "nrc_0x51": "Xác minh chữ ký chứng chỉ thất bại (0x51)",
+    "nrc_0x52": "Chuỗi tin cậy của bên phát hành chứng chỉ không hợp lệ (0x52)",
+    "nrc_0x53": "Loại thuật toán chứng chỉ không hợp lệ (0x53)",
+    "nrc_0x54": "Định dạng DER chứng chỉ không hợp lệ (0x54)",
+    "nrc_0x55": "Nội dung chứng chỉ hoặc độ dài khóa không khớp (0x55)",
+    "nrc_0x58": "Xác minh bằng chứng quyền sở hữu thất bại (0x58)",
+    "nrc_0x78": "Phản hồi đang chờ xử lý (0x78)",
+    "positive_meaning": "Xác thực thành công (positive)",
+    "ota_result_installed": "INSTALLED",
+    "ota_result_verified": "VERIFIED",
+    "ota_result_rejected": "REJECTED",
+    "ota_result_error": "ERROR",
+    "ota_reason_ok": "Xác minh thành công (ok)",
+    "ota_reason_signature": "Xác minh chữ ký thất bại (signature)",
+    "ota_reason_digest": "Bản tóm lược không khớp (digest)",
+    "ota_reason_size": "Kích thước không khớp (size)",
+    "ota_reason_manifest": "Định dạng bản kê không hợp lệ (manifest)",
+    "ota_reason_io": "Lỗi I/O tệp (io)",
+    "ota_reason_backend": "Lỗi dịch vụ PQC nền (backend)",
+    "col_count": "Số lượt",
+    "ota_note": "Gộp theo kết quả và lý do: trung vị, giá trị lớn nhất trong ngoặc."
+  }
+}
+</script>
+
+<script>
+(function() {
+  let i18nData = {};
+  try {
+    const raw = document.getElementById("i18n").textContent;
+    i18nData = JSON.parse(raw);
+  } catch (e) {
+    console.error("Failed to parse i18n JSON", e);
+  }
+
+  const supportedLangs = ["en", "ko", "ja", "zh-Hans", "zh-Hant", "es", "fr", "de", "pt", "vi"];
+  let currentLang = "en";
+
+  try {
+    const savedLang = localStorage.getItem("qnx-pqc-lang");
+    if (savedLang && supportedLangs.indexOf(savedLang) !== -1) {
+      currentLang = savedLang;
+    }
+  } catch (e) {}
+
+  let currentTheme = "dark";
+  try {
+    const savedTheme = localStorage.getItem("qnx-pqc-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      currentTheme = savedTheme;
+    }
+  } catch (e) {}
+
+  document.documentElement.setAttribute("lang", currentLang);
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  let currentScale = "linear";
+  let currentData = null;
+  let currentSource = "";
+
+  function t(key) {
+    if (i18nData[currentLang] && i18nData[currentLang][key]) {
+      return i18nData[currentLang][key];
+    }
+    if (i18nData["en"] && i18nData["en"][key]) {
+      return i18nData["en"][key];
+    }
+    return key;
+  }
+
+  function hasKey(key) {
+    return Boolean(i18nData["en"] && i18nData["en"][key]);
+  }
+
+  function formatNum(num, opts) {
+    if (num === null || num === undefined || isNaN(num)) {
+      return t("na");
+    }
+    try {
+      return new Intl.NumberFormat(currentLang, opts).format(num);
+    } catch (e) {
+      return String(num);
+    }
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function makeSample() {
+    const sample_seed_init = 0x5a17e;
+    let sample_prng_state = sample_seed_init;
+    function sample_prng() {
+      sample_prng_state = (sample_prng_state + 0x6D2B79F5) | 0;
+      let sample_t = Math.imul(sample_prng_state ^ (sample_prng_state >>> 15), 1 | sample_prng_state);
+      sample_t = (sample_t + Math.imul(sample_t ^ (sample_t >>> 7), 61 | sample_t)) ^ sample_t;
+      return ((sample_t ^ (sample_t >>> 14)) >>> 0) / 4294967296;
+    }
+    function sample_gaussian(sample_mean, sample_std) {
+      const sample_u1 = Math.max(1e-15, sample_prng());
+      const sample_u2 = sample_prng();
+      const sample_z = Math.sqrt(-2.0 * Math.log(sample_u1)) * Math.cos(2.0 * Math.PI * sample_u2);
+      return sample_mean + sample_z * sample_std;
+    }
+
+    const sample_param_p2_ms = 50;
+    const sample_param_p2star_ms = 5000;
+    const sample_param_margin_ms = 0;
+    const sample_param_bin_ms = 1;
+    const sample_param_hist_max_ms = 100;
+    const sample_param_request_count = 250;
+
+    // All three configurations share one synthetic distribution on purpose: the sample must not
+    // suggest which configuration does better. Only the PRNG stream differs.
+    const sample_dist = { sample_cfg_mean_ms: 12, sample_cfg_std_ms: 3, sample_cfg_p78_rate: 0.02, sample_cfg_target_ratio: 0.9 };
+    // A sample request that "needs 0x78" gets this extra delay so that it lands past the pending threshold.
+    const sample_pending_extra_ms = 44;
+    const sample_pending_jitter_ms = 4;
+    const sample_auth_mean_ms = 12.5;
+    const sample_auth_std_ms = 1.2;
+    const sample_configs_spec = ["direct", "sockd", "devpqc"].map(function(sample_name) {
+      return Object.assign({ sample_cfg_name: sample_name }, sample_dist);
+    });
+
+    function computeNearestRank(values, q) {
+      if (!values || values.length === 0) return null;
+      const s = values.slice().sort((a, b) => a - b);
+      const n = s.length;
+      const rank = Math.ceil((q / 100.0) * n);
+      const idx = Math.max(0, Math.min(n - 1, rank - 1));
+      return Math.round(s[idx] * 1000) / 1000;
+    }
+
+    function computeHistogram(values, bin_ms, hist_max_ms) {
+      const num_bins = Math.floor(hist_max_ms / bin_ms);
+      const counts = new Array(num_bins).fill(0);
+      let overflow = 0;
+      for (let i = 0; i < values.length; i++) {
+        const v = values[i];
+        if (v < 0) continue;
+        if (v >= hist_max_ms) {
+          overflow++;
+        } else {
+          const idx = Math.floor(v / bin_ms);
+          if (idx >= 0 && idx < num_bins) {
+            counts[idx]++;
+          } else {
+            overflow++;
+          }
+        }
+      }
+      return {
+        bin_ms: bin_ms,
+        hist_max_ms: hist_max_ms,
+        counts: counts,
+        overflow: overflow
+      };
+    }
+
+    const configs_output = [];
+
+    for (let c = 0; c < sample_configs_spec.length; c++) {
+      const spec = sample_configs_spec[c];
+      const final_ms_list = [];
+      const series = [];
+      let final_within_p2 = 0;
+      let needed_0x78 = 0;
+      let p2star_exceeded = 0;
+      let negative = 0;
+      let errors = 0;
+
+      for (let seq = 0; seq < sample_param_request_count; seq++) {
+        const has_0x78 = sample_prng() < spec.sample_cfg_p78_rate;
+        const pending_count = has_0x78 ? 1 : 0;
+        let final_ms = null;
+        let outcome = "positive";
+
+        if (spec.sample_cfg_name === "sockd" && seq === sample_param_request_count - 1) {
+          outcome = "no_response";
+          errors++;
+        } else {
+          let lat = sample_gaussian(spec.sample_cfg_mean_ms, spec.sample_cfg_std_ms);
+          if (lat < 1.0) lat = 1.0 + sample_prng();
+          if (has_0x78) {
+            lat += sample_pending_extra_ms + sample_prng() * sample_pending_jitter_ms;
+            needed_0x78++;
+          }
+          final_ms = Math.round(lat * 1000) / 1000;
+          final_ms_list.push(final_ms);
+
+          if (pending_count === 0 && final_ms <= sample_param_p2_ms) {
+            final_within_p2++;
+          }
+        }
+
+        series.push([seq, final_ms, pending_count, outcome]);
+      }
+
+      const hist = computeHistogram(final_ms_list, sample_param_bin_ms, sample_param_hist_max_ms);
+      const target_durations = final_ms_list.map(v => Math.round(v * spec.sample_cfg_target_ratio * 1000) / 1000);
+
+      const target_side = {
+        requests: sample_param_request_count,
+        p50_ms: computeNearestRank(target_durations, 50),
+        p99_ms: computeNearestRank(target_durations, 99),
+        max_ms: computeNearestRank(target_durations, 100),
+        pending_sent: needed_0x78
+      };
+
+      configs_output.push({
+        name: spec.sample_cfg_name,
+        requests: sample_param_request_count,
+        final_within_p2: final_within_p2,
+        needed_0x78: needed_0x78,
+        p2star_exceeded: p2star_exceeded,
+        negative: negative,
+        errors: errors,
+        p50_ms: computeNearestRank(final_ms_list, 50),
+        p99_ms: computeNearestRank(final_ms_list, 99),
+        max_ms: computeNearestRank(final_ms_list, 100),
+        hist: hist,
+        series_step: 1,
+        series: series,
+        target_side: target_side
+      });
+    }
+
+    const sample_auth_specs = [
+      { sample_case: "valid", sample_exp: "positive", sample_got: "positive", sample_ok: true, sample_ms: true },
+      { sample_case: "write_unauth", sample_exp: "0x34", sample_got: "0x34", sample_ok: true, sample_ms: false },
+      { sample_case: "pown_without_cert", sample_exp: "0x24", sample_got: "0x24", sample_ok: true, sample_ms: false },
+      { sample_case: "tampered_sig", sample_exp: "0x51", sample_got: "0x51", sample_ok: true, sample_ms: false },
+      { sample_case: "wrong_issuer", sample_exp: "0x52", sample_got: "0x52", sample_ok: true, sample_ms: false },
+      { sample_case: "expired", sample_exp: "0x50", sample_got: "0x50", sample_ok: true, sample_ms: false },
+      { sample_case: "garbage", sample_exp: "0x54", sample_got: "0x54", sample_ok: true, sample_ms: false },
+      { sample_case: "wrong_type", sample_exp: "0x53", sample_got: "0x53", sample_ok: true, sample_ms: false },
+      { sample_case: "bad_proof", sample_exp: "0x58", sample_got: "0x58", sample_ok: true, sample_ms: false },
+      { sample_case: "short_proof", sample_exp: "0x58", sample_got: "0x58", sample_ok: true, sample_ms: false }
+    ];
+
+    const auth_events = sample_auth_specs.map(item => {
+      const lat = item.sample_ms ? Math.round(sample_gaussian(sample_auth_mean_ms, sample_auth_std_ms) * 1000) / 1000 : null;
+      return {
+        kind: "auth",
+        t_utc: "2026-11-10T20:00:00Z",
+        label: "sockd",
+        case: item.sample_case,
+        expected: item.sample_exp,
+        got: item.sample_got,
+        ok: item.sample_ok,
+        ms: lat
+      };
+    });
+
+    // Same shape as bench/collect.py: one event per (result, reason) group with a pass count,
+    // median and maximum. The agent prints name "-" when the signature fails (manifest not parsed).
+    const sample_ota_specs = [
+      { sample_res: "VERIFIED", sample_rsn: "ok", sample_name: "liboqs-0.16.0.tar.gz", sample_n: 40 },
+      { sample_res: "INSTALLED", sample_rsn: "ok", sample_name: "liboqs-0.16.0.tar.gz", sample_n: 1 },
+      { sample_res: "REJECTED", sample_rsn: "digest", sample_name: "liboqs-0.16.0.tar.gz", sample_n: 1 },
+      { sample_res: "REJECTED", sample_rsn: "signature", sample_name: "-", sample_n: 1 }
+    ];
+    const sample_ota_verify_us = 8000;
+    const sample_ota_total_us = 24000;
+
+    const ota_events = sample_ota_specs.map(item => {
+      const sample_v = Math.round(sample_gaussian(sample_ota_verify_us, sample_ota_verify_us * 0.02));
+      const sample_t = item.sample_rsn === "signature" ? sample_v : Math.round(sample_gaussian(sample_ota_total_us, sample_ota_total_us * 0.02));
+      return {
+        kind: "ota",
+        t_utc: null,
+        label: "sockd",
+        result: item.sample_res,
+        reason: item.sample_rsn,
+        name: item.sample_name,
+        count: item.sample_n,
+        verify_us: sample_v,
+        verify_us_max: Math.round(sample_v * (item.sample_n > 1 ? 1.1 : 1)),
+        total_us: sample_t,
+        total_us_max: Math.round(sample_t * (item.sample_n > 1 ? 1.1 : 1))
+      };
+    });
+
+    return {
+      schema: "qnx-pqc-bench/1",
+      sample: true,
+      generated_utc: "2026-11-10T20:00:00Z",
+      source: ["sample_simulation"],
+      params: {
+        p2_ms: sample_param_p2_ms,
+        p2star_ms: sample_param_p2star_ms,
+        p2_client_margin_ms: sample_param_margin_ms,
+        bin_ms: sample_param_bin_ms,
+        hist_max_ms: sample_param_hist_max_ms
+      },
+      configs: configs_output,
+      auth_events: auth_events,
+      ota_events: ota_events
+    };
+  }
+
+  // Banners keep the i18n key and the untranslated suffix (path, schema, error text), so a language
+  // change re-renders them in the new language. Text goes in with textContent only.
+  let errorState = null;
+  let liveState = null;
+
+  function paintBanners() {
+    const eb = document.getElementById("error-banner");
+    if (eb) {
+      eb.textContent = errorState ? t(errorState.key) + errorState.suffix : "";
+      eb.style.display = errorState ? "flex" : "none";
+    }
+    const lb = document.getElementById("live-banner");
+    if (lb) {
+      lb.textContent = liveState ? t(liveState.key) + liveState.suffix : "";
+      lb.style.display = liveState ? "flex" : "none";
+    }
+  }
+
+  function showError(key, suffix) {
+    errorState = { key: key, suffix: suffix || "" };
+    paintBanners();
+  }
+
+  function hideError() {
+    errorState = null;
+    paintBanners();
+  }
+
+  function showLiveBanner(key, suffix) {
+    liveState = { key: key, suffix: suffix || "" };
+    paintBanners();
+  }
+
+  function loadDataset(jsonObj, sourceLabel) {
+    if (!jsonObj || typeof jsonObj !== "object" || jsonObj.schema !== "qnx-pqc-bench/1") {
+      showError("err_invalid_schema", jsonObj && jsonObj.schema ? " (" + jsonObj.schema + ")" : "");
+      return false;
+    }
+    hideError();
+    currentData = jsonObj;
+    currentSource = sourceLabel || (jsonObj.sample ? "" : "summary.json");
+    renderDashboard();
+    return true;
+  }
+
+  function renderDashboard() {
+    paintBanners();
+    if (!currentData) return;
+    const isSample = Boolean(currentData.sample);
+
+    document.getElementById("app-title").textContent = t("app_title");
+    document.title = t("app_title");
+
+    const sampleBadge = document.getElementById("sample-badge");
+    if (isSample) {
+      sampleBadge.textContent = t("sample_badge");
+      sampleBadge.style.display = "inline-block";
+    } else {
+      sampleBadge.style.display = "none";
+    }
+
+    document.getElementById("lang-select").value = currentLang;
+    document.getElementById("theme-btn").textContent = currentTheme === "dark" ? t("theme_light") : t("theme_dark");
+    document.getElementById("file-btn").textContent = t("load_file_btn");
+
+    document.getElementById("lbl-source").textContent = t("data_source");
+    // the built-in sample has no file name; its label follows the selected language
+    document.getElementById("val-source").textContent = currentSource || t("source_sample");
+    document.getElementById("lbl-generated").textContent = t("generated_utc");
+    document.getElementById("val-generated").textContent = currentData.generated_utc || t("na");
+    document.getElementById("lbl-drop-hint").textContent = t("drop_file_hint");
+
+    document.getElementById("auth-heading").textContent = t("auth_events_title");
+    document.getElementById("th-auth-cfg").textContent = t("col_config");
+    document.getElementById("th-auth-case").textContent = t("col_case");
+    document.getElementById("th-auth-exp").textContent = t("col_expected");
+    document.getElementById("th-auth-got").textContent = t("col_got");
+    document.getElementById("th-auth-status").textContent = t("col_status");
+    document.getElementById("th-auth-meaning").textContent = t("col_nrc_meaning");
+    document.getElementById("th-auth-latency").textContent = t("col_latency");
+
+    const authTbody = document.getElementById("auth-tbody");
+    authTbody.innerHTML = "";
+    const authList = currentData.auth_events || [];
+    for (let i = 0; i < authList.length; i++) {
+      const ev = authList[i];
+      const tr = document.createElement("tr");
+
+      // Describe what was received. NRCs outside the table show as "NRC 0x.." (technical, not translated);
+      // non-NRC results (conn_error, no_response, error text) are shown as they are.
+      let nrcDesc = "";
+      const got = typeof ev.got === "string" ? ev.got : "";
+      if (got === "positive") {
+        nrcDesc = t("positive_meaning");
+      } else if (/^0x[0-9a-fA-F]{2}$/.test(got)) {
+        const nrcKey = "nrc_0x" + got.slice(2).toLowerCase();
+        nrcDesc = hasKey(nrcKey) ? t(nrcKey) : "NRC " + got;
+      } else {
+        nrcDesc = got;
+      }
+
+      const statusBadge = ev.ok
+        ? `<span class="status-badge status-pass">${escapeHtml(t("pass"))}</span>`
+        : `<span class="status-badge status-fail">${escapeHtml(t("fail"))}</span>`;
+
+      const latStr = ev.ms !== null && ev.ms !== undefined
+        ? `${formatNum(ev.ms, { minimumFractionDigits: 1, maximumFractionDigits: 3 })} ms`
+        : escapeHtml(t("na"));
+
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(ev.label || "")}</strong></td>
+        <td><code>${escapeHtml(ev.case || "")}</code></td>
+        <td class="num-cell"><code>${escapeHtml(ev.expected || "")}</code></td>
+        <td class="num-cell"><code>${escapeHtml(ev.got || "")}</code></td>
+        <td>${statusBadge}</td>
+        <td>${escapeHtml(nrcDesc)}</td>
+        <td class="num-cell">${latStr}</td>
+      `;
+      authTbody.appendChild(tr);
+    }
+
+    document.getElementById("ota-heading").textContent = t("ota_events_title");
+    document.getElementById("th-ota-cfg").textContent = t("col_config");
+    document.getElementById("th-ota-name").textContent = t("col_payload");
+    document.getElementById("th-ota-result").textContent = t("col_result");
+    document.getElementById("th-ota-reason").textContent = t("col_reason");
+    document.getElementById("th-ota-count").textContent = t("col_count");
+    document.getElementById("th-ota-verify").textContent = t("col_verify_time");
+    document.getElementById("th-ota-total").textContent = t("col_total_time");
+
+    const otaTbody = document.getElementById("ota-tbody");
+    otaTbody.innerHTML = "";
+    const otaList = currentData.ota_events || [];
+    const otaGrouped = otaList.some(ev => ev.count != null);
+    const otaNote = document.getElementById("ota-note");
+    otaNote.textContent = otaGrouped ? t("ota_note") : "";
+    otaNote.style.display = otaGrouped ? "block" : "none";
+    const usToMs = function(us) {
+      return us != null ? `${formatNum(us / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 3 })} ms` : escapeHtml(t("na"));
+    };
+    for (let i = 0; i < otaList.length; i++) {
+      const ev = otaList[i];
+      const tr = document.createElement("tr");
+
+      let badgeClass = "status-warn";
+      if (ev.result === "INSTALLED" || ev.result === "VERIFIED") {
+        badgeClass = "status-pass";
+      } else if (ev.result === "REJECTED" || ev.result === "ERROR") {
+        badgeClass = "status-fail";
+      }
+
+      const resBadge = `<span class="status-badge ${badgeClass}">${escapeHtml(ev.result || "")}</span>`;
+      const reasonKey = "ota_reason_" + (ev.reason || "");
+      const reasonDesc = hasKey(reasonKey) ? t(reasonKey) : String(ev.reason || "");
+
+      let vStr = usToMs(ev.verify_us);
+      let tStr = usToMs(ev.total_us);
+      if (ev.verify_us_max != null) vStr += ` (${usToMs(ev.verify_us_max)})`;
+      if (ev.total_us_max != null) tStr += ` (${usToMs(ev.total_us_max)})`;
+      const countStr = ev.count != null ? formatNum(ev.count) : escapeHtml(t("na"));
+
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(ev.label || "")}</strong></td>
+        <td><code>${escapeHtml(ev.name || "")}</code></td>
+        <td>${resBadge}</td>
+        <td>${escapeHtml(reasonDesc)}</td>
+        <td class="num-cell">${countStr}</td>
+        <td class="num-cell">${vStr}</td>
+        <td class="num-cell">${tStr}</td>
+      `;
+      otaTbody.appendChild(tr);
+    }
+
+    document.getElementById("cards-heading").textContent = t("configs_summary_title");
+    const cardsGrid = document.getElementById("configs-grid");
+    cardsGrid.innerHTML = "";
+
+    const configs = currentData.configs || [];
+    for (let i = 0; i < configs.length; i++) {
+      const cfg = configs[i];
+      const pctWithinP2 = cfg.requests > 0 ? (cfg.final_within_p2 / cfg.requests) * 100 : null;
+
+      let cfgColorVar = "--accent";
+      if (cfg.name === "direct") cfgColorVar = "--cfg-direct";
+      else if (cfg.name === "sockd") cfgColorVar = "--cfg-sockd";
+      else if (cfg.name === "devpqc") cfgColorVar = "--cfg-devpqc";
+
+      const card = document.createElement("div");
+      card.className = "config-card";
+      card.style.borderTop = `4px solid var(${cfgColorVar})`;
+
+      const sampleTagHtml = isSample ? `<span class="sample-tag">${escapeHtml(t("sample_tag"))}</span>` : "";
+
+      let targetSideHtml = "";
+      if (cfg.target_side) {
+        const ts = cfg.target_side;
+        targetSideHtml = `
+          <div class="target-side-box">
+            <div class="target-side-title">${escapeHtml(t("card_target_side"))}</div>
+            <div class="card-metrics-grid">
+              <div class="metric-item">
+                <span class="metric-label">${escapeHtml(t("col_target_requests"))}</span>
+                <span class="metric-val">${formatNum(ts.requests)}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">${escapeHtml(t("col_target_pending_sent"))}</span>
+                <span class="metric-val">${formatNum(ts.pending_sent)}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">${escapeHtml(t("col_target_p50"))}</span>
+                <span class="metric-val">${ts.p50_ms != null ? formatNum(ts.p50_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">${escapeHtml(t("col_target_p99"))}</span>
+                <span class="metric-val">${ts.p99_ms != null ? formatNum(ts.p99_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="config-card-header">
+          <div class="config-card-title" style="color: var(${cfgColorVar});">
+            ${escapeHtml(cfg.name)} ${sampleTagHtml}
+          </div>
+        </div>
+        <div class="card-metrics-grid">
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_within_p2"))}</span>
+            <span class="metric-val">${pctWithinP2 != null ? formatNum(pctWithinP2, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%" : escapeHtml(t("na"))} (${formatNum(cfg.final_within_p2)} / ${formatNum(cfg.requests)})</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_needed_0x78"))}</span>
+            <span class="metric-val">${formatNum(cfg.needed_0x78)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_p2star_exceeded"))}</span>
+            <span class="metric-val">${formatNum(cfg.p2star_exceeded)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_errors"))} / ${escapeHtml(t("col_negative"))}</span>
+            <span class="metric-val">${formatNum(cfg.errors)} / ${formatNum(cfg.negative)}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_p50"))}</span>
+            <span class="metric-val">${cfg.p50_ms != null ? formatNum(cfg.p50_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_p99"))}</span>
+            <span class="metric-val">${cfg.p99_ms != null ? formatNum(cfg.p99_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">${escapeHtml(t("col_max"))}</span>
+            <span class="metric-val">${cfg.max_ms != null ? formatNum(cfg.max_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</span>
+          </div>
+        </div>
+        ${targetSideHtml}
+      `;
+      cardsGrid.appendChild(card);
+    }
+
+    document.getElementById("latency-heading").textContent = t("latency_chart_title");
+    document.getElementById("btn-scale-linear").textContent = t("scale_linear");
+    document.getElementById("btn-scale-log").textContent = t("scale_log");
+
+    if (currentScale === "linear") {
+      document.getElementById("btn-scale-linear").className = "btn btn-sm btn-active";
+      document.getElementById("btn-scale-log").className = "btn btn-sm";
+    } else {
+      document.getElementById("btn-scale-linear").className = "btn btn-sm";
+      document.getElementById("btn-scale-log").className = "btn btn-sm btn-active";
+    }
+
+    renderLatencyChart();
+
+    document.getElementById("hist-heading").textContent = t("histograms_title");
+    renderHistograms();
+
+    document.getElementById("table-heading").textContent = t("data_table_title");
+    document.getElementById("th-sum-cfg").textContent = t("col_config");
+    document.getElementById("th-sum-req").textContent = t("col_requests");
+    document.getElementById("th-sum-p2").textContent = t("col_within_p2");
+    document.getElementById("th-sum-p2pct").textContent = t("col_within_p2_pct");
+    document.getElementById("th-sum-78").textContent = t("col_needed_0x78");
+    document.getElementById("th-sum-p2star").textContent = t("col_p2star_exceeded");
+    document.getElementById("th-sum-neg").textContent = t("col_negative");
+    document.getElementById("th-sum-err").textContent = t("col_errors");
+    document.getElementById("th-sum-p50").textContent = t("col_p50");
+    document.getElementById("th-sum-p99").textContent = t("col_p99");
+    document.getElementById("th-sum-max").textContent = t("col_max");
+    document.getElementById("th-sum-treq").textContent = t("col_target_requests");
+    document.getElementById("th-sum-tp50").textContent = t("col_target_p50");
+    document.getElementById("th-sum-tp99").textContent = t("col_target_p99");
+    document.getElementById("th-sum-tmax").textContent = t("col_target_max");
+    document.getElementById("th-sum-tpend").textContent = t("col_target_pending_sent");
+
+    const sumTbody = document.getElementById("summary-tbody");
+    sumTbody.innerHTML = "";
+    for (let i = 0; i < configs.length; i++) {
+      const cfg = configs[i];
+      const pct = cfg.requests > 0 ? (cfg.final_within_p2 / cfg.requests) * 100 : null;
+      const ts = cfg.target_side || {};
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td><strong>${escapeHtml(cfg.name)}</strong></td>
+        <td class="num-cell">${formatNum(cfg.requests)}</td>
+        <td class="num-cell">${formatNum(cfg.final_within_p2)}</td>
+        <td class="num-cell">${pct != null ? formatNum(pct, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${formatNum(cfg.needed_0x78)}</td>
+        <td class="num-cell">${formatNum(cfg.p2star_exceeded)}</td>
+        <td class="num-cell">${formatNum(cfg.negative)}</td>
+        <td class="num-cell">${formatNum(cfg.errors)}</td>
+        <td class="num-cell">${cfg.p50_ms != null ? formatNum(cfg.p50_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${cfg.p99_ms != null ? formatNum(cfg.p99_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${cfg.max_ms != null ? formatNum(cfg.max_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${ts.requests != null ? formatNum(ts.requests) : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${ts.p50_ms != null ? formatNum(ts.p50_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${ts.p99_ms != null ? formatNum(ts.p99_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${ts.max_ms != null ? formatNum(ts.max_ms, { minimumFractionDigits: 1 }) + " ms" : escapeHtml(t("na"))}</td>
+        <td class="num-cell">${ts.pending_sent != null ? formatNum(ts.pending_sent) : escapeHtml(t("na"))}</td>
+      `;
+      sumTbody.appendChild(tr);
+    }
+  }
+
+  function renderLatencyChart() {
+    const container = document.getElementById("latency-chart-container");
+    const legend = document.getElementById("chart-legend");
+    if (!container || !currentData) return;
+
+    const isSample = Boolean(currentData.sample);
+    const configs = currentData.configs || [];
+    const p2_ms = (currentData.params && currentData.params.p2_ms != null) ? currentData.params.p2_ms : 50;
+
+    let maxSeq = 1;
+    let maxVal = p2_ms * 1.25;
+
+    for (let c = 0; c < configs.length; c++) {
+      const ser = configs[c].series || [];
+      for (let s = 0; s < ser.length; s++) {
+        const pt = ser[s];
+        if (pt[0] > maxSeq) maxSeq = pt[0];
+        if (pt[1] != null && pt[1] > maxVal) maxVal = pt[1];
+      }
+    }
+
+    maxVal = Math.ceil(maxVal * 1.1);
+
+    const W = 960;
+    const H = 380;
+    const padL = 65;
+    const padR = 35;
+    const padT = 35;
+    const padB = 45;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    function getX(seq) {
+      return padL + (seq / maxSeq) * plotW;
+    }
+
+    function getY(val) {
+      if (currentScale === "log") {
+        const minLog = Math.log10(1);
+        const maxLog = Math.log10(Math.max(10, maxVal));
+        const curLog = Math.log10(Math.max(1, val));
+        const ratio = (curLog - minLog) / (maxLog - minLog);
+        return padT + plotH - ratio * plotH;
+      } else {
+        return padT + plotH - (val / maxVal) * plotH;
+      }
+    }
+
+    const yP2 = getY(p2_ms);
+
+    let legendHtml = "";
+    const shapeConfigs = [
+      { name: "direct", colorVar: "--cfg-direct", shape: "circle" },
+      { name: "sockd", colorVar: "--cfg-sockd", shape: "square" },
+      { name: "devpqc", colorVar: "--cfg-devpqc", shape: "triangle" }
+    ];
+
+    for (let i = 0; i < configs.length; i++) {
+      const cfg = configs[i];
+      let meta = shapeConfigs.find(s => s.name === cfg.name);
+      if (!meta) meta = { name: cfg.name, colorVar: "--accent", shape: "circle" };
+
+      let iconHtml = "";
+      if (meta.shape === "circle") {
+        iconHtml = `<span class="legend-icon legend-circle" style="background-color: var(${meta.colorVar});"></span>`;
+      } else if (meta.shape === "square") {
+        iconHtml = `<span class="legend-icon" style="background-color: var(${meta.colorVar});"></span>`;
+      } else {
+        iconHtml = `<span class="legend-icon legend-triangle" style="color: var(${meta.colorVar});"></span>`;
+      }
+
+      legendHtml += `
+        <div class="legend-item">
+          ${iconHtml}
+          <span>${escapeHtml(cfg.name)}</span>
+        </div>
+      `;
+    }
+
+    legendHtml += `
+      <div class="legend-item">
+        <span class="legend-icon legend-circle" style="border: 2px solid var(--point-78); background: none;"></span>
+        <span>${escapeHtml(t("legend_0x78"))}</span>
+      </div>
+      <div class="legend-item">
+        <span style="font-weight: 700; color: var(--p2-line); font-size: 1rem; line-height: 1;">&times;</span>
+        <span>${escapeHtml(t("legend_null"))}</span>
+      </div>
+    `;
+    legend.innerHTML = legendHtml;
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+
+    if (isSample) {
+      svg += `<text x="${padL + plotW / 2}" y="${padT + plotH / 2}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-25 ${padL + plotW / 2} ${padT + plotH / 2})" class="watermark">SAMPLE</text>`;
+    }
+
+    svg += `<g stroke="var(--grid)" stroke-width="1">`;
+    if (currentScale === "log") {
+      const logTicks = [];
+      for (let decade = 1; decade <= Math.max(10, maxVal); decade *= 10) {
+        logTicks.push(decade, decade * 2, decade * 5);
+      }
+      for (let t_i = 0; t_i < logTicks.length; t_i++) {
+        const val = logTicks[t_i];
+        if (val <= maxVal) {
+          const y = getY(val);
+          svg += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}"/>`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-variant-numeric="tabular-nums">${val}</text>`;
+        }
+      }
+    } else {
+      const step = maxVal <= 100 ? 10 : Math.ceil(maxVal / 8 / 10) * 10;
+      for (let v = 0; v <= maxVal; v += step) {
+        const y = getY(v);
+        svg += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11" font-variant-numeric="tabular-nums">${v}</text>`;
+      }
+    }
+
+    const xTicks = 6;
+    for (let xi = 0; xi <= xTicks; xi++) {
+      const sVal = Math.round((xi / xTicks) * maxSeq);
+      const x = getX(sVal);
+      svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}"/>`;
+      svg += `<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-variant-numeric="tabular-nums">${sVal}</text>`;
+    }
+    svg += `</g>`;
+
+    svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--axis)" stroke-width="1.5"/>`;
+    svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--axis)" stroke-width="1.5"/>`;
+
+    svg += `<text x="${padL + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="12">${escapeHtml(t("seq_axis"))}</text>`;
+    svg += `<text x="16" y="${padT + plotH / 2}" text-anchor="middle" fill="var(--text-muted)" font-size="12" transform="rotate(-90 16 ${padT + plotH / 2})">${escapeHtml(t("latency_axis"))}</text>`;
+
+    if (yP2 >= padT && yP2 <= padT + plotH) {
+      svg += `
+        <line x1="${padL}" y1="${yP2}" x2="${padL + plotW}" y2="${yP2}" stroke="var(--p2-line)" stroke-dasharray="6,4" stroke-width="2"/>
+        <text x="${padL + plotW - 6}" y="${yP2 - 6}" text-anchor="end" fill="var(--p2-line)" font-size="12" font-weight="700">P2Server_max ${p2_ms} ms</text>
+      `;
+    }
+
+    for (let c = 0; c < configs.length; c++) {
+      const cfg = configs[c];
+      let meta = shapeConfigs.find(s => s.name === cfg.name);
+      if (!meta) meta = { name: cfg.name, colorVar: "--accent", shape: "circle" };
+
+      const ser = cfg.series || [];
+      const color = `var(${meta.colorVar})`;
+
+      for (let s = 0; s < ser.length; s++) {
+        const pt = ser[s];
+        const seq = pt[0];
+        const lat = pt[1];
+        const pending = pt[2];
+        const x = getX(seq);
+
+        if (lat === null) {
+          const yTop = padT + 8;
+          svg += `<path d="M ${x - 4} ${yTop - 4} L ${x + 4} ${yTop + 4} M ${x - 4} ${yTop + 4} L ${x + 4} ${yTop - 4}" stroke="${color}" stroke-width="2"/>`;
+        } else {
+          const y = getY(lat);
+
+          if (pending > 0) {
+            svg += `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="var(--point-78)" stroke-width="2.5" opacity="0.95"/>`;
+          }
+
+          if (meta.shape === "circle") {
+            svg += `<circle cx="${x}" cy="${y}" r="3.5" fill="${color}"/>`;
+          } else if (meta.shape === "square") {
+            svg += `<rect x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" fill="${color}"/>`;
+          } else {
+            svg += `<polygon points="${x},${y - 4.5} ${x + 4},${y + 4} ${x - 4},${y + 4}" fill="${color}"/>`;
+          }
+        }
+      }
+    }
+
+    svg += `</svg>`;
+    container.innerHTML = svg;
+  }
+
+  function renderHistograms() {
+    const grid = document.getElementById("histograms-grid");
+    if (!grid || !currentData) return;
+
+    const isSample = Boolean(currentData.sample);
+    const configs = currentData.configs || [];
+    const p2_ms = (currentData.params && currentData.params.p2_ms != null) ? currentData.params.p2_ms : 50;
+
+    grid.innerHTML = "";
+
+    const shapeConfigs = [
+      { name: "direct", colorVar: "--cfg-direct" },
+      { name: "sockd", colorVar: "--cfg-sockd" },
+      { name: "devpqc", colorVar: "--cfg-devpqc" }
+    ];
+
+    for (let c = 0; c < configs.length; c++) {
+      const cfg = configs[c];
+      const hist = cfg.hist || { counts: [], overflow: 0, bin_ms: 1, hist_max_ms: 100 };
+      const counts = hist.counts || [];
+      const overflow = hist.overflow || 0;
+      const bin_ms = hist.bin_ms || 1;
+      const hist_max_ms = hist.hist_max_ms || 100;
+
+      let meta = shapeConfigs.find(s => s.name === cfg.name);
+      if (!meta) meta = { name: cfg.name, colorVar: "--accent" };
+      const color = `var(${meta.colorVar})`;
+
+      let maxCount = overflow;
+      for (let i = 0; i < counts.length; i++) {
+        if (counts[i] > maxCount) maxCount = counts[i];
+      }
+      maxCount = Math.max(1, maxCount);
+
+      const W = 460;
+      const H = 220;
+      const padL = 45;
+      const padR = 25;
+      const padT = 25;
+      const padB = 35;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const numBins = counts.length;
+      const totalBars = numBins + 1;
+      const barW = plotW / totalBars;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+
+      if (isSample) {
+        svg += `<text x="${padL + plotW / 2}" y="${padT + plotH / 2}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-25 ${padL + plotW / 2} ${padT + plotH / 2})" class="watermark">SAMPLE</text>`;
+      }
+
+      svg += `<g stroke="var(--grid)" stroke-width="1">`;
+      const yTicks = 4;
+      for (let yi = 0; yi <= yTicks; yi++) {
+        const val = Math.round((yi / yTicks) * maxCount);
+        const y = padT + plotH - (val / maxCount) * plotH;
+        svg += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}"/>`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10" font-variant-numeric="tabular-nums">${val}</text>`;
+      }
+      svg += `</g>`;
+
+      for (let i = 0; i < numBins; i++) {
+        const cnt = counts[i];
+        if (cnt > 0) {
+          const barH = (cnt / maxCount) * plotH;
+          const x = padL + i * barW;
+          const y = padT + plotH - barH;
+          svg += `<rect x="${x}" y="${y}" width="${Math.max(1, barW - 0.5)}" height="${barH}" fill="${color}" opacity="0.85"/>`;
+        }
+      }
+
+      if (overflow > 0) {
+        const oH = (overflow / maxCount) * plotH;
+        const x = padL + numBins * barW;
+        const y = padT + plotH - oH;
+        svg += `<rect x="${x}" y="${y}" width="${Math.max(1, barW - 0.5)}" height="${oH}" fill="var(--p2-line)" opacity="0.85"/>`;
+      }
+
+      const p2BinIdx = Math.floor(p2_ms / bin_ms);
+      if (p2BinIdx >= 0 && p2BinIdx <= numBins) {
+        const xP2 = padL + p2BinIdx * barW;
+        svg += `
+          <line x1="${xP2}" y1="${padT}" x2="${xP2}" y2="${padT + plotH}" stroke="var(--p2-line)" stroke-dasharray="4,3" stroke-width="1.5"/>
+          <text x="${xP2 + 4}" y="${padT + 12}" fill="var(--p2-line)" font-size="10" font-weight="700">${escapeHtml(String(p2_ms))} ms</text>
+        `;
+      }
+
+      svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--axis)" stroke-width="1"/>`;
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--axis)" stroke-width="1"/>`;
+
+      svg += `<text x="${padL}" y="${padT + plotH + 16}" text-anchor="start" fill="var(--text-muted)" font-size="10">0 ms</text>`;
+      svg += `<text x="${padL + numBins * barW}" y="${padT + plotH + 16}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${hist_max_ms} ms</text>`;
+      // second line: on the same line it ran into the '${hist_max_ms} ms' label ('Over100ms', 11-16 capture)
+      svg += `<text x="${padL + plotW}" y="${padT + plotH + 30}" text-anchor="end" fill="var(--p2-line)" font-size="10">${escapeHtml(t("overflow"))}</text>`;
+
+      svg += `</svg>`;
+
+      const card = document.createElement("div");
+      card.className = "hist-card";
+      const sampleTagHtml = isSample ? `<span class="sample-tag">${escapeHtml(t("sample_tag"))}</span>` : "";
+      card.innerHTML = `
+        <div class="hist-card-title" style="color: ${color};">
+          ${escapeHtml(cfg.name)} ${sampleTagHtml}
+        </div>
+        <div class="svg-container">${svg}</div>
+      `;
+      grid.appendChild(card);
+    }
+  }
+
+  function handleFiles(files) {
+    if (!files || files.length === 0) return;
+    const file = files[0];
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        loadDataset(parsed, file.name);
+      } catch (err) {
+        showError("err_parse_failed", ": " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function isLivePathSafe(p) {
+    if (typeof p !== "string" || !p) return false;
+    if (p.includes(":")) return false;
+    if (p.startsWith("/") || p.startsWith("\\")) return false;
+    if (p.includes("..")) return false;
+    if (p.includes("\\")) return false;
+    return true;
+  }
+
+  function initLive() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const livePath = urlParams.get("live");
+    if (!livePath) return;
+
+    if (!isLivePathSafe(livePath)) {
+      // showError writes textContent, so the path is shown as plain text
+      showError("err_live_rejected", " (" + livePath + ")");
+      return;
+    }
+
+    const everySec = Math.max(1, parseFloat(urlParams.get("every")) || 5);
+    showLiveBanner("live_status_active", ": " + livePath + " (" + everySec + "s)");
+
+    function fetchLiveData() {
+      fetch(livePath)
+        .then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(json => {
+          loadDataset(json, livePath);
+        })
+        .catch(err => {
+          showError("live_status_error", ": " + err.message);
+        });
+    }
+
+    fetchLiveData();
+    setInterval(fetchLiveData, everySec * 1000);
+  }
+
+  document.getElementById("lang-select").addEventListener("change", function(e) {
+    currentLang = e.target.value;
+    try {
+      localStorage.setItem("qnx-pqc-lang", currentLang);
+    } catch (err) {}
+    document.documentElement.setAttribute("lang", currentLang);
+    renderDashboard();
+  });
+
+  document.getElementById("theme-btn").addEventListener("click", function() {
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("qnx-pqc-theme", currentTheme);
+    } catch (err) {}
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    renderDashboard();
+  });
+
+  document.getElementById("btn-scale-linear").addEventListener("click", function() {
+    if (currentScale !== "linear") {
+      currentScale = "linear";
+      renderDashboard();
+    }
+  });
+
+  document.getElementById("btn-scale-log").addEventListener("click", function() {
+    if (currentScale !== "log") {
+      currentScale = "log";
+      renderDashboard();
+    }
+  });
+
+  const fileInput = document.getElementById("file-input");
+  document.getElementById("file-btn").addEventListener("click", function() {
+    fileInput.click();
+  });
+  fileInput.addEventListener("change", function(e) {
+    handleFiles(e.target.files);
+  });
+
+  const dropZone = document.getElementById("drop-zone");
+  dropZone.addEventListener("click", function() {
+    fileInput.click();
+  });
+  dropZone.addEventListener("dragover", function(e) {
+    e.preventDefault();
+    dropZone.classList.add("dragover");
+  });
+  dropZone.addEventListener("dragleave", function(e) {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+  });
+  dropZone.addEventListener("drop", function(e) {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+    handleFiles(e.dataTransfer.files);
+  });
+
+  // Embedded summary.json (static copy for screenshots) or the synthetic sample
+  let embedded = null;
+  const embEl = document.getElementById("embedded-summary");
+  if (embEl && embEl.textContent.trim()) {
+    try {
+      embedded = JSON.parse(embEl.textContent);
+    } catch (err) {
+      showError("err_invalid_schema", "");
+    }
+  }
+  if (!embedded || !loadDataset(embedded, "summary.json")) {
+    const sampleData = makeSample();
+    loadDataset(sampleData, "");
+  }
+
+  // Check URL query parameters for live mode
+  initLive();
+})();
+</script>
+</body>
+</html>

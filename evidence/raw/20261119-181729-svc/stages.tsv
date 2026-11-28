@@ -1,0 +1,17 @@
+env	PASS	qnx-x86_64
+fetch	PASS	sha256=162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae
+build	PASS	warnings 11
+target	PASS	kvm QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+push	PASS	267 files
+keys	PASS	ecu key on target, certificates and bundle pushed
+service	PASS	pid 10534933 backend devpqc:/dev/pqc/ctl
+sigver	PASS	15/15, mutated PASS 0
+ietf	PASS	rows 51 pass 51 tampered rejected 102/102
+stress	PASS	STRESS backend=devpqc clients=8 requests=800 ok=800 errors=0 PASS
+priority	PASS	client 60 served at 60
+keyscan	PASS	after one auth each: diagd ABSENT, service FOUND, diagd direct FOUND
+uds29	PASS	accepted, 10 PASS lines
+ota	PASS	installed (sha256 matches), tampered REJECTED
+stats	PASS	15 lines
+bench	SKIP	QNX_SVC_BENCH=0
+secrets	PASS	no *.sk, *.pem or private key blocks in out/

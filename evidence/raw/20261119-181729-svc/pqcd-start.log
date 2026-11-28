@@ -1,0 +1,2 @@
+pqcd: PQCD_PRIO_PROBE build (lock_ocb is, open is wrapped)
+pqcd started: threads=4 pool_prio=10 prio_mode=inherit ctl=/dev/pqc/ctl stats=/dev/pqc/stats

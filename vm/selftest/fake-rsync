@@ -1,0 +1,11 @@
+#!/bin/bash
+# Test double for rsync (vm/cycle-selftest.sh): 'fakehost:<path>' becomes $FAKE_HOME/<path>, '-e <cmd>' is dropped.
+args=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -e) shift 2 ;;
+        fakehost:*) args+=("$FAKE_HOME/${1#fakehost:}"); shift ;;
+        *) args+=("$1"); shift ;;
+    esac
+done
+exec "$FAKE_REAL_RSYNC" "${args[@]}"

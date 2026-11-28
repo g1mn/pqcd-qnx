@@ -1,0 +1,76 @@
+qnxsoftwarecenter_clt version 2.0.4:v202501021438
+Copyright (c) 2010, 2026 BlackBerry Limited. All Rights Reserved.
+Application to manage qnx software center packages using command line interface
+Usage:
+  qnxsoftwarecenter_clt <options>
+  -help                - print this help
+  -selfUpdate          - update software center if possible (should be the only command)
+  -version             - print version
+  -myqnx.user <user>   - myqnx username
+  -myqnx.password <password> - myqnx password
+  -D <var=value>       - define variable (can be used in text recipe)
+  -proxy.user <user>   - http/https proxy username
+  -proxy.password <password> - http/https proxy password
+  -proxy.host <host>   - http/https proxy host
+  -proxy.port <port>   - http/https proxy port
+  -mirror              - mirror remote metadata into local repo or load dropins
+  -mirrorBaseline <baselineId> - mirror remote metadata only for selected baseline
+  -offline             - do not attempt to syncronize with remote servers
+  -testConnections     - test networking connections
+  -addLicenseKey <key> - activate license key
+  -activateAll         - activate all license keys that require remote activation
+  -deactivateAll       - deactivate all license keys that were activated
+  -listLicenseKeys     - list all license keys
+  -syncLicenseKeys     - retrieve registered licenses keys from server account (requires myQNX credentials)
+  -uninstallBaseline <installation path> - remove baseline installation completely
+  -cleanInstall        - remove baseline installation before installing a new one
+  -clearDropins        - clear dropins folder
+  -importAndInstall <input package or text patch set> - import and install package or packages listed in patchset
+  -unlockPatchSet <id> - unlock patch set
+  -destination <installation path> - set installation path
+  -installPackage <versionedPackageId> - install package/s (separated by comma)
+  -downloadPackage <versionedPackageId> - download package/s, do not install
+  -uninstallPackage <versionedPackageId> - uninstall package/s
+  -updatePackage <versionedPackageId> - update package/s
+  -repairPackage <versionedPackageId> - repair package/s
+  -unmanaged           - perform unmanaged installation or download (i.e. install packages without dependency baseline install, dependency resolution and filter checks)
+  -updateAll           - update all
+  -listUpdates         - list updates
+  -listInstalledRoots  - list all installed root packages
+  -listInstalled       - list all installed packages
+  -installBaseline <versionedPackageId> - install baseline
+  -list                - list all packages (accessible or not)
+  -listAccessible      - list all accessible packages
+  -listQuery <query>   - list all available packages with query
+  -verifyInstallation  - verify current active installation, sets an exit code of 4 on failure
+  -setPolicy <policy>  - set update policy
+  -setExperimentalEnabled - set installation of experimental packages
+  -useInstallationVariant <key>=<value> - set installation variant based of license features, i.e. lic.buildserver=true
+  -listInstallationProperties - list properties of the active installation
+  -downloadOnly        - only download packages, do not install
+  -empty               - create empty installation
+  -fileInfo <file path> - analyze file (from installation) and print report
+  -fileSearch <query>  - find file on server using query paramers and print report, acceptable parameters: [path, packageId, version, digestSHA512, status, buildId, sortOrder, pageNo, baseline, pageSize, details]
+  -reportImportQScan <qscan report> - process qscan input file and print report
+  -reportArch <target architecture> - set target architecture for qscan import
+  -reportTemplate <presentationId> - set output format template, possible values: subsystem, packages, targetscan, notice, runtimecomponent, all
+  -reportSaveAs <file> - set output file to save report to
+  -reportFormat <format> - set report format, supported value: csv, useinfo
+  -exportPatchSet <output file> [<packager options...>] - export a patch set from an installation and save in file specified by argument
+  -exportPatchSetText <output file> - export a patch set as text file from an installation and save in file specified by argument
+  -includeHostPackages - when using -exportPatchSet* option, if set to false do not include host packages
+  -listProfiles        - list installations
+  -installationDeployAs <file path> - path to folder or zip file to write deployed installation
+  -deploySdpInstallation <path> - SDP installation to deploy
+  -deployMomenticsIdeInstallation <path> - Momentics IDE installation to deploy
+  -deployLicense <key> - License key to deploy
+  -flexLicenseServer <port@host> - FlexLM License Server address associated with the deployed license
+  -forceOverwrite      - Overwrite existing deployed installation (exisiting contents will be deleted)
+Where:
+   <versionedPackageId> - <packageId> or <packageId>/<packageVersion>
+
+Examples:
+Install 7.0 baseline into /opt/qnx/qnx700
+   qnxsoftwarecenter_clt -installBaseline com.qnx.sdp/7.0 -destination /opt/qnx/qnx700
+List available packages
+   qnxsoftwarecenter_clt -list

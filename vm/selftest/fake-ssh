@@ -1,0 +1,13 @@
+#!/bin/bash
+# Test double for ssh (vm/cycle-selftest.sh). Host 'fakehost' runs the command locally in $FAKE_HOME.
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -o|-F|-i|-p|-l) shift 2 ;;
+        -*) shift ;;
+        *) break ;;
+    esac
+done
+host="$1"; shift
+[ "$host" = fakehost ] || { echo "fake ssh: unknown host $host" >&2; exit 255; }
+cd "$FAKE_HOME" || exit 255
+HOME="$FAKE_HOME" exec bash -c "$*"

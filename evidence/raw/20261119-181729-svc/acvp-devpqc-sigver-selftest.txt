@@ -1,0 +1,23 @@
+CASE dsa.sigver.pure 31 FAIL expected=accept actual=reject ctx=13B reason=modified signature - z
+CASE dsa.sigver.pure 32 FAIL expected=accept actual=reject ctx=159B reason=modified signature - hint
+CASE dsa.sigver.pure 33 FAIL expected=reject actual=accept ctx=142B reason=valid signature and message - signature should verify successfully
+CASE dsa.sigver.pure 34 FAIL expected=accept actual=reject ctx=141B reason=modified signature - commitment
+CASE dsa.sigver.pure 35 FAIL expected=accept actual=reject ctx=181B reason=modified message
+CASE dsa.sigver.pure 36 FAIL expected=accept actual=reject ctx=229B reason=modified signature - z
+CASE dsa.sigver.pure 37 FAIL expected=accept actual=reject ctx=61B reason=modified signature - commitment
+CASE dsa.sigver.pure 38 FAIL expected=accept actual=reject ctx=163B reason=modified signature - hint
+CASE dsa.sigver.pure 39 FAIL expected=accept actual=reject ctx=0B reason=modified message
+CASE dsa.sigver.pure 40 FAIL expected=accept actual=reject ctx=135B reason=modified signature - z
+CASE dsa.sigver.pure 41 FAIL expected=accept actual=reject ctx=38B reason=modified signature - hint
+CASE dsa.sigver.pure 42 FAIL expected=accept actual=reject ctx=255B reason=modified signature - commitment
+CASE dsa.sigver.pure 43 FAIL expected=reject actual=accept ctx=149B reason=valid signature and message - signature should verify successfully
+CASE dsa.sigver.pure 44 FAIL expected=reject actual=accept ctx=133B reason=valid signature and message - signature should verify successfully
+CASE dsa.sigver.pure 45 FAIL expected=accept actual=reject ctx=148B reason=modified message
+RESULT service-mutated dsa.sigver.pure 0/15
+# stats pqcd-stats v1
+# stats backend devpqc threads 4 prio_mode inherit
+# stats p2_budget_ms 50
+# stats prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+# stats 10 31 31 171 271 271 0 24 168 268
+# stats all 31 31 171 271 271 0 24 168 268
+# exit=1, service path

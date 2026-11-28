@@ -1,0 +1,197 @@
+# KAT liboqs ACVP (2026-11-16 13:40:47 UTC) mode=qnx accel=kvm
+# vectors: NIST ACVP-Server 975de31eb83d87039ec88934fdc47d8c312b892d / cases: /data/pqc/cases
+$ /data/pqc/bin/acvp_oqs /data/pqc/cases
+# acvp_oqs liboqs-0.16.0 ML-KEM-768 ML-DSA-65 cases=/data/pqc/cases
+CASE kem.keygen 26 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 27 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 28 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 29 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 30 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 31 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 32 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 33 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 34 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 35 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 36 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 37 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 38 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 39 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 40 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 41 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 42 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 43 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 44 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 45 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 46 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 47 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 48 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 49 PASS ek 1184B match dk 2400B match
+CASE kem.keygen 50 PASS ek 1184B match dk 2400B match
+RESULT liboqs-0.16.0 kem.keygen 25/25
+CASE kem.encap 26 PASS c 1088B match K 32B match
+CASE kem.encap 27 PASS c 1088B match K 32B match
+CASE kem.encap 28 PASS c 1088B match K 32B match
+CASE kem.encap 29 PASS c 1088B match K 32B match
+CASE kem.encap 30 PASS c 1088B match K 32B match
+CASE kem.encap 31 PASS c 1088B match K 32B match
+CASE kem.encap 32 PASS c 1088B match K 32B match
+CASE kem.encap 33 PASS c 1088B match K 32B match
+CASE kem.encap 34 PASS c 1088B match K 32B match
+CASE kem.encap 35 PASS c 1088B match K 32B match
+CASE kem.encap 36 PASS c 1088B match K 32B match
+CASE kem.encap 37 PASS c 1088B match K 32B match
+CASE kem.encap 38 PASS c 1088B match K 32B match
+CASE kem.encap 39 PASS c 1088B match K 32B match
+CASE kem.encap 40 PASS c 1088B match K 32B match
+CASE kem.encap 41 PASS c 1088B match K 32B match
+CASE kem.encap 42 PASS c 1088B match K 32B match
+CASE kem.encap 43 PASS c 1088B match K 32B match
+CASE kem.encap 44 PASS c 1088B match K 32B match
+CASE kem.encap 45 PASS c 1088B match K 32B match
+CASE kem.encap 46 PASS c 1088B match K 32B match
+CASE kem.encap 47 PASS c 1088B match K 32B match
+CASE kem.encap 48 PASS c 1088B match K 32B match
+CASE kem.encap 49 PASS c 1088B match K 32B match
+CASE kem.encap 50 PASS c 1088B match K 32B match
+RESULT liboqs-0.16.0 kem.encap 25/25
+CASE kem.decap 86 PASS K 32B match (valid decapsulation)
+CASE kem.decap 87 PASS K 32B match (valid decapsulation)
+CASE kem.decap 88 PASS K 32B match (modified ciphertext)
+CASE kem.decap 89 PASS K 32B match (valid decapsulation)
+CASE kem.decap 90 PASS K 32B match (valid decapsulation)
+CASE kem.decap 91 PASS K 32B match (modified ciphertext)
+CASE kem.decap 92 PASS K 32B match (modified ciphertext)
+CASE kem.decap 93 PASS K 32B match (modified ciphertext)
+CASE kem.decap 94 PASS K 32B match (valid decapsulation)
+CASE kem.decap 95 PASS K 32B match (modified ciphertext)
+RESULT liboqs-0.16.0 kem.decap 10/10
+CASE kem.ekcheck 136 PASS expected=accept actual=accept (valid encapsulation key)
+CASE kem.ekcheck 137 PASS expected=reject actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 138 PASS expected=reject actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 139 PASS expected=accept actual=accept (valid encapsulation key)
+CASE kem.ekcheck 140 PASS expected=accept actual=accept (valid encapsulation key)
+CASE kem.ekcheck 141 PASS expected=reject actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 142 PASS expected=reject actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 143 PASS expected=accept actual=accept (valid encapsulation key)
+CASE kem.ekcheck 144 PASS expected=accept actual=accept (valid encapsulation key)
+CASE kem.ekcheck 145 PASS expected=reject actual=reject (noisy linear system values too large)
+RESULT liboqs-0.16.0 kem.ekcheck 10/10
+CASE kem.dkcheck 126 PASS expected=accept actual=accept (valid decapsulation key)
+CASE kem.dkcheck 127 PASS expected=accept actual=accept (valid decapsulation key)
+CASE kem.dkcheck 128 PASS expected=reject actual=reject (modified H)
+CASE kem.dkcheck 129 PASS expected=accept actual=accept (valid decapsulation key)
+CASE kem.dkcheck 130 PASS expected=accept actual=accept (valid decapsulation key)
+CASE kem.dkcheck 131 PASS expected=accept actual=accept (valid decapsulation key)
+CASE kem.dkcheck 132 PASS expected=reject actual=reject (modified H)
+CASE kem.dkcheck 133 PASS expected=reject actual=reject (modified H)
+CASE kem.dkcheck 134 PASS expected=reject actual=reject (modified H)
+CASE kem.dkcheck 135 PASS expected=reject actual=reject (modified H)
+RESULT liboqs-0.16.0 kem.dkcheck 10/10
+CASE dsa.keygen 26 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 27 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 28 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 29 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 30 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 31 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 32 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 33 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 34 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 35 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 36 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 37 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 38 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 39 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 40 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 41 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 42 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 43 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 44 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 45 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 46 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 47 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 48 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 49 PASS pk 1952B match sk 4032B match
+CASE dsa.keygen 50 PASS pk 1952B match sk 4032B match
+RESULT liboqs-0.16.0 dsa.keygen 25/25
+CASE dsa.sigver.pure 31 PASS expected=reject actual=reject ctx=13B (modified signature - z)
+CASE dsa.sigver.pure 32 PASS expected=reject actual=reject ctx=159B (modified signature - hint)
+CASE dsa.sigver.pure 33 PASS expected=accept actual=accept ctx=142B (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.pure 34 PASS expected=reject actual=reject ctx=141B (modified signature - commitment)
+CASE dsa.sigver.pure 35 PASS expected=reject actual=reject ctx=181B (modified message)
+CASE dsa.sigver.pure 36 PASS expected=reject actual=reject ctx=229B (modified signature - z)
+CASE dsa.sigver.pure 37 PASS expected=reject actual=reject ctx=61B (modified signature - commitment)
+CASE dsa.sigver.pure 38 PASS expected=reject actual=reject ctx=163B (modified signature - hint)
+CASE dsa.sigver.pure 39 PASS expected=reject actual=reject ctx=0B (modified message)
+CASE dsa.sigver.pure 40 PASS expected=reject actual=reject ctx=135B (modified signature - z)
+CASE dsa.sigver.pure 41 PASS expected=reject actual=reject ctx=38B (modified signature - hint)
+CASE dsa.sigver.pure 42 PASS expected=reject actual=reject ctx=255B (modified signature - commitment)
+CASE dsa.sigver.pure 43 PASS expected=accept actual=accept ctx=149B (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.pure 44 PASS expected=accept actual=accept ctx=133B (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.pure 45 PASS expected=reject actual=reject ctx=148B (modified message)
+RESULT liboqs-0.16.0 dsa.sigver.pure 15/15
+# dsa.sigver.prehash: PH(M) computed on the host by python3 hashlib (as liboqs tests/test_acvp_vectors.py does); the target runs HashML-DSA verify_internal
+CASE dsa.sigver.prehash 46 PASS expected=accept actual=accept hashAlg=SHA3-256 (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.prehash 47 PASS expected=reject actual=reject hashAlg=SHA2-512 (modified signature - hint)
+CASE dsa.sigver.prehash 48 PASS expected=reject actual=reject hashAlg=SHA2-224 (modified signature - hint)
+CASE dsa.sigver.prehash 49 PASS expected=reject actual=reject hashAlg=SHA2-224 (modified signature - commitment)
+CASE dsa.sigver.prehash 50 PASS expected=reject actual=reject hashAlg=SHA2-512/256 (modified signature - commitment)
+CASE dsa.sigver.prehash 51 PASS expected=reject actual=reject hashAlg=SHAKE-128 (modified signature - z)
+CASE dsa.sigver.prehash 52 PASS expected=accept actual=accept hashAlg=SHA2-384 (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.prehash 53 PASS expected=reject actual=reject hashAlg=SHA3-512 (modified signature - z)
+CASE dsa.sigver.prehash 54 PASS expected=accept actual=accept hashAlg=SHA3-224 (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.prehash 55 PASS expected=reject actual=reject hashAlg=SHA2-512/256 (modified message)
+CASE dsa.sigver.prehash 56 PASS expected=reject actual=reject hashAlg=SHA2-256 (modified signature - z)
+CASE dsa.sigver.prehash 57 PASS expected=reject actual=reject hashAlg=SHAKE-256 (modified signature - hint)
+CASE dsa.sigver.prehash 58 PASS expected=reject actual=reject hashAlg=SHA2-512/224 (modified message)
+CASE dsa.sigver.prehash 59 PASS expected=reject actual=reject hashAlg=SHA2-384 (modified message)
+CASE dsa.sigver.prehash 60 PASS expected=reject actual=reject hashAlg=SHA3-384 (modified signature - commitment)
+RESULT liboqs-0.16.0 dsa.sigver.prehash 15/15
+CASE dsa.sigver.internal 136 PASS expected=reject actual=reject (modified signature - hint)
+CASE dsa.sigver.internal 137 PASS expected=reject actual=reject (modified signature - hint)
+CASE dsa.sigver.internal 138 PASS expected=reject actual=reject (modified message)
+CASE dsa.sigver.internal 139 PASS expected=reject actual=reject (modified signature - z)
+CASE dsa.sigver.internal 140 PASS expected=reject actual=reject (modified signature - z)
+CASE dsa.sigver.internal 141 PASS expected=reject actual=reject (modified signature - commitment)
+CASE dsa.sigver.internal 142 PASS expected=reject actual=reject (modified signature - commitment)
+CASE dsa.sigver.internal 143 PASS expected=accept actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.internal 144 PASS expected=reject actual=reject (modified signature - z)
+CASE dsa.sigver.internal 145 PASS expected=reject actual=reject (modified signature - hint)
+CASE dsa.sigver.internal 146 PASS expected=accept actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.internal 147 PASS expected=reject actual=reject (modified message)
+CASE dsa.sigver.internal 148 PASS expected=reject actual=reject (modified message)
+CASE dsa.sigver.internal 149 PASS expected=reject actual=reject (modified signature - commitment)
+CASE dsa.sigver.internal 150 PASS expected=accept actual=accept (valid signature and message - signature should verify successfully)
+RESULT liboqs-0.16.0 dsa.sigver.internal 15/15
+CASE dsa.sigver.mu 121 PASS expected=accept actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.mu 122 PASS expected=accept actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.mu 123 PASS expected=reject actual=reject (modified signature - commitment)
+CASE dsa.sigver.mu 124 PASS expected=reject actual=reject (modified message)
+CASE dsa.sigver.mu 125 PASS expected=reject actual=reject (modified message)
+CASE dsa.sigver.mu 126 PASS expected=reject actual=reject (modified signature - z)
+CASE dsa.sigver.mu 127 PASS expected=reject actual=reject (modified signature - commitment)
+CASE dsa.sigver.mu 128 PASS expected=accept actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.mu 129 PASS expected=reject actual=reject (modified signature - hint)
+CASE dsa.sigver.mu 130 PASS expected=reject actual=reject (modified signature - commitment)
+CASE dsa.sigver.mu 131 PASS expected=reject actual=reject (modified signature - z)
+CASE dsa.sigver.mu 132 PASS expected=reject actual=reject (modified message)
+CASE dsa.sigver.mu 133 PASS expected=reject actual=reject (modified signature - hint)
+CASE dsa.sigver.mu 134 PASS expected=reject actual=reject (modified signature - z)
+CASE dsa.sigver.mu 135 PASS expected=reject actual=reject (modified signature - hint)
+RESULT liboqs-0.16.0 dsa.sigver.mu 15/15
+CASE dsa.siggen.det 31 PASS sig 3309B match
+CASE dsa.siggen.det 32 PASS sig 3309B match
+CASE dsa.siggen.det 33 PASS sig 3309B match
+CASE dsa.siggen.det 34 PASS sig 3309B match
+CASE dsa.siggen.det 35 PASS sig 3309B match
+CASE dsa.siggen.det 36 PASS sig 3309B match
+CASE dsa.siggen.det 37 PASS sig 3309B match
+CASE dsa.siggen.det 38 PASS sig 3309B match
+CASE dsa.siggen.det 39 PASS sig 3309B match
+CASE dsa.siggen.det 40 PASS sig 3309B match
+CASE dsa.siggen.det 41 PASS sig 3309B match
+CASE dsa.siggen.det 42 PASS sig 3309B match
+CASE dsa.siggen.det 43 PASS sig 3309B match
+CASE dsa.siggen.det 44 PASS sig 3309B match
+CASE dsa.siggen.det 45 PASS sig 3309B match
+RESULT liboqs-0.16.0 dsa.siggen.det 15/15
+# exit=0, 0s

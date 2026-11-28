@@ -1,0 +1,4 @@
+dev_kvm crw-rw---- 1 root kvm 10, 232 Nov 16 13:37 /dev/kvm
+user in kvm group
+host_nproc 4
+host_mem_available_mb 15422

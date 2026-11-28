@@ -1,0 +1,483 @@
+# QX12 priority check, mode qnx, 2026-11-19T08:31:38Z
+### inherit (normal channel): pqc-stress -c 2 -p 60,10 -s 1 -t 15 (ML-DSA-87 slot 1), service pid 10534933
+## sample 1 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f READY                                      
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    60f RUNNING                                    
+10534933   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 2 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f READY          1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             60f RUNNING                                    
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             10f READY                                      
+## sample 3 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    60f RUNNING                                    
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY          1                           
+10534933   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             60f RUNNING                                    
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f READY          1                           
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 4 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY                                      
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 5 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    60f RUNNING                                    
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f READY                                      
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 6 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    60f RUNNING                                    
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY          1                           
+10534933   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f READY                                      
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 7 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f READY          1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    60f RUNNING                                    
+10534933   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 8 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY                                      
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f READY                                      
+## sample 9 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY                                      
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE                                    
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 10 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY                                      
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f READY                                      
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 11 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY          1                           
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f READY                                      
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 12 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f READY                                      
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             60f RUNNING                                    
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             10f READY                                      
+## sample 13 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    60f REPLY          131081                      
+10534933   4 ./bin/pqcd                    10f SEND           131081                      
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 14 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    60f RUNNING                                    
+10534933   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f READY                                      
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 15 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    60f RUNNING        131081                      
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE                                    
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 16 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    60f RUNNING                                    
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY          1                           
+10534933   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             60f RUNNING                                    
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 17 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f READY          1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f READY                                      
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 18 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f READY          1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             60f RUNNING                                    
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             60f RUNNING                                    
+## sample 19 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f READY                                      
+10534933   4 ./bin/pqcd                    60f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f RECEIVE        1                           
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             60f RUNNING                                    
+10534933   4 pqcd-pool             10f RECEIVE        1                           
+## sample 20 inherit (normal channel)
+     pid tid name                         prio STATE          Blocked                     
+10534933   1 ./bin/pqcd                    60f RUNNING                                    
+10534933   2 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   3 ./bin/pqcd                    10f RECEIVE        1                           
+10534933   4 ./bin/pqcd                    60f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+10534933   1 pqcd-pool             10f READY                                      
+10534933   2 pqcd-pool             10f RECEIVE        1                           
+10534933   3 pqcd-pool             10f RECEIVE        1                           
+10534933   4 pqcd-pool             60f RUNNING                                    
+CLIENT 0 prio_req 60 prio_run 60 requests 14564 ok 14564 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 647 p99_us 2123 max_us 4817
+CLIENT 1 prio_req 10 prio_run 10 requests 13662 ok 13662 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 686 p99_us 2271 max_us 4977
+STRESS backend=devpqc clients=2 requests=28226 ok=28226 errors=0 PASS
+### inherit (normal channel): service statistics
+pqcd-stats v1
+backend devpqc threads 4 prio_mode inherit
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 29198 29198 385 2325 4718 0 206 379 2054
+60 29129 29129 383 1853 4793 0 0 380 1851
+all 58327 58327 384 2120 4793 0 206 379 1949
+pqcd-stats v1
+backend devpqc threads 4 prio_mode inherit
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 29199 29199 385 2325 17030 0 206 379 2055
+60 29129 29129 383 1853 4793 0 0 380 1851
+all 58328 58328 384 2121 17030 0 206 379 1949
+prio_trace client_prio 10 requests 29199 thread_prio_min 10 thread_prio_max 60 assigned_min 10 assigned_max 10
+prio_trace client_prio 60 requests 29129 thread_prio_min 60 thread_prio_max 60 assigned_min 60 assigned_max 60
+### fixed (-F, _NTO_CHF_FIXED_PRIORITY): pqc-stress -c 2 -p 60,10 -s 1 -t 15 (ML-DSA-87 slot 1), service pid 11386901
+## sample 1 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f SEND           131081                      
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f READY                                      
+11386901   4 pqcd-pool             10f READY                                      
+## sample 2 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RECEIVE                                    
+11386901   3 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f READY                                      
+## sample 3 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RUNNING                                    
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f READY          1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f RUNNING                                    
+## sample 4 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RUNNING                                    
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f RECEIVE        1                           
+## sample 5 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RUNNING                                    
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f RECEIVE        1                           
+## sample 6 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f RECEIVE                                    
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f READY                                      
+11386901   3 pqcd-pool             10f RECEIVE                                    
+11386901   4 pqcd-pool             10f READY                                      
+## sample 7 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RUNNING        1                           
+11386901   4 pqcd-pool             10f RUNNING                                    
+## sample 8 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f READY          1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RUNNING        1                           
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f RUNNING                                    
+## sample 9 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RUNNING                                    
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f READY                                      
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f SEND                                       
+## sample 10 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RUNNING                                    
+11386901   3 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   4 ./bin/pqcd                    10f RUNNING                                    
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f READY                                      
+11386901   4 pqcd-pool             10f READY                                      
+## sample 11 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f RUNNING        1                           
+## sample 12 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RUNNING        131081                      
+11386901   3 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   4 ./bin/pqcd                    10f READY          1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f READY                                      
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f RECEIVE        1                           
+## sample 13 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f READY                                      
+11386901   4 pqcd-pool             10f RUNNING                                    
+## sample 14 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RUNNING                                    
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f RECEIVE        1                           
+## sample 15 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RUNNING                                    
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f READY                                      
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f RECEIVE        1                           
+## sample 16 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f RECEIVE                                    
+## sample 17 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RUNNING                                    
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f RECEIVE        1                           
+## sample 18 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f READY                                      
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RUNNING                                    
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f RUNNING                                    
+## sample 19 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f READY                                      
+11386901   3 ./bin/pqcd                    10f REPLY                                      
+11386901   4 ./bin/pqcd                    10f RECEIVE        1                           
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RECEIVE        1                           
+11386901   3 pqcd-pool             10f RUNNING                                    
+11386901   4 pqcd-pool             10f READY                                      
+## sample 20 fixed (-F, _NTO_CHF_FIXED_PRIORITY)
+     pid tid name                         prio STATE          Blocked                     
+11386901   1 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   2 ./bin/pqcd                    10f RECEIVE        1                           
+11386901   3 ./bin/pqcd                    10f RUNNING                                    
+11386901   4 ./bin/pqcd                    10f READY                                      
+     pid tid thread name          prio STATE          Blocked                     
+11386901   1 pqcd-pool             10f RECEIVE        1                           
+11386901   2 pqcd-pool             10f RUNNING                                    
+11386901   3 pqcd-pool             10f RECEIVE        1                           
+11386901   4 pqcd-pool             10f RUNNING                                    
+CLIENT 0 prio_req 60 prio_run 60 requests 14179 ok 14179 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 645 p99_us 2205 max_us 3986
+CLIENT 1 prio_req 10 prio_run 10 requests 14112 ok 14112 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 668 p99_us 2155 max_us 3942
+STRESS backend=devpqc clients=2 requests=28291 ok=28291 errors=0 PASS
+### fixed (-F, _NTO_CHF_FIXED_PRIORITY): service statistics
+pqcd-stats v1
+backend devpqc threads 4 prio_mode fixed:10
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 28225 28225 381 1876 3890 0 0 379 1873
+60 28359 28359 384 1858 3968 0 0 379 1843
+all 56584 56584 382 1872 3968 0 0 379 1859
+pqcd-stats v1
+backend devpqc threads 4 prio_mode fixed:10
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 28226 28226 381 1877 16342 0 0 379 1874
+60 28359 28359 384 1858 3968 0 0 379 1843
+all 56585 56585 382 1872 16342 0 0 379 1859
+prio_trace client_prio 10 requests 28226 thread_prio_min 10 thread_prio_max 10 assigned_min 10 assigned_max 10
+prio_trace client_prio 60 requests 28359 thread_prio_min 10 thread_prio_max 10 assigned_min 10 assigned_max 10

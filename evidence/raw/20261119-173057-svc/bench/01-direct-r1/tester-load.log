@@ -1,0 +1,1 @@
+authentications=500 requests=1000 positive=1000 negative=0 unexpected=0 no_response=0 conn_error=0 late_starts=0

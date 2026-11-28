@@ -1,0 +1,49 @@
+#!/bin/bash
+# Test double for mkqnximage used by vm/selftest/smoke-selftest.sh (vm/target-smoke.sh paths). NOT QNX.
+# The image label is the folder: a folder named qemu is the QSTI image, anything else the minimal image.
+#   --help        option list; SMOKE_HELP_DROP=<option> leaves one out
+#   --options     one line
+#   ... --build   fails when SMOKE_FAIL_BUILD lists the label, or when SMOKE_REJECT_PUB=1 and --ssh-ident ends in .pub
+#   --run=<x>     starts the fake qemu (qnx-double/qemu-system-x86_64) in the foreground, pid in output/qemu.pid
+#   --getip       127.0.0.1 once the fake qemu runs; nothing when SMOKE_NO_IP lists the label, nothing for the
+#                 first SMOKE_IP_AFTER calls. Like the real tool it exits 0 when it found no address.
+#   --stop        stops the fake qemu (pid from output/qemu.pid, as the real qemu/stopimage does)
+D="${QNX_DOUBLE_DIR:?}"
+label=minimal; [ "$(basename "$PWD")" = qemu ] && label=qsti
+PIDF="$PWD/output/qemu.pid"
+alive() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
+listed() { case ",$1," in *",$label,"*) return 0 ;; esac; return 1; }
+case "${1:-}" in
+    --help)
+        for o in --type --arch --hostname --ssh-ident --build --run --getip --stop --options; do
+            [ "$o" = "${SMOKE_HELP_DROP:-}" ] || echo "  $o   (test double)"
+        done; exit 0 ;;
+    --options) echo "options of the $label test double image"; exit 0 ;;
+    --run=*)
+        mkdir -p output && echo $$ > "$PIDF"
+        exec "$D/bin/qemu-system-x86_64" -accel tcg -display none -m 1G "(smoke test double $label)" ;;
+    --getip)
+        listed "${SMOKE_NO_IP:-}" && { echo "Failed to find address (test double)" >&2; exit 0; }
+        n=$(( $(cat .getip-calls 2>/dev/null || echo 0) + 1 )); echo "$n" > .getip-calls
+        [ "$n" -gt "${SMOKE_IP_AFTER:-0}" ] || { echo "Failed to find address (test double, call $n)" >&2; exit 0; }
+        for _ in $(seq 1 10); do alive && { echo "Target IP: 127.0.0.1"; exit 0; }; sleep 1; done
+        echo "fake qemu not running" >&2; exit 0 ;;
+    --stop)
+        if alive; then kill "$(cat "$PIDF")"; fi
+        rm -f "$PIDF"; exit 0 ;;
+esac
+build=0; ident=""
+for a in "$@"; do
+    case "$a" in
+        --build) build=1 ;;
+        --ssh-ident=*) ident="${a#--ssh-ident=}" ;;
+    esac
+done
+[ "$build" = 1 ] || { echo "mkqnximage test double: unsupported $*" >&2; exit 2; }
+echo "build $label: $*"
+listed "${SMOKE_FAIL_BUILD:-}" && { echo "build failed (test double)"; exit 1; }
+if [ "${SMOKE_REJECT_PUB:-0}" = 1 ] && [ "${ident%.pub}" != "$ident" ]; then
+    echo "identity file must be the private key (test double)"; exit 1
+fi
+mkdir -p output && echo "test double console" > output/qemu.out
+exit 0

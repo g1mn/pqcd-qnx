@@ -1,0 +1,316 @@
+# QNX PQC Service and UDS 0x29 Protocol Specification
+
+## Status of Sources
+
+> [!WARNING]
+> Status of sources: UDS 0x29 message layouts, NRC values and the P2 timing values below come from secondary sources (public UDS references and AUTOSAR Dcm style descriptions). The ISO 14229-1:2020 text has not been checked. This is not DoIP (ISO 13400). The target is not a real ECU. Labels such as "secondary source, not checked against ISO 14229-1" stay until the check is done.
+
+This document specifies two protocols:
+1. **Protocol A**: Diagnostic protocol between external host tester and target diagnostic application over TCP (UDS style).
+2. **Protocol B**: Local request and response protocol between client applications (diagnostic application, OTA agent) and the PQC service backend (shared by Unix domain socket daemon `sockd` and QNX resource manager `/dev/pqc`).
+
+---
+
+## 1. Protocol A: Transport (TCP Framing)
+
+- **Connection model**: One tester per TCP connection.
+- **Framing**: Each message begins with a 4-byte big-endian unsigned length field $L$, followed immediately by $L$ bytes of UDS PDU (where the first byte is the Service Identifier, SID).
+  - Allowed range for $L$: `1 <= L <= 32768`.
+  - If a frame arrives with $L < 1$ or $L > 32768$, the server aborts and closes the TCP connection immediately.
+- **Headers and flow control**: No network address fields, no DoIP header, and no transport layer flow control.
+- **Request concurrency**: Exactly one pending request per connection. The tester transmits the next request only after receiving the final response (either a positive response or a negative response other than `0x78`). A `0x78` ResponsePending frame is an intermediate notification and is not a final response.
+- **Endianness**: All multi-byte integer and length fields inside UDS PDUs are encoded in network byte order (big-endian).
+- **Port**: Default TCP port is `18029` (configurable via command-line option `-P`). This port number was chosen for this project and is not a standardized port number.
+- **Sending frames**: The server enables `TCP_NODELAY` and writes each frame (length and PDU) with one `write()`. A tester that measures timing should do the same, so that small frames are not held back by Nagle's algorithm.
+
+---
+
+## 2. Protocol A: Supported Diagnostic Services (Subset)
+
+### 2.1 Service Overview
+
+| Request | Positive Response | Notes |
+|---|---|---|
+| `3E 00` (TesterPresent) | `7E 00` | No authentication required |
+| `22 F1 A0` (ReadDataByIdentifier DID 0xF1A0) | `62 F1 A0 <val>` | 1-byte value. No authentication required |
+| `2E F1 A0 <val>` (WriteDataByIdentifier DID 0xF1A0) | `6E F1 A0` | Authentication required. If unauthenticated, returns NRC `0x34` |
+| `29 08` (AuthenticationConfiguration) | `69 08 02` | `02` = APCE (Authentication with PKI Certificate Exchange) |
+| `29 01` (verifyCertificateUnidirectional) | See layout below | Secondary source, not checked against ISO 14229-1 |
+| `29 02` (verifyCertificateBidirectional) | See layout below | Secondary source, not checked against ISO 14229-1 |
+| `29 03` (proofOfOwnership) | See layout below | Secondary source, not checked against ISO 14229-1 |
+| `29 00` (deAuthenticate) | `69 00 10` | Resets connection state to unauthenticated |
+
+### 2.2 Error Handling and Dispatch Rules
+
+- Any SID other than `0x3E`, `0x22`, `0x2E`, and `0x29` returns NRC `0x11` (serviceNotSupported).
+- For SID `0x29`, any subfunction other than `0x00`, `0x01`, `0x02`, `0x03`, and `0x08` returns NRC `0x12` (subFunctionNotSupported).
+- If bit 7 of the subfunction byte (`suppressPosRspMsgIndicationBit`, mask `0x80`) is set, return NRC `0x12` (suppression bit is not supported).
+- For `0x22` and `0x2E`, if the DID is not `0xF1A0`, return NRC `0x31` (requestOutOfRange).
+- If the PDU length does not match the expected length for the specified subfunction or header fields, return NRC `0x13` (incorrectMessageLengthOrInvalidFormat).
+- Order when several checks fail: length `0x13` first, then sequence `0x24`, then values `0x31`. For `0x29 0x01/0x02` the `0x22` precondition and the certificate checks of section 3.2 come after `0x13` and `0x31`.
+
+### 2.3 Service 0x29 PDU Layouts
+
+All length fields inside Service 0x29 PDUs are 2-byte big-endian unsigned integers.
+
+#### Subfunction 0x01: verifyCertificateUnidirectional
+- **Request PDU**:
+  - `29 01` (2 bytes)
+  - `commCfg` (1 byte): must be `0x00` (no secure session). If not `0x00`, return NRC `0x31`.
+  - `lenCertClient` (2 bytes)
+  - `certClient` (`lenCertClient` bytes): X.509 DER format client certificate.
+  - `lenChallengeClient` (2 bytes): range 0 to 255 bytes.
+  - `challengeClient` (`lenChallengeClient` bytes)
+- **Positive Response PDU**:
+  - `69 01` (2 bytes)
+  - `returnValue` (1 byte): `0x11` (certificate verified, ownership verification necessary)
+  - `lenChallengeServer` (2 bytes): `0x0020` (32 bytes)
+  - `challengeServer` (32 bytes): random challenge generated by server
+  - `lenEphemeralPublicKeyServer` (2 bytes): `0x0000` (ephemeral keys not implemented)
+
+#### Subfunction 0x02: verifyCertificateBidirectional
+- **Request PDU**:
+  - `29 02` (2 bytes)
+  - `commCfg` (1 byte): must be `0x00`. If not `0x00`, return NRC `0x31`.
+  - `lenCertClient` (2 bytes)
+  - `certClient` (`lenCertClient` bytes): X.509 DER format client certificate.
+  - `lenChallengeClient` (2 bytes): range 16 to 255 bytes (mandatory for bidirectional flow).
+  - `challengeClient` (`lenChallengeClient` bytes)
+- **Positive Response PDU**:
+  - `69 02` (2 bytes)
+  - `returnValue` (1 byte): `0x11` (certificate verified, ownership verification necessary)
+  - `lenChallengeServer` (2 bytes): `0x0020` (32 bytes)
+  - `challengeServer` (32 bytes): random challenge generated by server
+  - `lenCertServer` (2 bytes): length of server ECU certificate
+  - `certServer` (`lenCertServer` bytes): server ECU certificate in X.509 DER format
+  - `lenProofOfOwnershipServer` (2 bytes): length of ECU signature
+  - `proofOfOwnershipServer` (`lenProofOfOwnershipServer` bytes): ECU signature over client challenge
+  - `lenEphemeralPublicKeyServer` (2 bytes): `0x0000` (ephemeral keys not implemented)
+
+#### Subfunction 0x03: proofOfOwnership
+- **Request PDU**:
+  - `29 03` (2 bytes)
+  - `lenProofOfOwnershipClient` (2 bytes)
+  - `proofOfOwnershipClient` (`lenProofOfOwnershipClient` bytes): client signature over server challenge
+  - `lenEphemeralPublicKeyClient` (2 bytes): must be `0x0000`. If not `0x0000`, return NRC `0x31`.
+- **Positive Response PDU**:
+  - `69 03` (2 bytes)
+  - `returnValue` (1 byte): `0x12` (ownership verified, authentication complete)
+  - `lenSessionKeyInfo` (2 bytes): `0x0000` (session keys not implemented)
+
+#### Return Value Meanings (Secondary Source)
+- `0x02`: APCE configuration
+- `0x10`: deAuthentication successful
+- `0x11`: certificate verified, ownership verification necessary
+- `0x12`: ownership verified, authentication complete
+
+*Notice on Bidirectional Flow*: This layout follows secondary source descriptions of ISO 14229-1:2020 bidirectional authentication: the ECU proof of ownership (ECU signature over tester challenge) is transmitted in the `0x02` response, and the tester proof of ownership is evaluated in the `0x03` request. This flow has not been verified against the official ISO standard text.
+
+---
+
+## 3. Protocol A: Cryptographic Processing Rules
+
+*Notice*: The choices of algorithms, OIDs, and message prefixes below are project selections and are not standardized in ISO 14229-1.
+
+### 3.1 Certificates and Public Keys
+- **Certificate format**: X.509 version 3 in DER encoding.
+- **Algorithms**: ML-DSA-44, ML-DSA-65, or ML-DSA-87.
+  - ML-DSA-44 OID: `2.16.840.1.101.3.4.3.17` (DER: `06 09 60 86 48 01 65 03 04 03 11`)
+  - ML-DSA-65 OID: `2.16.840.1.101.3.4.3.18` (DER: `06 09 60 86 48 01 65 03 04 03 12`)
+  - ML-DSA-87 OID: `2.16.840.1.101.3.4.3.19` (DER: `06 09 60 86 48 01 65 03 04 03 13`)
+  - AlgorithmIdentifier must omit the parameters field. Any parameters field, including an explicit NULL, is rejected.
+- **Encoding**: DER only: definite lengths in minimal form, at most 4 length bytes, `version` present and equal to v3. The optional fields after `subjectPublicKeyInfo` (`[1]`, `[2]`, `[3]` extensions) must be well formed; their content is not interpreted.
+- **Signature format**: Pure ML-DSA with empty context string. The signature covers the exact raw DER bytes of `tbsCertificate`.
+- **Trust model**: Single CA certificate loaded in DER format at diagnostic application startup. Trust chain depth is fixed to 1 (CA directly issues the client certificate).
+
+### 3.2 Certificate Verification Sequence and NRC Mapping
+Before any certificate check: no CA certificate configured -> NRC `0x22`; subfunction `0x02` without an ECU certificate configured -> NRC `0x22`.
+
+The diagnostic application then evaluates the client certificate in the following strict order. The first failing step decides the NRC.
+1. **Format check**: DER structure parsing, length bounds, or unsupported structural elements -> NRC `0x54` (invalid format).
+2. **Algorithm type check**: Outer `signatureAlgorithm` or `subjectPublicKeyInfo` algorithm not one of ML-DSA-44, ML-DSA-65, ML-DSA-87, or carrying parameters -> NRC `0x53` (invalid type).
+3. **Algorithm consistency check**: `signature` algorithm inside `tbsCertificate` differs from the outer `signatureAlgorithm`, or the public key length does not match the `subjectPublicKeyInfo` algorithm (1312, 1952, 2592 bytes) -> NRC `0x55` (invalid content).
+4. **Issuer chain check**: Raw DER bytes of certificate `issuer` do not match raw DER bytes of CA `subject` -> NRC `0x52` (invalid chain of trust).
+5. **Validity period check**: Current time falls outside `notBefore` and `notAfter` -> NRC `0x50` (invalid time period). An option `-n` allows disabling this check.
+6. **Signature verification**: Signature over `tbsCertificate` verified with the CA public key through the PQC service VERIFY call fails -> NRC `0x51` (invalid signature). A certificate whose signature algorithm is not the CA key's parameter set, or whose signature has the wrong length, also gets `0x51`.
+
+*Note*: Certificate extensions, CRL verification, and certificate scope constraints (NRC `0x56`, `0x57`) are not checked.
+
+### 3.3 Challenge Generation
+- Server challenge is 32 cryptographically secure random bytes read from `/dev/urandom`.
+- If reading `/dev/urandom` fails, the server responds with NRC `0x59` (challenge calculation failed).
+
+### 3.4 Proof of Ownership (Domain Separation)
+Data to sign is constructed with a domain separation prefix without NUL terminator:
+- **Server ECU signature**:
+  $$\text{Data} = \text{"UDS29-APCE-POWN-SERVER"} \parallel \text{challengeClient}$$
+  Signed by the PQC service using the configured ECU private key slot.
+- **Client Tester verification**:
+  $$\text{Data} = \text{"UDS29-APCE-POWN-CLIENT"} \parallel \text{challengeServer}$$
+  Verified by the PQC service using the tester public key extracted from the client certificate.
+  If verification fails, or the proof does not have the signature length of the tester key's parameter set, the server responds with NRC `0x58` (ownership verification failed).
+
+### 3.5 Connection State Machine
+Each connection maintains an independent authentication state:
+- `IDLE`: Initial unauthenticated state.
+- `CERT_VERIFIED`: Client certificate successfully verified in subfunction `0x01` or `0x02`. Stores server challenge and client public key.
+- `AUTHENTICATED`: Proof of ownership verified in subfunction `0x03`. Full access permitted (e.g. Write DID `0xF1A0`).
+
+State transitions:
+- Receiving `0x03` while not in `CERT_VERIFIED` state -> NRC `0x24` (requestSequenceError).
+- Every `0x01` or `0x02` request starts from `IDLE`: a rejected certificate leaves the connection unauthenticated even if it was authenticated before.
+- Failure during `0x03` -> transitions back to `IDLE`. The server challenge is used once: it is cleared after `0x03` succeeds or fails.
+- Receiving `0x00` (deAuthenticate) -> transitions back to `IDLE`.
+- PQC service backend error or communication loss -> NRC `0x10` (generalReject).
+- Missing CA certificate when authentication requested -> NRC `0x22` (conditionsNotCorrect).
+
+---
+
+## 4. Protocol A: Timing Values and Measurement Definitions
+
+### 4.1 Timing Parameters
+
+| Parameter | Value | Description |
+|---|---|---|
+| P2Server_max | 50 ms | Maximum duration from request receipt to start of first response (final or `0x78`). (Secondary source, not checked against ISO 14229-1) |
+| P2*Server_max | 5000 ms | Maximum duration after sending `0x78` until next response (another `0x78` or final). (Secondary source, not checked against ISO 14229-1) |
+| pending threshold | 45 ms (default) | Project implementation parameter: if final response is not ready within this time, server transmits `7F <SID> 78`. |
+| pending repeat | 4000 ms (default) | Project implementation parameter: interval at which `0x78` is retransmitted until final response is ready. |
+
+### 4.2 Benchmark Measurement Verdicts
+Verdicts evaluated by host tester measuring end-to-end turnaround:
+- `final within P2`: Final response received within 50 ms of request transmission without receiving any intermediate `0x78`.
+- `needed 0x78`: Tester received at least one `0x78` ResponsePending frame before the final response arrived.
+- `P2* exceeded`: Tester observed more than 5000 ms elapsed after the last `0x78` without receiving a subsequent response, or elapsed time exceeded `P2Client` without receiving any initial response. Network margin for `P2Client` is specified in `bench/SPEC`.
+
+---
+
+## 5. Protocol A: Negative Response Code (NRC) Reference
+
+Negative response frame structure: `7F <SID> <NRC>` (3 bytes).
+
+| NRC | Name | Source / Context |
+|---|---|---|
+| `0x10` | generalReject | PQC service backend failure or internal error |
+| `0x11` | serviceNotSupported | SID not supported |
+| `0x12` | subFunctionNotSupported | Subfunction not supported or suppress bit set |
+| `0x13` | incorrectMessageLengthOrInvalidFormat | PDU length mismatch |
+| `0x22` | conditionsNotCorrect | CA certificate not configured |
+| `0x24` | requestSequenceError | `0x03` called without prior certificate verification |
+| `0x31` | requestOutOfRange | Invalid commCfg, DID not 0xF1A0, or invalid length |
+| `0x34` | authenticationRequired | Secondary source: unauthenticated write attempt |
+| `0x50` | certificate verification failed: invalid time period | Secondary source: validity date expired |
+| `0x51` | certificate verification failed: invalid signature | Secondary source: CA signature check failed |
+| `0x52` | certificate verification failed: invalid chain of trust | Secondary source: issuer does not match CA |
+| `0x53` | certificate verification failed: invalid type | Secondary source: unsupported algorithm OID |
+| `0x54` | certificate verification failed: invalid format | Secondary source: malformed DER |
+| `0x55` | certificate verification failed: invalid content | Secondary source: inner/outer algorithm mismatch |
+| `0x58` | ownership verification failed | Secondary source: client signature invalid |
+| `0x59` | challenge calculation failed | Secondary source: random generation failure |
+| `0x78` | requestCorrectlyReceived-ResponsePending | Asynchronous operation in progress |
+
+---
+
+## 6. Protocol B: Local PQC Service Wire Protocol
+
+The request/response wire format is identical across the Unix domain socket daemon (`sockd`) and the QNX resource manager (`/dev/pqc`). All multi-byte integers are serialized in little-endian order because client and service reside on the same machine.
+
+### 6.1 Request Header (48 bytes)
+
+The request header is explicitly encoded and decoded field by field (no raw structure memcpy).
+
+| Offset | Field | Type | Description |
+|---|---|---|---|
+| 0 | magic | uint32_t | `0x31435150` ("PQC1" in memory) |
+| 4 | version | uint16_t | `1` |
+| 6 | op | uint16_t | Operation: `1` SIGN, `2` VERIFY, `3` GET_PUBKEY, `4` STATS, `5` RESET_STATS, `6` INFO |
+| 8 | req_id | uint32_t | Returned unmodified in response |
+| 12 | slot | uint32_t | Private key slot (`0..7`) for SIGN and GET_PUBKEY |
+| 16 | alg | uint32_t | Algorithm identifier for VERIFY: `44`, `65`, or `87` |
+| 20 | client_prio | int32_t | Declared client thread priority, for statistics only (sockd, and `/dev/pqc` with a fixed priority channel). `/dev/pqc` on a normal channel records the priority the kernel reports instead |
+| 24 | msg_len | uint32_t | Message length, `<= 65536` |
+| 28 | sig_len | uint32_t | Signature length, `<= 4627` |
+| 32 | pk_len | uint32_t | Public key length, `<= 2592` |
+| 36 | t_send_ns | uint64_t | `CLOCK_MONOTONIC` timestamp in nanoseconds captured right before client sends |
+| 44 | reserved | uint32_t | Reserved, must be `0` |
+
+Following the 48-byte request header, variable payload bytes appear in this exact order:
+1. `msg` (`msg_len` bytes)
+2. `sig` (`sig_len` bytes)
+3. `pk` (`pk_len` bytes)
+
+Total request byte size = `48 + msg_len + sig_len + pk_len`.
+
+### 6.2 Response Header (32 bytes)
+
+| Offset | Field | Type | Description |
+|---|---|---|---|
+| 0 | magic | uint32_t | `0x31435150` ("PQC1") |
+| 4 | req_id | uint32_t | Matches `req_id` from request |
+| 8 | status | int32_t | `0` OK, `1` signature invalid, negative values are `-errno` |
+| 12 | out_len | uint32_t | Length of output payload |
+| 16 | t_recv_ns | uint64_t | `CLOCK_MONOTONIC` timestamp in nanoseconds when request was accepted |
+| 24 | t_reply_ns | uint64_t | `CLOCK_MONOTONIC` timestamp in nanoseconds right before response is sent |
+
+Following the 32-byte response header, output payload bytes appear:
+- `out` (`out_len` bytes):
+  - For `SIGN`: generated signature bytes.
+  - For `GET_PUBKEY`: public key bytes.
+  - For `STATS` / `INFO`: UTF-8 text string.
+  - For `VERIFY`: `out_len = 0`.
+
+Total response byte size = `32 + out_len`.
+
+### 6.3 Parameter Sizes (liboqs 0.16.0)
+
+| Algorithm | Public Key (bytes) | Secret Key (bytes) | Signature (bytes) |
+|---|---|---|---|
+| ML-DSA-44 | 1312 | 2560 | 2420 |
+| ML-DSA-65 | 1952 | 4032 | 3309 |
+| ML-DSA-87 | 2592 | 4896 | 4627 |
+
+### 6.4 IPC Transports
+- **sockd**: Unix domain stream socket (default `/tmp/pqcd.sock`). The client writes the 48-byte header followed by variable payload, and reads the 32-byte response header followed by output payload.
+- **/dev/pqc**: Two device paths:
+  - `/dev/pqc/ctl`: Operational path for requests. Supports two calling methods:
+    1. `devctl(fd, DCMD_PQC_REQUEST, buf, size, NULL)`: request in `buf`, replaced in place by the response. The reply is cut at `size`, so `size` must be at least the larger of the request size and `32 + expected output` (for example `32 + 3309` for an ML-DSA-65 SIGN).
+    2. Synchronous `write()` of request followed by `read()` of response on the same file descriptor.
+  - `/dev/pqc/stats`: Read-only diagnostic snapshot returning statistics text (viewable with `cat`).
+
+---
+
+## 7. Protocol B: Statistics Output Format
+
+Text format returned by `cat /dev/pqc/stats`, `STATS` operation over socket, or `pqc_backend_stats`:
+
+```text
+pqcd-stats v1
+backend <direct|sockd|devpqc> threads <N> prio_mode <inherit|fixed:P|caller>
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+<prio> ...
+all ...
+```
+
+- **Total Latency**: $t_{\text{reply}} - t_{\text{send}}$ (client send to service response completion, including queue wait).
+- **Service Latency (svc)**: $t_{\text{reply}} - t_{\text{recv}}$ (handler execution time only).
+- Both timestamps use the same host `CLOCK_MONOTONIC` clock.
+- **Percentiles**: Nearest-rank algorithm over sorted stored latency samples. Up to 131072 samples are stored per priority level; once the limit is reached, `count` continues incrementing while `stored` remains clamped.
+- **over_p2**: Number of requests where total latency exceeded `p2_budget_ms` (50 ms). This measures the local service turnaround and differs from the end-to-end latency measured by the external tester.
+- **Priority Attribution**:
+  - `devpqc`: Kernel message info (`ctp->info.priority`, actual client priority).
+  - `sockd`: Declared client priority from request header (`client_prio`).
+  - `direct`: Actual priority of the invoking thread.
+
+---
+
+## 8. Comparison of the Three Configurations
+
+| Configuration | Private Key Location | Request Ordering | Server Thread Priority |
+|---|---|---|---|
+| direct | Application address space | None (application thread computes directly) | Application thread priority unchanged |
+| sockd | Daemon address space | Arrival order FIFO queue | Fixed priority P (default 10, configurable) |
+| devpqc | Resource manager address space | Delivered by kernel in priority order (per QNX documentation, to verify by measurement) | Inherits client priority (optional fixed priority channel for comparison, UNVERIFIED) |
+
+- **Fairness Note**: Worker thread count $N$ must be identical between `sockd` and `devpqc` for fair comparison.
+- **Tradeoff Note**: Raising the fixed priority $P$ of `sockd` makes low priority bulk requests (such as OTA verification) run at that same high priority too, where they compete with the diagnostic requests.

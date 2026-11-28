@@ -1,0 +1,1 @@
+cpuload: threads=2 prio=40 busy_ms=8 idle_ms=2 duration_s=0

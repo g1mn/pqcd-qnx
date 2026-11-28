@@ -1,0 +1,496 @@
+{
+ "file": "docs/qnx-api-doccheck-2026-11-12.json",
+ "generated": "2026-11-12 KST",
+ "method": "Public QNX SDP 8.0 online docs (no login) fetched with curl into a scratch folder, article text extracted, every quote below re-found in that text by this generator (whitespace normalized). Then the QNX-only C files were compiled with -fsyntax-only against stub headers copied from these synopses (kept with the working notes, not in the public tree). Not a qcc build: real 8.0 headers may still differ.",
+ "page_updated_note": "The fetched pages say 'Page updated: November 05, 2026'.",
+ "counts": {
+  "confirmed": 22,
+  "code fixed": 7,
+  "target only": 1,
+  "code changed": 7
+ },
+ "items": [
+  {
+   "id": "D01",
+   "topic": "priority inheritance on a normal channel",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/ipc_Priority_inheritance_messages.html",
+   "quotes": [
+    "The threads that receive messages within the server inherit the priorities of the sending threads and pulses.",
+    "The server thread's priority does not revert to its previous setting when the thread replies to a client.",
+    "The priority is lowered when a message is received from a lower-priority thread"
+   ],
+   "fetched_at": "2026-11-12T01:43:57+0900",
+   "used_in": "pqcd/qnx/pqcd_resmgr.c header, trace_prio(); vm/svc.sh priority step; conformance/stage2.py judge_priority",
+   "result": "confirmed",
+   "note": "Expected prio_trace (client 60 at 60, client 10 at 10) matches the docs. New: an idle pool thread keeps the last client's priority, so pidin samples between requests do not show -P."
+  },
+  {
+   "id": "D02",
+   "topic": "keep one RECEIVE-blocked thread",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/multithread.html",
+   "quotes": [
+    "When you write a multithreaded resource manager, you should design it so there's always at least one RECEIVE-blocked thread."
+   ],
+   "fetched_at": "2026-11-12T01:44:01+0900",
+   "used_in": "pqcd -t 4; bench/SPEC.md (one tester connection to diagd plus the OTA agent)",
+   "result": "confirmed",
+   "note": "N=4 with at most 2 clients in the measurement keeps a RECEIVE-blocked thread. The 8 client stress run does not, by design (correctness only)."
+  },
+  {
+   "id": "D03",
+   "topic": "default lock_ocb locks the attribute",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/iofunc_lock_ocb_default.html",
+   "quotes": [
+    "otherwise, iofunc_attr_lock() will be called"
+   ],
+   "fetched_at": "2026-11-12T01:42:10+0900",
+   "used_in": "pqcd_resmgr.c run_request() unlock/lock pair",
+   "result": "confirmed",
+   "note": "The resource manager layer locks the attribute around handlers, so the unlock during the crypto call is needed. An AI cross review on 2026-11-10 said the layer does not lock: wrong."
+  },
+  {
+   "id": "D04",
+   "topic": "lock_ocb is a default entry; single-threaded managers may drop it",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/r/resmgr_io_funcs_t.html",
+   "quotes": [
+    "Lock the attributes for a group of messages",
+    "If your resource manager is single-threaded, you can reduce the overhead from unneccessary lock and unlock operations"
+   ],
+   "fetched_at": "2026-11-12T01:41:57+0900",
+   "used_in": "pqcd_resmgr.c run_request()",
+   "result": "confirmed",
+   "note": "Same conclusion as D03."
+  },
+  {
+   "id": "D05",
+   "topic": "attribute lock counts",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/iofunc_attr_lock.html",
+   "quotes": [
+    "Note that this is a counting locking mechanism."
+   ],
+   "fetched_at": "2026-11-12T01:42:17+0900",
+   "used_in": "pqcd_resmgr.c run_request()",
+   "result": "confirmed",
+   "note": "One unlock undoes the one lock_ocb lock; the relock before return balances unlock_ocb."
+  },
+  {
+   "id": "D06",
+   "topic": "dispatch_create_channel(chid, flags) and channel flags for a resource manager",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dispatch_create_channel.html",
+   "quotes": [
+    "dispatch_t *dispatch_create_channel( int chid, unsigned flags );",
+    "at least the flags _NTO_CHF_UNBLOCK and _NTO_CHF_DISCONNECT should be set for the supplied channel to ensure proper resource manager behavior."
+   ],
+   "fetched_at": "2026-11-12T01:43:09+0900",
+   "used_in": "pqcd_resmgr.c main() -F path",
+   "result": "code fixed",
+   "note": "The function exists (the 2026-11-10 AI cross review said it does not: wrong). The -F channel was created with _NTO_CHF_FIXED_PRIORITY only; now _NTO_CHF_FIXED_PRIORITY | _NTO_CHF_UNBLOCK | _NTO_CHF_DISCONNECT."
+  },
+  {
+   "id": "D07",
+   "topic": "_NTO_CHF_FIXED_PRIORITY",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/channelcreate.html",
+   "quotes": [
+    "Suppress priority inheritance when receiving messages.",
+    "int ChannelCreate( unsigned flags );"
+   ],
+   "fetched_at": "2026-11-12T01:43:05+0900",
+   "used_in": "pqcd_resmgr.c main() -F",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D08",
+   "topic": "dispatch_create() is dispatch_create_channel(-1, 0); public channel ability",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dispatch_create.html",
+   "quotes": [
+    "It's a convenience cover function that's the equivalent of calling dispatch_create_channel( -1, 0 ).",
+    "your process must have the PROCMGR_AID_PUBLIC_CHANNEL ability enabled."
+   ],
+   "fetched_at": "2026-11-12T01:43:07+0900",
+   "used_in": "pqcd_resmgr.c main()",
+   "result": "target only",
+   "note": "pqcd runs as root on the target image; whether root has the ability by default there is shown by the first start (UNVERIFIED in code)."
+  },
+  {
+   "id": "D09",
+   "topic": "thread_pool_create shallow copy",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/thread_pool_create.html",
+   "quotes": [
+    "The thread_pool_create() function does a shallow copy of the thread_pool_attr_t structure",
+    "must exist for the lifetime of the thread pool itself."
+   ],
+   "fetched_at": "2026-11-12T01:43:14+0900",
+   "used_in": "pqcd_resmgr.c main() pthread_attr_t",
+   "result": "code fixed",
+   "note": "The pool's pthread_attr_t was a local of main(), whose thread POOL_FLAG_EXIT_SELF ends. Now static."
+  },
+  {
+   "id": "D10",
+   "topic": "POOL_FLAG_EXIT_SELF",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/thread_pool_create.html",
+   "quotes": [
+    "when the pool is started, exit the thread that called thread_pool_start()."
+   ],
+   "fetched_at": "2026-11-12T01:43:14+0900",
+   "used_in": "pqcd_resmgr.c comment before thread_pool_start()",
+   "result": "code fixed",
+   "note": "Comment said main joins the pool (that is POOL_FLAG_USE_SELF). Corrected."
+  },
+  {
+   "id": "D11",
+   "topic": "pool size members and tid_name",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/thread_pool_create.html",
+   "quotes": [
+    "The maximum number of threads that the pool can create.",
+    "The minimum number of threads that the pool should keep in the blocked state",
+    "If set, this string is passed to pthread_setname_np() when the thread pool creates a new thread."
+   ],
+   "fetched_at": "2026-11-12T01:43:14+0900",
+   "used_in": "pqcd_resmgr.c main() pool",
+   "result": "code changed",
+   "note": "lo = hi = max = N keeps N threads (confirmed). Added tid_name \"pqcd-pool\" so pidin shows the pool threads by name."
+  },
+  {
+   "id": "D12",
+   "topic": "mount structure init and OCB functions",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/iofunc_mount_t.html",
+   "quotes": [
+    "If you need to modify any members of the mount structure, use iofunc_mount_init() to initialize it.",
+    "you should fill it with the manifest constant _IOFUNC_NFUNCS.",
+    "You must specify either both or neither of these functions; they operate as a matched pair."
+   ],
+   "fetched_at": "2026-11-12T01:42:35+0900",
+   "used_in": "pqcd_resmgr.c main() g_mount, g_ocb_funcs",
+   "result": "code fixed",
+   "note": "memset of the mount structure replaced by iofunc_mount_init(&g_mount, sizeof(g_mount))."
+  },
+  {
+   "id": "D13",
+   "topic": "iofunc_mount_init synopsis",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/iofunc_mount_init.html",
+   "quotes": [
+    "int iofunc_mount_init ( IOFUNC_MOUNT_T * mountp, const size_t size );"
+   ],
+   "fetched_at": "2026-11-12T01:46:05+0900",
+   "used_in": "pqcd_resmgr.c main()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D14",
+   "topic": "extended OCB",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/extend_ExtendingOCBstructures.html",
+   "quotes": [
+    "You must always place the iofunc structure that you're overriding as the first member of the new extended structure."
+   ],
+   "fetched_at": "2026-11-12T01:44:03+0900",
+   "used_in": "pqcd_resmgr.c struct pqc_ocb, IOFUNC_OCB_T",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D15",
+   "topic": "client priority in _msg_info",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/_msg_info.html",
+   "quotes": [
+    "int16_t priority;",
+    "The priority of the sending thread."
+   ],
+   "fetched_at": "2026-11-12T01:44:14+0900",
+   "used_in": "pqcd_resmgr.c run_request() ctp->info.priority",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D16",
+   "topic": "rcvid is 0 inside a combine message",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/r/resmgr_context_t.html",
+   "quotes": [
+    "This occurs when processing combine messages for any but the last message in the series, and within an iofuncs.close_ocb handler, in which cases it will be 0"
+   ],
+   "fetched_at": "2026-11-12T01:42:01+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_devctl()",
+   "result": "code changed",
+   "note": "Added: when ctp->rcvid is 0 the handler lets the library reply (_RESMGR_NPARTS(2)) instead of MsgReplyv."
+  },
+  {
+   "id": "D17",
+   "topic": "replying from the handler",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/read_write_RETURNandREPLY.html",
+   "quotes": [
+    "return (_RESMGR_NOREPLY);",
+    "The only detail to be aware of is that the rcvid to reply to is ctp->rcvid."
+   ],
+   "fetched_at": "2026-11-12T01:44:42+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_devctl()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D18",
+   "topic": "MsgReplyv synopsis",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgreplyv.html",
+   "quotes": [
+    "int MsgReplyv( rcvid_t rcvid, long status, const iov_t* riov, size_t rparts );"
+   ],
+   "fetched_at": "2026-11-12T01:42:59+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_devctl()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D19",
+   "topic": "SETIOV and SETIOV_CONST",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/setiov.html",
+   "quotes": [
+    "void SETIOV( iov_t *msg, void *addr, size_t len );",
+    "void SETIOV_CONST( iov_t *msg, const void *addr, size_t len );"
+   ],
+   "fetched_at": "2026-11-12T01:43:20+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_read()",
+   "result": "code fixed",
+   "note": "The read handler passed a const pointer to SETIOV (a discarded-qualifier warning, an error under -Werror). Now SETIOV_CONST."
+  },
+  {
+   "id": "D20",
+   "topic": "read64 / write64 entries",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/read_write_HANDLING_READ_MSG.html",
+   "quotes": [
+    "The client library uses the _IO_READ64 form only when the length is greater than 4 GB."
+   ],
+   "fetched_at": "2026-11-12T01:44:06+0900",
+   "used_in": "pqcd_resmgr.c main() g_io_funcs",
+   "result": "code changed",
+   "note": "read64/write64 set to the same handlers, as the docs read sample does (io_funcs.read64 = io_read)."
+  },
+  {
+   "id": "D21",
+   "topic": "read sample",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/read_write_Sample_IO_READ.html",
+   "quotes": [
+    "io_funcs.read64 = io_read;",
+    "_IO_SET_READ_NBYTES (ctp, nbytes);",
+    "if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE)"
+   ],
+   "fetched_at": "2026-11-12T01:44:44+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_read()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D22",
+   "topic": "write sample and the srcmsglen filter",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/read_write_Sample_IO_WRITE.html",
+   "quotes": [
+    "Filter out malicious write requests that attempt to write more data than they provide in the message.",
+    "_IO_SET_WRITE_NBYTES (ctp, nbytes);"
+   ],
+   "fetched_at": "2026-11-12T01:44:46+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_write()",
+   "result": "code changed",
+   "note": "Added the documented EBADMSG filter on nbytes against ctp->info.srcmsglen."
+  },
+  {
+   "id": "D23",
+   "topic": "verify functions",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/iofunc_write_verify.html",
+   "quotes": [
+    "int iofunc_write_verify( resmgr_context_t* ctp, io_write_t* msg, iofunc_ocb_t* ocb, int* nonblock );"
+   ],
+   "fetched_at": "2026-11-12T01:42:40+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_write()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D24",
+   "topic": "devctl handler defaults and unknown commands",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/iofunc_devctl.html",
+   "quotes": [
+    "If you don't handle the command, the client library's devctl() returns ENOTTY.",
+    "The commented-out declaration for data indicates that nbytes bytes of data immediately follow the _io_devctl structure."
+   ],
+   "fetched_at": "2026-11-12T01:44:20+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_devctl()",
+   "result": "code changed",
+   "note": "An unknown dcmd now returns ENOTTY (was ENOSYS)."
+  },
+  {
+   "id": "D25",
+   "topic": "resmgr_msgread bounds",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/r/resmgr_msgread.html",
+   "quotes": [
+    "These functions don't let you read past the end of the thread's message;"
+   ],
+   "fetched_at": "2026-11-12T01:42:04+0900",
+   "used_in": "pqcd_resmgr.c pqc_io_devctl(), pqc_io_write()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D26",
+   "topic": "resmgr_attach keeps the tables by pointer",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/r/resmgr_attach.html",
+   "quotes": [
+    "int resmgr_attach ( dispatch_t *dpp, resmgr_attr_t *attr, const char *path, enum _file_type file_type, unsigned flags, const resmgr_connect_funcs_t *connect_funcs, const resmgr_io_funcs_t *io_funcs, RESMGR_HANDLE_T *handle );"
+   ],
+   "fetched_at": "2026-11-12T01:41:54+0900",
+   "used_in": "pqcd_resmgr.c main()",
+   "result": "confirmed",
+   "note": "Function tables are static in pqcd."
+  },
+  {
+   "id": "D27",
+   "topic": "devctl client call",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/devctl.html",
+   "quotes": [
+    "int devctl( int filedes, int dcmd, void * dev_data_ptr, size_t n_bytes, int * dev_info_ptr );",
+    "__DIOTF(class, cmd, data)",
+    "Miscellaneous commands."
+   ],
+   "fetched_at": "2026-11-12T01:43:18+0900",
+   "used_in": "pqcd/qnx/devpqc_client.c, pqcd/qnx/pqc_devctl.h",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D28",
+   "topic": "/proc/<pid>/ctl for devctl",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_proc_filesystem.html",
+   "quotes": [
+    "A file that you can use for devctl() commands to access processes and their threads.",
+    "The path of the executable file used to run the process.",
+    "If your process has the same user ID and has POSIX access, then you get unrestricted access to the files."
+   ],
+   "fetched_at": "2026-11-12T01:44:12+0900",
+   "used_in": "pqcd/tools/pqc_keyscan.c QNX branch",
+   "result": "code fixed",
+   "note": "pqc-keyscan sent DCMD_PROC_MAPINFO to /proc/<pid>/as. Now /proc/<pid>/ctl, as only as a fallback."
+  },
+  {
+   "id": "D29",
+   "topic": "devctl commands start from the ctl file",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_Manipulating.html",
+   "quotes": [
+    "Once you have a file descriptor to a particular process's /proc/pid/ctl file,"
+   ],
+   "fetched_at": "2026-11-12T01:47:12+0900",
+   "used_in": "pqcd/tools/pqc_keyscan.c",
+   "result": "code fixed",
+   "note": "Same as D28."
+  },
+  {
+   "id": "D30",
+   "topic": "reading the address space",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_Address_space.html",
+   "quotes": [
+    "fd = open (\"/proc/2259/as\", O_RDONLY);",
+    "lseek (fd, 0x00021000, SEEK_SET);"
+   ],
+   "fetched_at": "2026-11-12T01:47:10+0900",
+   "used_in": "pqcd/tools/pqc_keyscan.c read_at()",
+   "result": "code changed",
+   "note": "QNX path reads with lseek() and read(), the documented form, instead of pread()."
+  },
+  {
+   "id": "D31",
+   "topic": "DCMD_PROC_MAPINFO count call",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/process_DCMD_PROC_MAPINFO.html",
+   "quotes": [
+    "Call this the first time with an argument of NULL to get the number of map entries:"
+   ],
+   "fetched_at": "2026-11-12T01:44:56+0900",
+   "used_in": "pqcd/tools/pqc_keyscan.c",
+   "result": "confirmed",
+   "note": "procfs_mapinfo field names vaddr and size are not on the 8.0 pages. Public QNX code uses them (libunwind src/os-qnx.c by BlackBerry: maps[i].vaddr; V8 platform-qnx.cc: mapinfo->vaddr, mapinfo->size). UNVERIFIED for the 8.0 header."
+  },
+  {
+   "id": "D32",
+   "topic": "pidin default columns and -F letters",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/pidin.html",
+   "quotes": [
+    "pid tid name prio STATE Blocked",
+    "Display the thread priority.",
+    "Display the thread name; if a thread doesn't have a name, pidin displays the thread's ID (tid) instead."
+   ],
+   "fetched_at": "2026-11-12T01:43:29+0900",
+   "used_in": "vm/svc.sh prio_snap()",
+   "result": "code changed",
+   "note": "Kept plain pidin -p; added pidin -p <pid> -F '%a %b %h %p %J %B' (threads shorthand with %p) so pool threads show by name with their priority."
+  },
+  {
+   "id": "D33",
+   "topic": "unprivileged priority range",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_Scheduling_priority.html",
+   "quotes": [
+    "priority is either 63 (the default)"
+   ],
+   "fetched_at": "2026-11-12T01:49:24+0900",
+   "used_in": "bench/SPEC.md priorities 10, 40, 60",
+   "result": "confirmed",
+   "note": "60 is below the default unprivileged limit 63."
+  },
+  {
+   "id": "D34",
+   "topic": "sched_curpriority",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sched_param.html",
+   "quotes": [
+    "int32_t sched_curpriority;",
+    "this member is set to the priority that the thread or process is currently running at."
+   ],
+   "fetched_at": "2026-11-12T01:43:23+0900",
+   "used_in": "pqcd_resmgr.c trace_prio()",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D35",
+   "topic": "qcc variant and -pthread",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html",
+   "quotes": [
+    "gcc_ntox86_64 (default)",
+    "Ignoring ' -pthread ' as"
+   ],
+   "fetched_at": "2026-11-12T01:50:56+0900",
+   "used_in": "pqcd/Makefile qnx target",
+   "result": "confirmed",
+   "note": "-Vgcc_nto$(QNX_ARCH) is a documented variant. -pthread in LDLIBS only causes a qcc warning. -lsocket and the archiver name stay UNVERIFIED (not on these pages)."
+  },
+  {
+   "id": "D36",
+   "topic": "multithreaded example",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.resmgr/topic/multithread_MultiThreadResMgrEx.html",
+   "quotes": [
+    "#define THREAD_POOL_PARAM_T dispatch_context_t",
+    "pool_attr.context_alloc = dispatch_context_alloc;"
+   ],
+   "fetched_at": "2026-11-12T01:44:38+0900",
+   "used_in": "pqcd_resmgr.c includes and pool",
+   "result": "confirmed",
+   "note": ""
+  },
+  {
+   "id": "D37",
+   "topic": "procmgr_ability() lockdown for pqcd -L (11-16, build flag PQCD_LOCKDOWN, off by default)",
+   "url": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/procmgr_ability.html",
+   "quotes": [
+    "int procmgr_ability( pid_t pid, unsigned ability, ... );",
+    "This function lets a process start running as root , set the abilities it needs, and then change its group and user IDs.",
+    "Using a security policy is more secure and less error-prone than calling procmgr_ability() .",
+    "Drop all abilities while running as root and lock out any further changes: procmgr_ability(0, PROCMGR_ADN_ROOT|PROCMGR_AOP_DENY|PROCMGR_AOP_LOCK|PROCMGR_AID_EOL);"
+   ],
+   "fetched_at": "2026-11-16T21:18:35+0900",
+   "used_in": "pqcd/qnx/pqcd_resmgr.c -L (after the keys are loaded and both paths attached, before the pool starts); prep/qnx-doccheck/include/sys/procmgr.h stub; vm/svc.sh QNX_SVC_HARDEN=1",
+   "result": "confirmed",
+   "note": "The call and header match the synopsis and the documented example. Not settled by the page: whether the pool threads (SCHED_FIFO at or below 63) and the replies still work with every root ability denied; that is the QNX_SVC_HARDEN target run. No security policy (secpol) is used, so the submission does not claim one. The default qcc build of 11-16 22:38 (round 20261116-223856-r1, pqcd-qnx.log) compiled pqcd_resmgr.c and pqc_keyscan.c with -Wall -Wextra and no warning on either file; the -DPQCD_LOCKDOWN build has only the stub check (prep/qnx-doccheck/run.sh)."
+  }
+ ],
+ "still_target_only": [
+  "Priority inheritance actually observed (prio_trace, pidin) on the QNX target",
+  "N requests overlap after the attribute unlock (stress, bench)",
+  "1 MiB stack enough for ML-DSA-87 signing in a pool thread",
+  "root on the target image has PROCMGR_AID_PUBLIC_CHANNEL",
+  "procfs_mapinfo field names in the 8.0 header; -lsocket; archiver name"
+ ]
+}

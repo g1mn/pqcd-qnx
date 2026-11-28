@@ -1,0 +1,15 @@
+# QNX_SVC_HARDEN: pqcd -L (procmgr_ability: root abilities denied and locked), then the key scan as root
+# and as uid 1000 (a diagd that does not run as root). Not part of stages.tsv.
+pqcd: lockdown: every root ability denied and locked (procmgr_ability EOK)
+## service pid 12263445, as root
+keyscan: pid 12263445 mapinfo via ctl
+# key file /data/pqc/keys/ecu.sk, 4032 bytes, windows K@32 s1@128 t0@4000, 32 bytes each
+KEYSCAN pid 12263445 name pqcd regions 33 bytes 6914048 unreadable 5 hits K=1 s1=1 t0=1 FOUND
+## service pid 12263445, as uid 1000
+# key file /data/pqc/keys/ecu.sk, 4032 bytes, windows K@32 s1@128 t0@4000, 32 bytes each
+# scanning as uid 1000 gid 1000 (a diagd that does not run as root)
+KEYSCAN pid 12263445 name ? as uid 1000 DENIED Operation not permitted
+## /dev/pqc still answers after the lockdown
+pqcd-stats v1
+backend devpqc threads 4 prio_mode inherit
+p2_budget_ms 50

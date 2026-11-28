@@ -1,0 +1,6 @@
+## default
+/home/qnx/bf-run/ws/build-files/ports/../../liboqs
+## environment QNX_PROJECT_ROOT=/opt/elsewhere/liboqs
+/opt/elsewhere/liboqs
+## command line QNX_PROJECT_ROOT=/opt/cmdline/liboqs
+/opt/cmdline/liboqs

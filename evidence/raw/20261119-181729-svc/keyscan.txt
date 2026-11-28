@@ -1,0 +1,12 @@
+# QX12 key scan, mode qnx
+## one authentication on each diagd before the scan
+AUTH ACCEPTED
+AUTH ACCEPTED
+## diagd service backend pid 12177430, diagd direct pid 12189719, service pid 12156949
+keyscan: pid 12177430 mapinfo via ctl
+keyscan: pid 12156949 mapinfo via ctl
+keyscan: pid 12189719 mapinfo via ctl
+# key file /data/pqc/keys/ecu.sk, 4032 bytes, windows K@32 s1@128 t0@4000, 32 bytes each
+KEYSCAN pid 12177430 name diagd regions 25 bytes 2994176 unreadable 1 hits K=0 s1=0 t0=0 ABSENT
+KEYSCAN pid 12156949 name pqcd regions 33 bytes 8007680 unreadable 5 hits K=1 s1=1 t0=1 FOUND
+KEYSCAN pid 12189719 name diagd regions 25 bytes 4050944 unreadable 1 hits K=1 s1=1 t0=1 FOUND

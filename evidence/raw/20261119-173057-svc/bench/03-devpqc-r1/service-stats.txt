@@ -1,0 +1,9 @@
+pqcd-stats v1
+backend devpqc threads 4 prio_mode inherit
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 629 629 170 5219 8265 0 0 161 5212
+60 1500 1500 181 1631 2474 0 0 170 1628
+all 2129 2129 176 2266 8265 0 0 167 2237
+prio_trace client_prio 10 requests 629 thread_prio_min 10 thread_prio_max 10 assigned_min 10 assigned_max 10
+prio_trace client_prio 60 requests 1500 thread_prio_min 60 thread_prio_max 60 assigned_min 60 assigned_max 60

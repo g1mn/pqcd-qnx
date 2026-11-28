@@ -1,0 +1,2 @@
+diagd listening on 0.0.0.0:18029 backend=devpqc prio=60 pending_ms=45 repeat_ms=4000
+diagd stopped

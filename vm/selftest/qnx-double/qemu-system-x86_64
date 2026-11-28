@@ -1,0 +1,7 @@
+#!/bin/bash
+# Test double for the QEMU process (vm/selftest/qnx-double): sleeps until mkqnximage --stop sends TERM.
+# Its process name starts with qemu-system, so loop.sh's 'pgrep -a qemu-system' sees it; no KVM flag.
+trap 'kill "$child" 2>/dev/null; exit 0' TERM INT
+sleep 3600 &
+child=$!
+wait "$child"

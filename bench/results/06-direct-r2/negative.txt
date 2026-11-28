@@ -1,0 +1,12 @@
+Case                 Expected     Got          Result   ms        
+-----------------------------------------------------------------
+valid                positive     positive     PASS     0.453     
+write_unauth         0x34         0x34         PASS     0.994     
+pown_without_cert    0x24         0x24         PASS     0.992     
+tampered_sig         0x51         0x51         PASS     1.052     
+wrong_issuer         0x52         0x52         PASS     0.813     
+expired              0x50         0x50         PASS     0.840     
+garbage              0x54         0x54         PASS     0.871     
+wrong_type           0x53         0x53         PASS     0.731     
+bad_proof            0x58         0x58         PASS     0.489     
+short_proof          0x58         0x58         PASS     0.177     

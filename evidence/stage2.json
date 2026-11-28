@@ -1,0 +1,285 @@
+{
+ "verdict": "pass",
+ "rehearsal": false,
+ "judged_utc": "2026-11-19T09:49:39+00:00",
+ "service_round": "evidence/raw/20261119-173057-svc",
+ "loop_round": "evidence/raw/20261116-223856-r1",
+ "checks": [
+  {
+   "name": "acvp-target acvp.txt: every tcId once",
+   "ok": true,
+   "detail": "rows 180, expected 180, duplicates 0, missing 0, unexpected 0"
+  },
+  {
+   "name": "acvp-target acvp.txt: RESULT lines agree with CASE lines",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "acvp-target acvp.txt: FAIL 0 and PASS + N/A = N",
+   "ok": true,
+   "detail": "PASS 180, FAIL 0, N/A 0, N 180"
+  },
+  {
+   "name": "acvp-target acvp.txt: exit 0",
+   "ok": true,
+   "detail": "exit=0"
+  },
+  {
+   "name": "acvp-target acvp-selftest.txt: every tcId once",
+   "ok": true,
+   "detail": "rows 180, expected 180, duplicates 0, missing 0, unexpected 0"
+  },
+  {
+   "name": "acvp-target acvp-selftest.txt: RESULT lines agree with CASE lines",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "acvp-target acvp-selftest.txt: mutated copy PASS 0",
+   "ok": true,
+   "detail": "PASS 0, FAIL 180, N/A 0, N 180"
+  },
+  {
+   "name": "acvp-target acvp-selftest.txt: mutated copy exit non-zero",
+   "ok": true,
+   "detail": "exit=1"
+  },
+  {
+   "name": "acvp-devpqc-sigver.txt: every tcId once",
+   "ok": true,
+   "detail": "rows 15, expected 15, duplicates 0, missing 0, unexpected 0"
+  },
+  {
+   "name": "acvp-devpqc-sigver.txt: RESULT lines agree with CASE lines",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "acvp-devpqc-sigver.txt: FAIL 0 and PASS + N/A = N",
+   "ok": true,
+   "detail": "PASS 15, FAIL 0, N/A 0, N 15"
+  },
+  {
+   "name": "acvp-devpqc-sigver.txt: exit 0",
+   "ok": true,
+   "detail": "exit=0"
+  },
+  {
+   "name": "acvp-devpqc-sigver-selftest.txt: every tcId once",
+   "ok": true,
+   "detail": "rows 15, expected 15, duplicates 0, missing 0, unexpected 0"
+  },
+  {
+   "name": "acvp-devpqc-sigver-selftest.txt: RESULT lines agree with CASE lines",
+   "ok": true,
+   "detail": "all agree"
+  },
+  {
+   "name": "acvp-devpqc-sigver-selftest.txt: mutated copy PASS 0",
+   "ok": true,
+   "detail": "PASS 0, FAIL 15, N/A 0, N 15"
+  },
+  {
+   "name": "acvp-devpqc-sigver-selftest.txt: mutated copy exit non-zero",
+   "ok": true,
+   "detail": "exit=1"
+  },
+  {
+   "name": "ietf rows = MANIFEST m",
+   "ok": true,
+   "detail": "rows 51, m 51"
+  },
+  {
+   "name": "ietf tampered copies all rejected",
+   "ok": true,
+   "detail": "102/102"
+  },
+  {
+   "name": "ietf no error verdicts",
+   "ok": true,
+   "detail": "errors 0"
+  },
+  {
+   "name": "ietf agreement with OpenSSL raw judgement recorded",
+   "ok": true,
+   "detail": "51/51"
+  },
+  {
+   "name": "stress: 8 clients, every request ok, no tamper accepted",
+   "ok": true,
+   "detail": "STRESS backend=devpqc clients=8 requests=800 ok=800 errors=0 PASS"
+  },
+  {
+   "name": "priority reported: prio_trace for clients 10 and 60 (normal channel), client 60 (fixed channel)",
+   "ok": true,
+   "detail": "normal [10, 60], fixed [10, 60]"
+  },
+  {
+   "name": "pidin samples kept",
+   "ok": true,
+   "detail": "samples 40"
+  },
+  {
+   "name": "keyscan: diagd(service) ABSENT, service FOUND, diagd(direct) FOUND, after one auth on each diagd",
+   "ok": true,
+   "detail": "ABSENT FOUND FOUND, auths 2/2"
+  },
+  {
+   "name": "uds29: auth accepted, negative suite exit 0",
+   "ok": true,
+   "detail": "exits [0, 0]"
+  },
+  {
+   "name": "ota: installed with the upstream SHA-256, tampered REJECTED",
+   "ok": true,
+   "detail": "see ota.txt"
+  },
+  {
+   "name": "target uname says QNX",
+   "ok": true,
+   "detail": "QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+  },
+  {
+   "name": "no key material",
+   "ok": true,
+   "detail": "0 files"
+  }
+ ],
+ "reported": [
+  {
+   "name": "normal channel: client 60 served at 60, client 10 at 10",
+   "ok": false,
+   "detail": "{'10': (29199, 10, 60), '60': (29129, 60, 60)}"
+  },
+  {
+   "name": "fixed channel (-F): client 60 served below 60",
+   "ok": true,
+   "detail": "{'10': (28226, 10, 10), '60': (28359, 10, 10)}"
+  }
+ ],
+ "results": {
+  "acvp_target": {
+   "round": "evidence/raw/20261116-223856-r1",
+   "acvp.txt": {
+    "n": 180,
+    "N": 180,
+    "rows": 180,
+    "fail": 0,
+    "na": 0,
+    "exit": 0,
+    "vectors_commit": "975de31eb83d87039ec88934fdc47d8c312b892d"
+   },
+   "acvp-selftest.txt": {
+    "n": 0,
+    "N": 180,
+    "rows": 180,
+    "fail": 180,
+    "na": 0,
+    "exit": 1,
+    "vectors_commit": "975de31eb83d87039ec88934fdc47d8c312b892d"
+   }
+  },
+  "acvp_devpqc_sigver": {
+   "acvp-devpqc-sigver.txt": {
+    "n": 15,
+    "N": 15,
+    "rows": 15,
+    "fail": 0,
+    "na": 0,
+    "exit": 0,
+    "vectors_commit": null
+   },
+   "acvp-devpqc-sigver-selftest.txt": {
+    "n": 0,
+    "N": 15,
+    "rows": 15,
+    "fail": 15,
+    "na": 0,
+    "exit": 1,
+    "vectors_commit": null
+   }
+  },
+  "ietf_target": {
+   "rows": 51,
+   "m": 51,
+   "pass": 51,
+   "tampered": 102,
+   "tampered_rejected": 102,
+   "openssl_agree_rows": 51,
+   "openssl_agree_rate": 1.0,
+   "errors": 0,
+   "backend": [
+    "devpqc"
+   ]
+  },
+  "stress": {
+   "backend": "devpqc",
+   "clients": 8,
+   "requests": 800,
+   "ok": 800,
+   "tamper_accepted": 0
+  },
+  "priority": {
+   "inherit": {
+    "10": [
+     29199,
+     10,
+     60
+    ],
+    "60": [
+     29129,
+     60,
+     60
+    ]
+   },
+   "fixed": {
+    "10": [
+     28226,
+     10,
+     10
+    ],
+    "60": [
+     28359,
+     10,
+     10
+    ]
+   },
+   "pidin_samples": 40,
+   "reported": [
+    {
+     "name": "normal channel: client 60 served at 60, client 10 at 10",
+     "ok": false,
+     "detail": "{'10': (29199, 10, 60), '60': (29129, 60, 60)}"
+    },
+    {
+     "name": "fixed channel (-F): client 60 served below 60",
+     "ok": true,
+     "detail": "{'10': (28226, 10, 10), '60': (28359, 10, 10)}"
+    }
+   ]
+  },
+  "keyscan": {
+   "results": [
+    "ABSENT",
+    "FOUND",
+    "FOUND"
+   ],
+   "auths_before_scan": 2
+  },
+  "uds29": {
+   "exits": [
+    0,
+    0
+   ],
+   "pass_words": 10
+  },
+  "ota": {},
+  "target": {
+   "uname": "QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+  },
+  "secrets": {
+   "hits": []
+  }
+ }
+}

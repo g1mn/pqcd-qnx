@@ -1,0 +1,108 @@
+{
+ "round": "20261116-223856-r1",
+ "mode": "qnx",
+ "evidence_kind": "QNX target",
+ "accel": "kvm",
+ "qcc": [
+  "cc: targets available in /home/qnx/qnx800/host/linux/x86_64/etc/qcc:",
+  "\t12.2.0,gcc_ntox86_64_cxx"
+ ],
+ "target_uname": "QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+ "stages": {
+  "env": {
+   "status": "PASS",
+   "detail": "qnx-x86_64"
+  },
+  "fetch": {
+   "status": "PASS",
+   "detail": "sha256=162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae"
+  },
+  "build": {
+   "status": "PASS",
+   "detail": "10s"
+  },
+  "pqcd": {
+   "status": "PASS",
+   "detail": "pqcd-resmgr built"
+  },
+  "target": {
+   "status": "PASS",
+   "detail": "kvm QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64"
+  },
+  "push": {
+   "status": "PASS",
+   "detail": "31 files"
+  },
+  "tests": {
+   "status": "PASS",
+   "detail": "6/6"
+  },
+  "kat": {
+   "status": "PASS",
+   "detail": "RESULT kat 12/12"
+  },
+  "speed": {
+   "status": "PASS",
+   "detail": "# exit=0 # exit=0 "
+  },
+  "acvp": {
+   "status": "PASS",
+   "detail": "11 RESULT lines"
+  }
+ },
+ "pass": true,
+ "failed": [],
+ "not_run": [],
+ "infra_failure": [],
+ "tests_pass": 6,
+ "tests_lines": [
+  "TEST test_kem ML-KEM-512 PASS rc=0 0s",
+  "TEST test_kem ML-KEM-768 PASS rc=0 0s",
+  "TEST test_kem ML-KEM-1024 PASS rc=0 1s",
+  "TEST test_sig ML-DSA-44 PASS rc=0 5s",
+  "TEST test_sig ML-DSA-65 PASS rc=0 7s",
+  "TEST test_sig ML-DSA-87 PASS rc=0 9s"
+ ],
+ "kat": {
+  "pass": 12,
+  "total": 12
+ },
+ "speed_lines": {
+  "speed_kem.txt": 33,
+  "speed_sig.txt": 33
+ },
+ "acvp": {
+  "normal": {
+   "total": 180,
+   "rows": 180,
+   "pass": 180,
+   "fail": 0,
+   "na": 0,
+   "exit": "0"
+  },
+  "selftest": {
+   "total": 180,
+   "rows": 180,
+   "pass": 0,
+   "fail": 180,
+   "na": 0,
+   "exit": "1"
+  }
+ },
+ "acvp_result_lines": [
+  "RESULT liboqs-0.16.0 kem.keygen 25/25",
+  "RESULT liboqs-0.16.0 kem.encap 25/25",
+  "RESULT liboqs-0.16.0 kem.decap 10/10",
+  "RESULT liboqs-0.16.0 kem.ekcheck 10/10",
+  "RESULT liboqs-0.16.0 kem.dkcheck 10/10",
+  "RESULT liboqs-0.16.0 dsa.keygen 25/25",
+  "RESULT liboqs-0.16.0 dsa.sigver.pure 15/15",
+  "RESULT liboqs-0.16.0 dsa.sigver.prehash 15/15",
+  "RESULT liboqs-0.16.0 dsa.sigver.internal 15/15",
+  "RESULT liboqs-0.16.0 dsa.sigver.mu 15/15",
+  "RESULT liboqs-0.16.0 dsa.siggen.det 15/15"
+ ],
+ "errors": {},
+ "error_files": [],
+ "signature": ""
+}

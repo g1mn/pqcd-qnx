@@ -1,0 +1,19 @@
+d 
+d license
+d qconfig
+d swupdate
+d swupdate/.metadata
+d swupdate/cache
+d swupdate/dropins
+d swupdate/dropins-repo
+d swupdate/package-list
+d swupdate/server-cache
+d swupdate/swupdate_profiles
+f license/licenses
+f qconfig/com.qnx.qnx800_1.xml
+f qnx_env.ini
+f swupdate/qnxsoftwarecenter-0.log
+f swupdate/qnxsoftwarecenter-1.log
+f swupdate/qnxsoftwarecenter-2.log
+f swupdate/qnxsoftwarecenter-3.log
+f swupdate/qnxsoftwarecenter-4.log

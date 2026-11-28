@@ -1,0 +1,20 @@
+-- The C compiler identification is QCC 12.2.0
+-- Check for working C compiler: /home/qnx/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for memset_s
+-- Looking for memset_s - found
+-- The C compiler identification is QCC 12.2.0
+-- Check for working C compiler: /home/qnx/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for memset_s
+-- Looking for memset_s - found

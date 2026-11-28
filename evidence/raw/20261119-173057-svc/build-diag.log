@@ -1,0 +1,14 @@
+make: Entering directory '/home/qnx/qnx-svc/src/diag'
+make -C ../pqcd libs LIBOQS_PREFIX=/home/qnx/qnx-svc/work/build BUILD=/home/qnx/qnx-svc/work/b/pqcd
+make[1]: Entering directory '/home/qnx/qnx-svc/src/pqcd'
+make[1]: Nothing to be done for 'libs'.
+make[1]: Leaving directory '/home/qnx/qnx-svc/src/pqcd'
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../pqcd/core -c diagd.c -o /home/qnx/qnx-svc/work/b/diag/diagd.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../pqcd/core -c uds29.c -o /home/qnx/qnx-svc/work/b/diag/uds29.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../pqcd/core -c x509min.c -o /home/qnx/qnx-svc/work/b/diag/x509min.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -o /home/qnx/qnx-svc/work/b/diag/diagd /home/qnx/qnx-svc/work/b/diag/diagd.o /home/qnx/qnx-svc/work/b/diag/uds29.o /home/qnx/qnx-svc/work/b/diag/x509min.o /home/qnx/qnx-svc/work/b/pqcd/libpqccore.a /home/qnx/qnx-svc/work/b/pqcd/libpqcdirect.a /home/qnx/qnx-svc/work/b/pqcd/libpqcsock.a /home/qnx/qnx-svc/work/b/pqcd/libpqcdevcli.a /home/qnx/qnx-svc/work/b/pqcd/libpqccore.a /home/qnx/qnx-svc/work/build/lib/liboqs.a -pthread -lsocket -lm
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../pqcd/core -c test_x509min.c -o /home/qnx/qnx-svc/work/b/diag/test_x509min.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -o /home/qnx/qnx-svc/work/b/diag/test_x509min /home/qnx/qnx-svc/work/b/diag/test_x509min.o /home/qnx/qnx-svc/work/b/diag/uds29.o /home/qnx/qnx-svc/work/b/diag/x509min.o /home/qnx/qnx-svc/work/b/pqcd/libpqccore.a /home/qnx/qnx-svc/work/b/pqcd/libpqcdirect.a /home/qnx/qnx-svc/work/b/pqcd/libpqcsock.a /home/qnx/qnx-svc/work/b/pqcd/libpqcdevcli.a /home/qnx/qnx-svc/work/b/pqcd/libpqccore.a /home/qnx/qnx-svc/work/build/lib/liboqs.a -pthread -lsocket -lm
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+make: Leaving directory '/home/qnx/qnx-svc/src/diag'

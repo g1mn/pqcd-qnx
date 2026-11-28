@@ -1,0 +1,9 @@
+env	PASS	qcc 6 targets
+source	PASS	clone 5a1a854
+project_root	PASS	env and command line both reach cmake
+build	PASS	exit 0, both variants built and installed
+target	PASS	kvm QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+push	PASS	4 test programs from nto-x86_64-o/build-port
+tests	PASS	6/6
+kat	PASS	RESULT kat 12/12
+cleanup	PASS	removed 24 installed files from QNX_TARGET

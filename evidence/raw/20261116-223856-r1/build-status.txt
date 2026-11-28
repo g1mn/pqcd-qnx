@@ -1,0 +1,4 @@
+warnings 0
+build exit=0 10s missing=0
+/home/qnx/qnx-loop/work/build/tests/test_kem: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=1cc89b76f108384e593e8098febe408a, with debug_info, not stripped
+/home/qnx/qnx-loop/work/build/acvp/acvp_oqs:  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=e48c2467733edeb2e990c3c6956fa985, with debug_info, not stripped

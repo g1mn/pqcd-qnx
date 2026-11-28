@@ -1,0 +1,23 @@
+#!/bin/bash
+# Test double for mkqnximage (vm/selftest/qnx-double). Only the options vm/loop.sh uses:
+#   --run=<x>  start the fake qemu (a sleeping script named qemu-system-x86_64) in the foreground
+#   --getip    print the target address once the fake qemu runs (the real output format is unverified;
+#              loop.sh takes the last IPv4 address it prints)
+#   --stop     stop the fake qemu
+D="${QNX_DOUBLE_DIR:?}"
+PIDF="$D/img/qemu.pid"
+alive() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; }
+case "${1:-}" in
+    --run=*)
+        echo "mkqnximage test double: starting fake qemu"
+        echo $$ > "$PIDF"
+        mkdir -p output 2>/dev/null && echo $$ > output/qemu.pid   # the real runimage passes -pidfile output/qemu.pid
+        exec "$D/bin/qemu-system-x86_64" -accel tcg -display none -m 1G "(test double)" ;;
+    --getip)
+        for _ in $(seq 1 30); do alive && { echo "127.0.0.1"; exit 0; }; sleep 1; done
+        echo "fake qemu not running" >&2; exit 1 ;;
+    --stop)
+        if alive; then kill "$(cat "$PIDF")"; fi
+        rm -f "$PIDF"; exit 0 ;;
+    *) echo "mkqnximage test double: unsupported $*" >&2; exit 2 ;;
+esac

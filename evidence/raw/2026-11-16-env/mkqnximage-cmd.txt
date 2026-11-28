@@ -1,0 +1,2 @@
+[minimal] mkqnximage --type=qemu --arch=x86_64 --hostname=qnx-pqc --ssh-ident=/home/qnx/.ssh/qnx_target_ed25519.pub --build
+[minimal] mkqnximage --run=-h (in /home/qnx/qnx-img/x86_64)

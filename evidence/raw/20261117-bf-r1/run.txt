@@ -1,0 +1,9 @@
+[2026-11-16T18:19:03Z] STEP env PASS qcc 6 targets
+[2026-11-16T18:19:05Z] STEP source PASS clone 5a1a854
+[2026-11-16T18:19:05Z] STEP project_root PASS env and command line both reach cmake
+[2026-11-16T18:19:24Z] STEP build PASS exit 0, both variants built and installed
+[2026-11-16T18:19:39Z] STEP target PASS kvm QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[2026-11-16T18:19:39Z] STEP push PASS 4 test programs from nto-x86_64-o/build-port
+[2026-11-16T18:20:00Z] STEP tests PASS 6/6
+[2026-11-16T18:20:02Z] STEP kat PASS RESULT kat 12/12
+[2026-11-16T18:20:02Z] STEP cleanup PASS removed 24 installed files from QNX_TARGET

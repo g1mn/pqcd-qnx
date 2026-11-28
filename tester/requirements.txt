@@ -1,0 +1,3 @@
+cryptography==50.0.2
+# Optional dependency for alternative UDS encoding:
+# udsoncan==1.26.1

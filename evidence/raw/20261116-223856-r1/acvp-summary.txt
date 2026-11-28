@@ -1,0 +1,4 @@
+================ ACVP Results Summary ================
+Normal cases  (/home/qnx/qnx-loop/work/acvp-judge/acvp.txt): 180 total of 180 rows | 180 PASS | 0 FAIL | 0 N/A | exit=0
+Mutated cases (/home/qnx/qnx-loop/work/acvp-judge/acvp-selftest.txt): 180 total of 180 rows | 0 PASS | 180 FAIL | 0 N/A | exit=1
+SUCCESS: All verification checks and self-tests passed.

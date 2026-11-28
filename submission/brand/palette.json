@@ -1,0 +1,60 @@
+{
+ "name": "pqcd",
+ "roles": {
+  "bg": "background",
+  "surface": "cards and panels",
+  "text": "body text",
+  "accent": "accent 1 (usable as text)",
+  "accent2": "accent 2 (usable as text)",
+  "muted": "secondary text (small labels)"
+ },
+ "dark": {
+  "bg": "#0e1116",
+  "surface": "#171c24",
+  "text": "#e6ecf2",
+  "accent": "#4cc9f0",
+  "accent2": "#f5a524"
+ },
+ "light": {
+  "bg": "#ffffff",
+  "surface": "#f3f6f9",
+  "text": "#0e1116",
+  "accent": "#0a6c8f",
+  "accent2": "#9a5b00"
+ },
+ "muted": {
+  "dark": "#9aa6b5",
+  "light": "#4c5766"
+ },
+ "fill_only": {},
+ "contrast_wcag": {
+  "dark": {
+   "text_on_bg": 15.89,
+   "text_on_surface": 14.37,
+   "accent_on_bg": 9.83,
+   "accent_on_surface": 8.89,
+   "accent2_on_bg": 9.27,
+   "accent2_on_surface": 8.38
+  },
+  "light": {
+   "text_on_bg": 18.91,
+   "text_on_surface": 17.44,
+   "accent_on_bg": 5.91,
+   "accent_on_surface": 5.45,
+   "accent2_on_bg": 5.43,
+   "accent2_on_surface": 5.0
+  },
+  "muted": {
+   "dark": {
+    "on_bg": 7.65,
+    "on_surface": 6.92
+   },
+   "light": {
+    "on_bg": 7.34,
+    "on_surface": 6.76
+   }
+  }
+ },
+ "rule": "Cyan #4cc9f0 for the chip and signing, amber #f5a524 for the 50 ms deadline.",
+ "font": "Pretendard Variable 1.3.9 (SIL OFL 1.1); wordmark and card text are converted to outlines (paths), so no font is needed"
+}

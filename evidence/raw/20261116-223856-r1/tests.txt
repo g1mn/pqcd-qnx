@@ -1,0 +1,6 @@
+TEST test_kem ML-KEM-512 PASS rc=0 0s
+TEST test_kem ML-KEM-768 PASS rc=0 0s
+TEST test_kem ML-KEM-1024 PASS rc=0 1s
+TEST test_sig ML-DSA-44 PASS rc=0 5s
+TEST test_sig ML-DSA-65 PASS rc=0 7s
+TEST test_sig ML-DSA-87 PASS rc=0 9s

@@ -1,0 +1,25 @@
+[2026-11-16T13:21:00Z] start mode=--auto host=vm-qnx-2026
+[2026-11-16T13:21:03Z] [minimal] build ok in 2s with --ssh-ident=qnx_target_ed25519.pub
+[2026-11-16T13:21:03Z] [minimal] accel tcg-or-unknown, target ip none
+[2026-11-16T13:21:03Z] FAIL [minimal] no target IP within 600s (check bridge name in qemu-cmdline.txt vs host bridges)
+[2026-11-16T13:21:03Z] minimal image path failed, trying the QSTI QEMU image
+[2026-11-16T13:27:40Z] [qsti] host MemAvailable 15049 MB, nproc 4 (guide: image runs with 8 CPUs, 4 GB)
+[2026-11-16T13:27:49Z] [qsti] build failed with --ssh-ident=qnx_target_ed25519.pub (see mkqnximage-build-qsti.log)
+[2026-11-16T13:27:53Z] [qsti] build failed with --ssh-ident=qnx_target_ed25519 (see mkqnximage-build-qsti.log)
+[2026-11-16T13:27:53Z] WARN [qsti] rebuild with our key failed, booting the image as shipped (key login may fail)
+[2026-11-16T13:27:53Z] [qsti] accel kvm, target ip none
+[2026-11-16T13:27:53Z] FAIL [qsti] no target IP within 600s (check bridge name in qemu-cmdline.txt vs host bridges)
+[2026-11-16T13:27:53Z] RESULT target-smoke status=1 path=none accel=none
+[2026-11-16T13:34:20Z] start mode=--auto host=vm-qnx-2026
+[2026-11-16T13:34:20Z] [prep] arp missing (mkqnximage --getip needs it), installing net-tools
+[2026-11-16T13:34:28Z] [minimal] build ok in 1s with --ssh-ident=qnx_target_ed25519.pub
+[2026-11-16T13:34:44Z] [minimal] accel kvm, target ip 192.168.122.139 after 14s, 1 getip call(s)
+[2026-11-16T13:34:45Z] [minimal] target uname: Warning: Permanently added '192.168.122.139' (ED25519) to the list of known hosts.
+[2026-11-16T13:34:45Z] [minimal] hello: hello from QNX 8.0.0 2026/10/30-09:10:05EDT x86pc built with qcc, __QNX__=800 
+[2026-11-16T13:34:45Z] RESULT target-smoke status=0 path=minimal accel=kvm
+[2026-11-16T13:38:11Z] start mode=--auto host=vm-qnx-2026
+[2026-11-16T13:38:15Z] [minimal] build ok in 4s with --ssh-ident=qnx_target_ed25519.pub
+[2026-11-16T13:38:33Z] [minimal] accel kvm, target ip 192.168.122.140 after 16s, 1 getip call(s)
+[2026-11-16T13:38:33Z] [minimal] target uname: QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[2026-11-16T13:38:34Z] [minimal] hello: hello from QNX 8.0.0 2026/10/30-09:10:05EDT x86pc built with qcc, __QNX__=800 
+[2026-11-16T13:38:34Z] RESULT target-smoke status=0 path=minimal accel=kvm

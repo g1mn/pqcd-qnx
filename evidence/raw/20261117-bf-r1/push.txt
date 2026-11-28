@@ -1,0 +1,4 @@
+PUT OK test_kem 390512
+PUT OK test_sig 289200
+PUT OK kat_kem 386408
+PUT OK kat_sig 285048

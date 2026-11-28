@@ -1,0 +1,177 @@
+{
+ "what": "IETF Hackathon pqc-certificates R5: pure ML-DSA-44/65/87 self-signed trust anchors, split into TBS, signature, public key and OIDs, judged by pyca and OpenSSL 3.5.9. Counts are recomputed from ext/ietf-cases.tsv. Certificates are not in this repository.",
+ "generated": "2026-11-10 18:53 KST",
+ "source": {
+  "repo": "https://github.com/IETF-Hackathon/pqc-certificates",
+  "commit": "626d35ba421ece4eabd18316057480b619a130a4",
+  "zips": "providers/*/artifacts_certs_r5.zip",
+  "zip_list_sha256": "3f7882b462b65083efe3847129f8e863a47dbc1d825e2dad1f99bc29561f254a",
+  "fetch": "bash conformance/ietf/fetch.sh"
+ },
+ "selection": "zip entries matching <name>-2.16.840.1.101.3.4.3.{17,18,19}_ta.der; hybrid, composite and HashML-DSA entries excluded",
+ "tools": {
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "pyca_cryptography": "50.0.2",
+  "python": "3.15.2"
+ },
+ "judges": {
+  "pyca": "MLDSA<n>PublicKey.from_public_bytes(pk).verify(sig, tbs), empty context",
+  "openssl_x509": "openssl verify -no_check_time -check_ss_sig -CAfile cert cert",
+  "openssl_raw": "openssl pkeyutl -verify -pubin -keyform DER -inkey spki.der -rawin -in tbs.bin -sigfile sig.bin",
+  "tamper": "1 bit flipped in the middle byte of the signature (tamper-sig) or of the public key inside the TBS (tamper-tbs)",
+  "failure": "parse failure (wrong or draft OID, length, pyca refusal, DER error) or any judge not pass"
+ },
+ "tsv": "ext/ietf-cases.tsv",
+ "tsv_sha256": "735e5ca79521d52c9f6639cd7903861c218dc06e581a1cd74b2c017fe9eea0ec",
+ "tsv_columns": [
+  "impl",
+  "level",
+  "entry",
+  "file_oid",
+  "sig_oid",
+  "tbs_sig_oid",
+  "spki_oid",
+  "params_absent",
+  "parse",
+  "der_bytes",
+  "tbs_bytes",
+  "sig_bytes",
+  "pk_bytes",
+  "der_sha256",
+  "not_after",
+  "pyca",
+  "ossl_x509",
+  "ossl_raw",
+  "tamper_sig_pyca",
+  "tamper_sig_x509",
+  "tamper_sig_raw",
+  "tamper_tbs_pyca",
+  "tamper_tbs_x509",
+  "tamper_tbs_raw",
+  "ossl_x509_error"
+ ],
+ "counts": {
+  "k_implementations": 17,
+  "m_certificates": 51,
+  "parse_failures": 0,
+  "by_level": {
+   "ML-DSA-44": 17,
+   "ML-DSA-65": 17,
+   "ML-DSA-87": 17
+  },
+  "pyca_verify_pass": 51,
+  "openssl_x509_verify_pass": 51,
+  "openssl_raw_verify_pass": 51,
+  "all_judges_pass": 51,
+  "failures": 0,
+  "params_absent_no": 0,
+  "tamper_judgements": 306,
+  "tamper_rejected": 306
+ },
+ "implementations": [
+  "bc",
+  "botan",
+  "carl-redhound",
+  "cht",
+  "composite-sigs-ref-impl",
+  "corey-digicert",
+  "crypto4a",
+  "cryptonext",
+  "entrust",
+  "entrust-pkihub",
+  "leancrypto",
+  "openjdk",
+  "ossl35",
+  "qubip-aurora",
+  "safelogic",
+  "sanctum-secops-llc",
+  "seventhsense.ai"
+ ],
+ "per_implementation": {
+  "bc": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "botan": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "carl-redhound": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "cht": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "composite-sigs-ref-impl": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "corey-digicert": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "crypto4a": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "cryptonext": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "entrust": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "entrust-pkihub": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "leancrypto": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "openjdk": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "ossl35": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "qubip-aurora": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "safelogic": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "sanctum-secops-llc": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  },
+  "seventhsense.ai": {
+   "ML-DSA-44": "pass",
+   "ML-DSA-65": "pass",
+   "ML-DSA-87": "pass"
+  }
+ }
+}

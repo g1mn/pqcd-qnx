@@ -1,0 +1,9 @@
+CLIENT 0 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 1972 p99_us 3896 max_us 4140
+CLIENT 1 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 2137 p99_us 3587 max_us 3940
+CLIENT 2 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 1995 p99_us 3861 max_us 4089
+CLIENT 3 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 2118 p99_us 3905 max_us 3935
+CLIENT 4 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 2067 p99_us 3647 max_us 3813
+CLIENT 5 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 2123 p99_us 3875 max_us 4416
+CLIENT 6 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 2202 p99_us 4085 max_us 4876
+CLIENT 7 prio_req 0 prio_run 10 requests 100 ok 100 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 1951 p99_us 3631 max_us 3832
+STRESS backend=devpqc clients=8 requests=800 ok=800 errors=0 PASS

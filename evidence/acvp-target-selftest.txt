@@ -1,0 +1,197 @@
+# KAT liboqs ACVP (2026-11-16 13:40:47 UTC) mode=qnx accel=kvm
+# vectors: NIST ACVP-Server 975de31eb83d87039ec88934fdc47d8c312b892d / cases: /data/pqc/cases-mutated
+$ /data/pqc/bin/acvp_oqs /data/pqc/cases-mutated
+# acvp_oqs liboqs-0.16.0 ML-KEM-768 ML-DSA-65 cases=/data/pqc/cases-mutated
+CASE kem.keygen 26 FAIL ek mismatch
+CASE kem.keygen 27 FAIL ek mismatch
+CASE kem.keygen 28 FAIL ek mismatch
+CASE kem.keygen 29 FAIL ek mismatch
+CASE kem.keygen 30 FAIL ek mismatch
+CASE kem.keygen 31 FAIL ek mismatch
+CASE kem.keygen 32 FAIL ek mismatch
+CASE kem.keygen 33 FAIL ek mismatch
+CASE kem.keygen 34 FAIL ek mismatch
+CASE kem.keygen 35 FAIL ek mismatch
+CASE kem.keygen 36 FAIL ek mismatch
+CASE kem.keygen 37 FAIL ek mismatch
+CASE kem.keygen 38 FAIL ek mismatch
+CASE kem.keygen 39 FAIL ek mismatch
+CASE kem.keygen 40 FAIL ek mismatch
+CASE kem.keygen 41 FAIL ek mismatch
+CASE kem.keygen 42 FAIL ek mismatch
+CASE kem.keygen 43 FAIL ek mismatch
+CASE kem.keygen 44 FAIL ek mismatch
+CASE kem.keygen 45 FAIL ek mismatch
+CASE kem.keygen 46 FAIL ek mismatch
+CASE kem.keygen 47 FAIL ek mismatch
+CASE kem.keygen 48 FAIL ek mismatch
+CASE kem.keygen 49 FAIL ek mismatch
+CASE kem.keygen 50 FAIL ek mismatch
+RESULT liboqs-0.16.0 kem.keygen 0/25
+CASE kem.encap 26 FAIL K mismatch
+CASE kem.encap 27 FAIL K mismatch
+CASE kem.encap 28 FAIL K mismatch
+CASE kem.encap 29 FAIL K mismatch
+CASE kem.encap 30 FAIL K mismatch
+CASE kem.encap 31 FAIL K mismatch
+CASE kem.encap 32 FAIL K mismatch
+CASE kem.encap 33 FAIL K mismatch
+CASE kem.encap 34 FAIL K mismatch
+CASE kem.encap 35 FAIL K mismatch
+CASE kem.encap 36 FAIL K mismatch
+CASE kem.encap 37 FAIL K mismatch
+CASE kem.encap 38 FAIL K mismatch
+CASE kem.encap 39 FAIL K mismatch
+CASE kem.encap 40 FAIL K mismatch
+CASE kem.encap 41 FAIL K mismatch
+CASE kem.encap 42 FAIL K mismatch
+CASE kem.encap 43 FAIL K mismatch
+CASE kem.encap 44 FAIL K mismatch
+CASE kem.encap 45 FAIL K mismatch
+CASE kem.encap 46 FAIL K mismatch
+CASE kem.encap 47 FAIL K mismatch
+CASE kem.encap 48 FAIL K mismatch
+CASE kem.encap 49 FAIL K mismatch
+CASE kem.encap 50 FAIL K mismatch
+RESULT liboqs-0.16.0 kem.encap 0/25
+CASE kem.decap 86 FAIL K mismatch (valid decapsulation)
+CASE kem.decap 87 FAIL K mismatch (valid decapsulation)
+CASE kem.decap 88 FAIL K mismatch (modified ciphertext)
+CASE kem.decap 89 FAIL K mismatch (valid decapsulation)
+CASE kem.decap 90 FAIL K mismatch (valid decapsulation)
+CASE kem.decap 91 FAIL K mismatch (modified ciphertext)
+CASE kem.decap 92 FAIL K mismatch (modified ciphertext)
+CASE kem.decap 93 FAIL K mismatch (modified ciphertext)
+CASE kem.decap 94 FAIL K mismatch (valid decapsulation)
+CASE kem.decap 95 FAIL K mismatch (modified ciphertext)
+RESULT liboqs-0.16.0 kem.decap 0/10
+CASE kem.ekcheck 136 FAIL expected=reject actual=accept (valid encapsulation key)
+CASE kem.ekcheck 137 FAIL expected=accept actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 138 FAIL expected=accept actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 139 FAIL expected=reject actual=accept (valid encapsulation key)
+CASE kem.ekcheck 140 FAIL expected=reject actual=accept (valid encapsulation key)
+CASE kem.ekcheck 141 FAIL expected=accept actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 142 FAIL expected=accept actual=reject (noisy linear system values too large)
+CASE kem.ekcheck 143 FAIL expected=reject actual=accept (valid encapsulation key)
+CASE kem.ekcheck 144 FAIL expected=reject actual=accept (valid encapsulation key)
+CASE kem.ekcheck 145 FAIL expected=accept actual=reject (noisy linear system values too large)
+RESULT liboqs-0.16.0 kem.ekcheck 0/10
+CASE kem.dkcheck 126 FAIL expected=reject actual=accept (valid decapsulation key)
+CASE kem.dkcheck 127 FAIL expected=reject actual=accept (valid decapsulation key)
+CASE kem.dkcheck 128 FAIL expected=accept actual=reject (modified H)
+CASE kem.dkcheck 129 FAIL expected=reject actual=accept (valid decapsulation key)
+CASE kem.dkcheck 130 FAIL expected=reject actual=accept (valid decapsulation key)
+CASE kem.dkcheck 131 FAIL expected=reject actual=accept (valid decapsulation key)
+CASE kem.dkcheck 132 FAIL expected=accept actual=reject (modified H)
+CASE kem.dkcheck 133 FAIL expected=accept actual=reject (modified H)
+CASE kem.dkcheck 134 FAIL expected=accept actual=reject (modified H)
+CASE kem.dkcheck 135 FAIL expected=accept actual=reject (modified H)
+RESULT liboqs-0.16.0 kem.dkcheck 0/10
+CASE dsa.keygen 26 FAIL pk mismatch
+CASE dsa.keygen 27 FAIL pk mismatch
+CASE dsa.keygen 28 FAIL pk mismatch
+CASE dsa.keygen 29 FAIL pk mismatch
+CASE dsa.keygen 30 FAIL pk mismatch
+CASE dsa.keygen 31 FAIL pk mismatch
+CASE dsa.keygen 32 FAIL pk mismatch
+CASE dsa.keygen 33 FAIL pk mismatch
+CASE dsa.keygen 34 FAIL pk mismatch
+CASE dsa.keygen 35 FAIL pk mismatch
+CASE dsa.keygen 36 FAIL pk mismatch
+CASE dsa.keygen 37 FAIL pk mismatch
+CASE dsa.keygen 38 FAIL pk mismatch
+CASE dsa.keygen 39 FAIL pk mismatch
+CASE dsa.keygen 40 FAIL pk mismatch
+CASE dsa.keygen 41 FAIL pk mismatch
+CASE dsa.keygen 42 FAIL pk mismatch
+CASE dsa.keygen 43 FAIL pk mismatch
+CASE dsa.keygen 44 FAIL pk mismatch
+CASE dsa.keygen 45 FAIL pk mismatch
+CASE dsa.keygen 46 FAIL pk mismatch
+CASE dsa.keygen 47 FAIL pk mismatch
+CASE dsa.keygen 48 FAIL pk mismatch
+CASE dsa.keygen 49 FAIL pk mismatch
+CASE dsa.keygen 50 FAIL pk mismatch
+RESULT liboqs-0.16.0 dsa.keygen 0/25
+CASE dsa.sigver.pure 31 FAIL expected=accept actual=reject ctx=13B (modified signature - z)
+CASE dsa.sigver.pure 32 FAIL expected=accept actual=reject ctx=159B (modified signature - hint)
+CASE dsa.sigver.pure 33 FAIL expected=reject actual=accept ctx=142B (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.pure 34 FAIL expected=accept actual=reject ctx=141B (modified signature - commitment)
+CASE dsa.sigver.pure 35 FAIL expected=accept actual=reject ctx=181B (modified message)
+CASE dsa.sigver.pure 36 FAIL expected=accept actual=reject ctx=229B (modified signature - z)
+CASE dsa.sigver.pure 37 FAIL expected=accept actual=reject ctx=61B (modified signature - commitment)
+CASE dsa.sigver.pure 38 FAIL expected=accept actual=reject ctx=163B (modified signature - hint)
+CASE dsa.sigver.pure 39 FAIL expected=accept actual=reject ctx=0B (modified message)
+CASE dsa.sigver.pure 40 FAIL expected=accept actual=reject ctx=135B (modified signature - z)
+CASE dsa.sigver.pure 41 FAIL expected=accept actual=reject ctx=38B (modified signature - hint)
+CASE dsa.sigver.pure 42 FAIL expected=accept actual=reject ctx=255B (modified signature - commitment)
+CASE dsa.sigver.pure 43 FAIL expected=reject actual=accept ctx=149B (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.pure 44 FAIL expected=reject actual=accept ctx=133B (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.pure 45 FAIL expected=accept actual=reject ctx=148B (modified message)
+RESULT liboqs-0.16.0 dsa.sigver.pure 0/15
+# dsa.sigver.prehash: PH(M) computed on the host by python3 hashlib (as liboqs tests/test_acvp_vectors.py does); the target runs HashML-DSA verify_internal
+CASE dsa.sigver.prehash 46 FAIL expected=reject actual=accept hashAlg=SHA3-256 (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.prehash 47 FAIL expected=accept actual=reject hashAlg=SHA2-512 (modified signature - hint)
+CASE dsa.sigver.prehash 48 FAIL expected=accept actual=reject hashAlg=SHA2-224 (modified signature - hint)
+CASE dsa.sigver.prehash 49 FAIL expected=accept actual=reject hashAlg=SHA2-224 (modified signature - commitment)
+CASE dsa.sigver.prehash 50 FAIL expected=accept actual=reject hashAlg=SHA2-512/256 (modified signature - commitment)
+CASE dsa.sigver.prehash 51 FAIL expected=accept actual=reject hashAlg=SHAKE-128 (modified signature - z)
+CASE dsa.sigver.prehash 52 FAIL expected=reject actual=accept hashAlg=SHA2-384 (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.prehash 53 FAIL expected=accept actual=reject hashAlg=SHA3-512 (modified signature - z)
+CASE dsa.sigver.prehash 54 FAIL expected=reject actual=accept hashAlg=SHA3-224 (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.prehash 55 FAIL expected=accept actual=reject hashAlg=SHA2-512/256 (modified message)
+CASE dsa.sigver.prehash 56 FAIL expected=accept actual=reject hashAlg=SHA2-256 (modified signature - z)
+CASE dsa.sigver.prehash 57 FAIL expected=accept actual=reject hashAlg=SHAKE-256 (modified signature - hint)
+CASE dsa.sigver.prehash 58 FAIL expected=accept actual=reject hashAlg=SHA2-512/224 (modified message)
+CASE dsa.sigver.prehash 59 FAIL expected=accept actual=reject hashAlg=SHA2-384 (modified message)
+CASE dsa.sigver.prehash 60 FAIL expected=accept actual=reject hashAlg=SHA3-384 (modified signature - commitment)
+RESULT liboqs-0.16.0 dsa.sigver.prehash 0/15
+CASE dsa.sigver.internal 136 FAIL expected=accept actual=reject (modified signature - hint)
+CASE dsa.sigver.internal 137 FAIL expected=accept actual=reject (modified signature - hint)
+CASE dsa.sigver.internal 138 FAIL expected=accept actual=reject (modified message)
+CASE dsa.sigver.internal 139 FAIL expected=accept actual=reject (modified signature - z)
+CASE dsa.sigver.internal 140 FAIL expected=accept actual=reject (modified signature - z)
+CASE dsa.sigver.internal 141 FAIL expected=accept actual=reject (modified signature - commitment)
+CASE dsa.sigver.internal 142 FAIL expected=accept actual=reject (modified signature - commitment)
+CASE dsa.sigver.internal 143 FAIL expected=reject actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.internal 144 FAIL expected=accept actual=reject (modified signature - z)
+CASE dsa.sigver.internal 145 FAIL expected=accept actual=reject (modified signature - hint)
+CASE dsa.sigver.internal 146 FAIL expected=reject actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.internal 147 FAIL expected=accept actual=reject (modified message)
+CASE dsa.sigver.internal 148 FAIL expected=accept actual=reject (modified message)
+CASE dsa.sigver.internal 149 FAIL expected=accept actual=reject (modified signature - commitment)
+CASE dsa.sigver.internal 150 FAIL expected=reject actual=accept (valid signature and message - signature should verify successfully)
+RESULT liboqs-0.16.0 dsa.sigver.internal 0/15
+CASE dsa.sigver.mu 121 FAIL expected=reject actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.mu 122 FAIL expected=reject actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.mu 123 FAIL expected=accept actual=reject (modified signature - commitment)
+CASE dsa.sigver.mu 124 FAIL expected=accept actual=reject (modified message)
+CASE dsa.sigver.mu 125 FAIL expected=accept actual=reject (modified message)
+CASE dsa.sigver.mu 126 FAIL expected=accept actual=reject (modified signature - z)
+CASE dsa.sigver.mu 127 FAIL expected=accept actual=reject (modified signature - commitment)
+CASE dsa.sigver.mu 128 FAIL expected=reject actual=accept (valid signature and message - signature should verify successfully)
+CASE dsa.sigver.mu 129 FAIL expected=accept actual=reject (modified signature - hint)
+CASE dsa.sigver.mu 130 FAIL expected=accept actual=reject (modified signature - commitment)
+CASE dsa.sigver.mu 131 FAIL expected=accept actual=reject (modified signature - z)
+CASE dsa.sigver.mu 132 FAIL expected=accept actual=reject (modified message)
+CASE dsa.sigver.mu 133 FAIL expected=accept actual=reject (modified signature - hint)
+CASE dsa.sigver.mu 134 FAIL expected=accept actual=reject (modified signature - z)
+CASE dsa.sigver.mu 135 FAIL expected=accept actual=reject (modified signature - hint)
+RESULT liboqs-0.16.0 dsa.sigver.mu 0/15
+CASE dsa.siggen.det 31 FAIL sig mismatch
+CASE dsa.siggen.det 32 FAIL sig mismatch
+CASE dsa.siggen.det 33 FAIL sig mismatch
+CASE dsa.siggen.det 34 FAIL sig mismatch
+CASE dsa.siggen.det 35 FAIL sig mismatch
+CASE dsa.siggen.det 36 FAIL sig mismatch
+CASE dsa.siggen.det 37 FAIL sig mismatch
+CASE dsa.siggen.det 38 FAIL sig mismatch
+CASE dsa.siggen.det 39 FAIL sig mismatch
+CASE dsa.siggen.det 40 FAIL sig mismatch
+CASE dsa.siggen.det 41 FAIL sig mismatch
+CASE dsa.siggen.det 42 FAIL sig mismatch
+CASE dsa.siggen.det 43 FAIL sig mismatch
+CASE dsa.siggen.det 44 FAIL sig mismatch
+CASE dsa.siggen.det 45 FAIL sig mismatch
+RESULT liboqs-0.16.0 dsa.siggen.det 0/15
+# exit=1, 0s

@@ -1,0 +1,35 @@
+# upstream sources and read-only references (fetched by scripts, never committed)
+ext/
+ref/
+remote/*/work/
+build*/
+*.tar.gz
+
+# QNX licenses, credentials, keys
+*.lic
+.qnx/
+.env*
+*.key
+# VM address for ssh (written by vm/create.sh and vm/vmctl.sh); usage.jsonl stays tracked for cost records
+vm/ssh-config.local
+vm/site.local.sh
+qnx-private/
+# vm/cycle.sh state (lock, staging, pre-agy snapshots), background output, and rehearsal rounds (not QNX evidence)
+.cycle/
+vm/cycle.out
+# vm/h3.sh log, background output and pull report (local run records, like cycle.out)
+vm/h3.log
+vm/h3.out
+vm/h3-pull.txt
+evidence/rehearsal/
+
+# tool output
+.agy/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# local backups and older video work folders (11-22)
+*.prev-[0-9]*
+remote/*/work.prev*/

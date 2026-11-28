@@ -1,0 +1,325 @@
+diff --git a/.github/workflows/liboqs.yml b/.github/workflows/liboqs.yml
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c175c10b2e8813f0dcfdcf2f6442909e5220c1b
+--- /dev/null
++++ b/.github/workflows/liboqs.yml
+@@ -0,0 +1,51 @@
++name: liboqs
++
++permissions:
++  contents: write
++  checks: write
++
++on:
++  workflow_dispatch:
++  push:
++    branches:
++      - main
++    paths:
++      - ".github/workflows/liboqs.yml"
++      - "ports/liboqs/**"
++  pull_request:
++    branches:
++      - main
++    paths:
++      - ".github/workflows/liboqs.yml"
++      - "ports/liboqs/**"
++
++jobs:
++  build:
++    strategy:
++      fail-fast: false
++      matrix:
++        qnx_env: ["800"]
++    name: Build for QNX ${{ matrix.qnx_env }}
++    runs-on: ubuntu-22.04-common
++    if: |
++      ((github.event_name == 'workflow_dispatch') ||
++      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
++      (github.event_name == 'pull_request' && contains(github.event.pull_request.title, 'liboqs')))
++    steps:
++      - name: Checkout build-files
++        uses: actions/checkout@v4
++        with:
++          path: build-files
++
++      - name: Checkout liboqs
++        uses: actions/checkout@v4
++        with:
++          repository: open-quantum-safe/liboqs
++          path: liboqs
++          ref: 0.16.0
++
++      - name: Build liboqs
++        shell: bash
++        run: |
++          source ~/qnx/800/qnxsdp-env.sh
++          make -C build-files/ports/liboqs install
+diff --git a/README.md b/README.md
+index 997b72f46ad4044848ce48018e2dfb0882230bef..a8038f99721302ccdd267de80e20b0b3adf05d43 100644
+--- a/README.md
++++ b/README.md
+@@ -127,6 +127,7 @@ Click on a port below to navigate to its `README.md` for build and test instruct
+ | [libjpeg-turbo](https://github.com/qnx-ports/build-files/blob/main/ports/libjpeg-turbo/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/libjpeg-turbo.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/libjpeg-turbo.yml) |
+ | [libjson](https://github.com/qnx-ports/build-files/blob/main/ports/libjson/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/libjson.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/libjson.yml) |
+ | [libmetal](https://github.com/qnx-ports/build-files/blob/main/ports/libmetal/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/libmetal.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/libmetal.yml) |
++| [liboqs](https://github.com/qnx-ports/build-files/blob/main/ports/liboqs/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/liboqs.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/liboqs.yml) |
+ | [libpng](https://github.com/qnx-ports/build-files/blob/main/ports/libpng/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/libpng.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/libpng.yml) |
+ | [libsndfile](https://github.com/qnx-ports/build-files/blob/main/ports/libsndfile/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/libsndfile.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/libsndfile.yml) |
+ | [libssh2](https://github.com/qnx-ports/build-files/blob/main/ports/libssh2/README.md) | [![Build](https://github.com/qnx-ports/build-files/actions/workflows/libssh2.yml/badge.svg)](https://github.com/qnx-ports/build-files/actions/workflows/libssh2.yml) |
+diff --git a/ports/liboqs/Makefile b/ports/liboqs/Makefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..b595b2f0a057736b24b479e7df020b7e14ce629a
+--- /dev/null
++++ b/ports/liboqs/Makefile
+@@ -0,0 +1,15 @@
++# Top-level Makefile for liboqs QNX ports tree
++
++RECURSE_DIMS := OS CPU VARIANT
++LIST := $(RECURSE_DIMS)
++
++RECURSE_MAKEFILE ?= recurse.mk
++ifdef QCONFIG
++RECURSE_BASE_DIR := $(dir $(QCONFIG))
++else
++RECURSE_BASE_DIR :=
++endif
++include $(RECURSE_BASE_DIR)$(RECURSE_MAKEFILE)
++
++# Job count extraction from MAKEFLAGS
++LIBOQS_JLEVEL ?= $(subst -j,,$(filter -j%,$(MAKEFLAGS)))
+diff --git a/ports/liboqs/README.md b/ports/liboqs/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e0128ac6bde942dcddc3b3d2b774fe9454e04497
+--- /dev/null
++++ b/ports/liboqs/README.md
+@@ -0,0 +1,107 @@
++# liboqs QNX Port
++
++This directory provides QNX build-files integration for liboqs 0.16.0, laid out like other CMake ports in qnx-ports/build-files.
++
++Status: built with QNX SDP 8.0 (qcc 12.2.0) for `nto-x86_64-o` and `nto-aarch64-le`. The x86_64 test programs pass on a QNX 8.0.0 target. The aarch64le build has not been run on a target yet.
++
++## Prerequisites
++
++1. QNX Software Development Platform (SDP) 8.0 installed on a Linux host. Check the SDP 8.0 release notes for supported host OS releases.
++2. Host tools: CMake 3.15 or newer (liboqs 0.16.0 `cmake_minimum_required`; 3.18 only with CUDA, which this port does not use), GNU Make.
++
++## Environment Setup
++
++Initialize your QNX build environment by sourcing the SDP environment script:
++
++```bash
++source ~/qnx800/qnxsdp-env.sh
++```
++
++Verify that `QNX_HOST` and `QNX_TARGET` environment variables are properly exported:
++
++```bash
++echo "QNX_HOST:   $QNX_HOST"
++echo "QNX_TARGET: $QNX_TARGET"
++```
++
++## Source Tree Layout
++
++In accordance with qnx-ports conventions, upstream liboqs source is expected to reside adjacent to the ports tree:
++
++```
++workspace/
++|-- build-files/
++|   \-- ports/
++|       \-- liboqs/
++|           |-- Makefile
++|           |-- common.mk
++|           |-- qnx.nto.toolchain.cmake
++|           |-- nto-x86_64-o/
++|           \-- nto-aarch64-le/
++\-- liboqs/
++```
++
++Clone liboqs version 0.16.0 alongside `build-files`:
++
++```bash
++git clone --branch 0.16.0 https://github.com/open-quantum-safe/liboqs.git
++```
++
++To build a liboqs checkout from another location, set `QNX_PROJECT_ROOT`:
++
++```bash
++QNX_PROJECT_ROOT=/path/to/liboqs make -C build-files/ports/liboqs install JLEVEL=4
++```
++
++## Build and Installation
++
++From the workspace root or build-files tree, invoke make:
++
++```bash
++# Build and install for both x86_64 and aarch64 targets
++make -C build-files/ports/liboqs install JLEVEL=4
++```
++
++To build for a specific target architecture only:
++
++```bash
++# For aarch64 little-endian:
++make -C build-files/ports/liboqs/nto-aarch64-le install JLEVEL=4
++
++# For x86_64:
++make -C build-files/ports/liboqs/nto-x86_64-o install JLEVEL=4
++```
++
++The install step puts `liboqs.a`, the CMake package files and `liboqs.pc` in `$QNX_TARGET/<cpu>/usr/local/lib` and the headers in `$QNX_TARGET/usr/local/include`.
++
++## Minimal Generic C Build Configuration
++
++The port builds only the six NIST-standardized ML-KEM and ML-DSA parameter sets, in portable C:
++- Static library by default: `BUILD_SHARED_LIBS ?= OFF` (override on the make command line)
++- OpenSSL dependency removed: `OQS_USE_OPENSSL=OFF`
++- Generic C implementation: `OQS_DIST_BUILD=OFF`, `OQS_OPT_TARGET=generic`
++- Architecture-specific vector extensions disabled: all 12 `OQS_ENABLE_KEM_*_{x86_64,aarch64}` and `OQS_ENABLE_SIG_*_{x86_64,aarch64}` options are set to `OFF`
++- 6 algorithms enabled:
++  - KEM: `ML-KEM-512`, `ML-KEM-768`, `ML-KEM-1024` (FIPS 203)
++  - Signature: `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87` (FIPS 204)
++
++## Target Deployment and Verification
++
++The upstream test programs are built because `OQS_BUILD_ONLY_LIB=OFF`. The library is static, so only the test executables go to the target. Each per-CPU directory has its own `build-port/`.
++
++1. Copy the test executables to the QNX target (x86_64 shown):
++
++```bash
++cd build-files/ports/liboqs/nto-x86_64-o/build-port
++scp tests/test_kem tests/test_sig tests/kat_kem tests/kat_sig qnx-target:/data/oqs/
++```
++
++2. Run them on the target. `test_kem` and `test_sig` take one algorithm name per run:
++
++```bash
++cd /data/oqs
++for a in ML-KEM-512 ML-KEM-768 ML-KEM-1024; do ./test_kem "$a"; done
++for a in ML-DSA-44 ML-DSA-65 ML-DSA-87; do ./test_sig "$a"; done
++```
++
++ACVP vector checks are outside this port.
+diff --git a/ports/liboqs/common.mk b/ports/liboqs/common.mk
+new file mode 100644
+index 0000000000000000000000000000000000000000..a0ef9641f23e2030d63ba2f425875ee5308ac9c6
+--- /dev/null
++++ b/ports/liboqs/common.mk
+@@ -0,0 +1,87 @@
++ifndef QCONFIG
++QCONFIG := qconfig.mk
++endif
++include $(QCONFIG)
++
++QNX_MK_ROOT := $(MKFILES_ROOT)
++include $(QNX_MK_ROOT)/qmacros.mk
++
++NAME := liboqs
++
++# Upstream liboqs source, cloned next to build-files by default.
++# Set QNX_PROJECT_ROOT (environment or make command line) to use a checkout elsewhere.
++QNX_PROJECT_ROOT ?= $(PRODUCT_ROOT)/../../$(NAME)
++
++DEST_INSTALL_ROOT ?= $(INSTALL_ROOT_$(OS))
++INSTALL_ROOT := $(DEST_INSTALL_ROOT)
++
++INSTALL_PREFIX ?= usr/local
++PREFIX := $(INSTALL_PREFIX)
++
++LIBOQS_BUILD_TYPE ?= Release
++CMAKE_BUILD_TYPE := $(LIBOQS_BUILD_TYPE)
++
++ALL_DEPENDENCIES := $(NAME)_port_build
++.PHONY: $(NAME)_port_build install check clean iclean spotless distclean
++
++include $(QNX_MK_ROOT)/qtargets.mk
++
++SEARCH_ROOTS := $(QNX_TARGET);$(QNX_TARGET)/$(CPUVARDIR);$(DEST_INSTALL_ROOT)/$(CPUVARDIR)
++FIND_MODULE_DIRS := $(QNX_TARGET)/$(CPUVARDIR)/$(PREFIX)/lib/cmake;$(DEST_INSTALL_ROOT)/$(CPUVARDIR)/$(PREFIX)/lib/cmake
++
++PORT_C_FLAGS := $(FLAGS) -I$(QNX_TARGET)/$(PREFIX)/include -I$(DEST_INSTALL_ROOT)/$(PREFIX)/include -D_QNX_SOURCE
++PORT_LD_FLAGS := -Wl,--build-id=md5
++
++BUILD_SHARED_LIBS ?= OFF
++
++# Liboqs minimal generic C build configuration
++LIBOQS_MINIMAL_ALGS := KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87
++
++CMAKE_ARGS = -DCMAKE_TOOLCHAIN_FILE="$(PROJECT_ROOT)/qnx.nto.toolchain.cmake" \
++             -DCMAKE_SYSTEM_PROCESSOR="$(CPUVARDIR)" \
++             -DCMAKE_C_FLAGS:STRING="$(PORT_C_FLAGS)" \
++             -DCMAKE_EXE_LINKER_FLAGS:STRING="$(PORT_LD_FLAGS)" \
++             -DCMAKE_CXX_COMPILER_TARGET="gcc_nto$(CPUVARDIR)" \
++             -DCMAKE_C_COMPILER_TARGET="gcc_nto$(CPUVARDIR)" \
++             -DCMAKE_INSTALL_PREFIX:PATH="$(DEST_INSTALL_ROOT)" \
++             -DCMAKE_INSTALL_LIBDIR:PATH="$(CPUVARDIR)/$(INSTALL_PREFIX)/lib" \
++             -DCMAKE_INSTALL_BINDIR:PATH="$(CPUVARDIR)/$(INSTALL_PREFIX)/bin" \
++             -DCMAKE_INSTALL_INCLUDEDIR:PATH="$(INSTALL_PREFIX)/include" \
++             -DCMAKE_FIND_ROOT_PATH:PATH="$(SEARCH_ROOTS)" \
++             -DCMAKE_MODULE_PATH:PATH="$(FIND_MODULE_DIRS)" \
++             -DCMAKE_BUILD_TYPE="$(CMAKE_BUILD_TYPE)" \
++             -DBUILD_SHARED_LIBS="$(BUILD_SHARED_LIBS)" \
++             -DOQS_MINIMAL_BUILD="$(LIBOQS_MINIMAL_ALGS)" \
++             -DOQS_USE_OPENSSL=OFF \
++             -DOQS_DIST_BUILD=OFF \
++             -DOQS_OPT_TARGET=generic \
++             -DOQS_ENABLE_KEM_ml_kem_512_x86_64=OFF \
++             -DOQS_ENABLE_KEM_ml_kem_768_x86_64=OFF \
++             -DOQS_ENABLE_KEM_ml_kem_1024_x86_64=OFF \
++             -DOQS_ENABLE_KEM_ml_kem_512_aarch64=OFF \
++             -DOQS_ENABLE_KEM_ml_kem_768_aarch64=OFF \
++             -DOQS_ENABLE_KEM_ml_kem_1024_aarch64=OFF \
++             -DOQS_ENABLE_SIG_ml_dsa_44_x86_64=OFF \
++             -DOQS_ENABLE_SIG_ml_dsa_65_x86_64=OFF \
++             -DOQS_ENABLE_SIG_ml_dsa_87_x86_64=OFF \
++             -DOQS_ENABLE_SIG_ml_dsa_44_aarch64=OFF \
++             -DOQS_ENABLE_SIG_ml_dsa_65_aarch64=OFF \
++             -DOQS_ENABLE_SIG_ml_dsa_87_aarch64=OFF \
++             -DOQS_BUILD_ONLY_LIB=OFF
++
++LIBOQS_MAKE_ARGS ?= -j $(firstword $(JLEVEL) $(LIBOQS_JLEVEL) 1)  # JLEVEL=N on the make command line (README)
++
++ifeq ($(NO_TARGET_OVERRIDE),)
++$(NAME)_port_build:
++	@mkdir -p build-port
++	@cd build-port && cmake $(CMAKE_ARGS) $(QNX_PROJECT_ROOT)
++	@cd build-port && make VERBOSE=1 all $(LIBOQS_MAKE_ARGS)
++
++install check: $(NAME)_port_build
++	@cd build-port && make VERBOSE=1 install $(LIBOQS_MAKE_ARGS)
++
++clean:
++	@rm -rf build-port
++
++iclean spotless distclean: clean
++endif
+diff --git a/ports/liboqs/nto-aarch64-le/Makefile b/ports/liboqs/nto-aarch64-le/Makefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ae15fbfe0dc296496ba75ae8be743ee2cbb6da6
+--- /dev/null
++++ b/ports/liboqs/nto-aarch64-le/Makefile
+@@ -0,0 +1,3 @@
++# Architecture-specific Makefile for nto-aarch64-le
++PORT_COMMON_DIR := $(CURDIR)/..
++include $(PORT_COMMON_DIR)/common.mk
+diff --git a/ports/liboqs/nto-x86_64-o/Makefile b/ports/liboqs/nto-x86_64-o/Makefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..bbe9f30b54c8b38c878ac4eb2ea1ed12ddb7994b
+--- /dev/null
++++ b/ports/liboqs/nto-x86_64-o/Makefile
+@@ -0,0 +1,3 @@
++# Architecture-specific Makefile for nto-x86_64
++PORT_COMMON_DIR := $(CURDIR)/..
++include $(PORT_COMMON_DIR)/common.mk
+diff --git a/ports/liboqs/qnx.nto.toolchain.cmake b/ports/liboqs/qnx.nto.toolchain.cmake
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3d0e401222d8d43004978ff27ed99e5c979a4f5
+--- /dev/null
++++ b/ports/liboqs/qnx.nto.toolchain.cmake
+@@ -0,0 +1,5 @@
++# Toolchain definition for QNX nto ports build of liboqs
++set(QNX 1)
++set(CMAKE_SYSTEM_NAME "QNX")
++set(CMAKE_C_COMPILER "qcc")
++set(CMAKE_CXX_COMPILER "q++")

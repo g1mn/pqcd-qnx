@@ -1,0 +1,16 @@
+authentications=500 requests=1000 positive=1000 negative=0 unexpected=0 no_response=0 conn_error=0 late_starts=0
+Case                 Expected     Got          Result   ms        
+-----------------------------------------------------------------
+valid                positive     positive     PASS     0.699     
+write_unauth         0x34         0x34         PASS     0.966     
+pown_without_cert    0x24         0x24         PASS     1.029     
+tampered_sig         0x51         0x51         PASS     0.981     
+wrong_issuer         0x52         0x52         PASS     0.620     
+expired              0x50         0x50         PASS     0.682     
+garbage              0x54         0x54         PASS     0.716     
+wrong_type           0x53         0x53         PASS     0.654     
+bad_proof            0x58         0x58         PASS     0.537     
+short_proof          0x58         0x58         PASS     0.229     
+Config       Auths   Reqs     WithinP2         Needed0x78   P2*Exceed    Negative   Errors   p50(ms)    p99(ms)    max(ms)   
+--------------------------------------------------------------------------------------------------------------
+sockd        500     1000     1000 (100.0%)    0            0            0          0        6.57       10.418     11.092    

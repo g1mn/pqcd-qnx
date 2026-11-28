@@ -1,0 +1,27 @@
+# Template for vm/ssh-config.local, which create.sh and vmctl.sh write with the VM address.
+# Use it as: ssh -F vm/ssh-config.local qnx-vm
+# Path: workstation -> jump host (TCP forwarding only) -> VM. The workstation key authenticates to both hops;
+# nothing is stored on the jump host and agent forwarding is off. The jump host must allow the workstation's
+# address on port 22.
+
+Host qnx-jump
+    HostName @JUMP_IP@
+    User @JUMP_USER@
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    ForwardAgent no
+    ForwardX11 no
+    ClearAllForwardings yes
+
+Host qnx-vm
+    HostName @VM_IP@
+    User @VM_USER@
+    ProxyJump qnx-jump
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    ForwardAgent no
+    ForwardX11 no
+    StrictHostKeyChecking accept-new
+    UserKnownHostsFile ~/.ssh/known_hosts.qnx-vm
+    ServerAliveInterval 30
+    ServerAliveCountMax 4

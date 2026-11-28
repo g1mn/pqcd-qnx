@@ -1,0 +1,16 @@
+#!/bin/bash
+# Test double for qcc (vm/selftest/qnx-double, NOT QNX). Logs every call, drops the QNX-only options the
+# toolchain file, build-liboqs.sh and pqcd/Makefile pass, answers -V and -print-prog-name=ar, and runs the
+# host cc. -D__QNXNTO__ makes CMake identify a GNU compiler as QCC (CMakeDetermineCompilerId), as on the
+# dev Mac dry run of 11-11. pqcd/qnx code tests __QNX__, which stays undefined, so it builds its stub branch.
+echo "qcc $*" >> "${QCC_SHIM_LOG:-/dev/null}"
+args=()
+for a in "$@"; do
+    case "$a" in
+        -V) echo "cc: targets available in (test double): gcc_ntox86_64 (default) gcc_ntoaarch64le"; exit 0 ;;
+        -print-prog-name=ar) command -v ar; exit 0 ;;
+        -V*|--target=*|--sysroot=*|-Wc,-isysroot,*|-lsocket) ;;
+        *) args+=("$a") ;;
+    esac
+done
+exec "${QCC_SHIM_CC:-cc}" -D__QNXNTO__ "${args[@]}"

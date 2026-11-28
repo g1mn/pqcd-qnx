@@ -1,0 +1,1 @@
+[minimal] ssh root@<target ip> key auth, uname -a exit 0

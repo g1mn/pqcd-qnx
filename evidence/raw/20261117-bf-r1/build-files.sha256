@@ -1,0 +1,8 @@
+6099029d422e2e987e635e3f903917dafbcfdbb18802d0116abfe851b08fa0ff  ./.github/workflows/liboqs.yml
+e58223bde1b0713bd053b44471466d7b7c89a4927a3cb9786635f3fb14576488  ./README.md
+4b6081e383130fcaa0cb874c60feccca31b035d416e6bde6d2e735a96dc48145  ./ports/liboqs/Makefile
+81a89d7850bc39a364775a7a685dc2bc030f88919640a4a93e230848d323928d  ./ports/liboqs/README.md
+782b6c661c18b9cc76acb940e884168243b3d4dc0853d66ab9fd0da280f33eda  ./ports/liboqs/common.mk
+c6872367b0be73c59af63fb51f77a0d35e0a04cd526883d56eb613a2dc7e9211  ./ports/liboqs/nto-aarch64-le/Makefile
+f38c28248b4c290c7022fd97d68b6104f82a91281026bbe9b303cabf53b3a269  ./ports/liboqs/nto-x86_64-o/Makefile
+6120013eafd9085d6bdac0cb96761f751532fab59e64b18418f8bd6d83bed0f5  ./ports/liboqs/qnx.nto.toolchain.cmake

@@ -1,0 +1,33 @@
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+Speed test
+==========
+Started at 2026-11-16 13:39:52
+Operation                            | Iterations | Total time (s) | Time (us): mean | pop. stdev | CPU cycles: mean          | pop. stdev
+------------------------------------ | ----------:| --------------:| ---------------:| ----------:| -------------------------:| ----------:
+ML-KEM-512                           |            |                |                 |            |                           |           
+keygen                               |      25318 |          3.000 |         118.496 |     26.119 |                    330877 |      72961
+encaps                               |      25474 |          3.000 |         117.771 |     22.174 |                    328858 |      61896
+decaps                               |      86568 |          3.000 |          34.655 |      5.200 |                     96721 |      14457
+ML-KEM-768                           |            |                |                 |            |                           |           
+keygen                               |      19344 |          3.000 |         155.088 |     43.132 |                    433135 |     120447
+encaps                               |      20391 |          3.000 |         147.128 |     23.198 |                    410904 |      64761
+decaps                               |      57490 |          3.000 |          52.185 |      6.489 |                    145695 |      18049
+ML-KEM-1024                          |            |                |                 |            |                           |           
+keygen                               |      17872 |          3.000 |         167.867 |     23.044 |                    468797 |      64310
+encaps                               |      17884 |          3.000 |         167.755 |     24.427 |                    468531 |      68181
+decaps                               |      40744 |          3.000 |          73.631 |      7.283 |                    205617 |      20295
+Ended at 2026-11-16 13:40:19
+# exit=0

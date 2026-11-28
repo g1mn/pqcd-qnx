@@ -1,0 +1,15 @@
+[2026-11-16T13:02:09Z] start, sdp=/home/qnx/qnx800 baseline=com.qnx.qnx800
+[2026-11-16T13:02:10Z] STEP login exit=0
+[2026-11-16T13:02:13Z] STEP download exit=0
+[2026-11-16T13:02:13Z] installer md5 86273fd59e49fa44fe0f68de48dc3b5e expected bca161a97ab3e14189cf8e7c8227fb7d size 28680 sha256 dc6e367abf5357d4a57df34b83f4dbfd0596211b7b90ba098bc847629758218e
+[2026-11-16T13:02:13Z] STOP checksum mismatch (login failed or wrong link)
+[2026-11-16T13:13:19Z] start, sdp=/home/qnx/qnx800 baseline=com.qnx.qnx800
+[2026-11-16T13:13:21Z] STEP login exit=0
+[2026-11-16T13:13:51Z] STEP download exit=0
+[2026-11-16T13:13:51Z] installer md5 bca161a97ab3e14189cf8e7c8227fb7d expected bca161a97ab3e14189cf8e7c8227fb7d size 104701288 sha256 5695a0ec8a1fd91840753b2cba86a9325f6052d4f69c757166cc61b09bcbe507
+[2026-11-16T13:13:53Z] STEP installer exit=0
+[2026-11-16T13:14:00Z] STEP license exit=0
+[2026-11-16T13:15:10Z] STEP mirror exit=0
+[2026-11-16T13:17:32Z] STEP install baseline=com.qnx.qnx800 exit=0
+[2026-11-16T13:19:29Z] STEP extra-packages com.qnx.qnx800.quickstart.qemu exit=0 (optional, QSTI fallback for target-smoke.sh)
+[2026-11-16T13:19:29Z] done; next: bash ~/qnx-vm/target-smoke.sh

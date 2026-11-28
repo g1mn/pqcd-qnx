@@ -1,0 +1,5 @@
+absent_before /home/qnx/qnx800/target/qnx/usr/local/include/oqs
+absent_before /home/qnx/qnx800/target/qnx/x86_64/usr/local/lib/liboqs.a
+absent_before /home/qnx/qnx800/target/qnx/aarch64le/usr/local/lib/liboqs.a
+absent_before /home/qnx/qnx800/target/qnx/x86_64/usr/local/lib/cmake/liboqs
+absent_before /home/qnx/qnx800/target/qnx/aarch64le/usr/local/lib/cmake/liboqs

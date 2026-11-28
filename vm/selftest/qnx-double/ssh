@@ -1,0 +1,33 @@
+#!/bin/bash
+# Test double for ssh to the QNX target (vm/selftest/qnx-double). Accepts the option forms vm/loop.sh and
+# kat_check.py --runner use. -N (master) and -O <cmd> (master control) succeed without doing anything.
+# A command runs like sshd would: the words joined with spaces, through /bin/sh, stdin passed on. /data/pqc
+# is mapped to the double's target-root, and the double uname comes first in PATH. Only root@127.0.0.1 answers.
+D="${QNX_DOUBLE_DIR:?}"
+LOGF="$(dirname "${QCC_SHIM_LOG:-/dev/null/x}")/ssh-calls.txt"
+master=0; ctl=""; batch=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -o) [ "$2" = BatchMode=yes ] && batch=1; shift 2 ;;
+        -i|-F|-p|-l) shift 2 ;;
+        -O) ctl="$2"; shift 2 ;;
+        -N) master=1; shift ;;
+        -f|-n|-q|-T|-t) shift ;;
+        -*) echo "ssh test double: unsupported option $1" >&2; exit 255 ;;
+        *) break ;;
+    esac
+done
+host="${1:-}"; shift
+[ "$host" = root@127.0.0.1 ] || { echo "ssh test double: unknown host '$host'" >&2; exit 255; }
+[ "$batch" = 1 ] || [ -n "$ctl" ] || { echo "ssh test double: BatchMode=yes missing" >&2; exit 255; }
+if [ -n "$ctl" ]; then echo "CTL $ctl" >> "$LOGF" 2>/dev/null; exit 0; fi
+if [ "$master" = 1 ]; then echo "MASTER" >> "$LOGF" 2>/dev/null; exit 0; fi
+[ $# -gt 0 ] || { echo "ssh test double: no command (interactive login not supported)" >&2; exit 255; }
+cmd="$*"
+echo "RUN ${cmd:0:200}" >> "$LOGF" 2>/dev/null
+# QNX_DOUBLE_NO_DATA=1 points /data/pqc somewhere mkdir fails (no writable /data), so loop.sh uses /tmp/pqc.
+if [ "${QNX_DOUBLE_NO_DATA:-0}" = 1 ]; then cmd="${cmd//\/data\/pqc//proc/qnx-double-no-data/pqc}"
+else cmd="${cmd//\/data\/pqc/$D/target-root/data/pqc}"; fi
+cmd="${cmd//\/tmp\/pqc/$D/target-root/tmp/pqc}"
+cd "$D/target-root" || exit 255
+HOME="$D/target-root" PATH="$D/target-bin:/usr/bin:/bin" exec /bin/sh -c "$cmd"

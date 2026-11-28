@@ -1,0 +1,7 @@
+pqcd-stats v1
+backend sockd threads 4 prio_mode fixed:10
+p2_budget_ms 50
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 553 553 234 7298 7330 0 0 185 7255
+60 1500 1500 1011 9291 10273 0 0 777 8873
+all 2053 2053 899 9131 10273 0 0 743 8763

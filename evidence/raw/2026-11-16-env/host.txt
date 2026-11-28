@@ -1,0 +1,20 @@
+date_utc 2026-11-14T15:54:58Z
+uname Linux vm-qnx-2026 6.8.0-1070-azure #78~22.04.1-Ubuntu SMP Thu Sep 24 18:46:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+os Ubuntu 22.04.5 LTS
+nproc 4
+cpu Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+vmx_flag 8 of 4 cpus
+mem 15Gi
+disk /dev/root        62G  2.8G   60G   5% /
+dev_kvm crw-rw---- 1 root kvm 10, 232 Nov 14 15:52 /dev/kvm
+kvm_ok INFO: /dev/kvm exists KVM acceleration can be used 
+kvm_modules kvm_intel kvm 
+qemu QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)
+bridge_helper -rwsr-xr-x 1 root root 308960 Apr 22  2026 /usr/lib/qemu/qemu-bridge-helper
+bridges virbr0 br0 
+bridge_conf allow virbr0 allow br0 
+cmake cmake version 3.22.1
+ninja 1.10.1
+cc cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+python3 Python 3.10.12
+ACCEL kvm

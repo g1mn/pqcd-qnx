@@ -1,0 +1,21 @@
+NIST IR 8547, "Transition to Post-Quantum Cryptography Standards", October 2026 (final)
+Landing page: https://csrc.nist.gov/pubs/ir/8547/final
+PDF: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf
+DOI: https://doi.org/10.6028/NIST.IR.8547
+PDF read 2026-11-16, sha256 3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280 (739,649 bytes).
+Excerpts copied with pdftotext -layout. A NIST publication (US government work). prep/submit/devpost.py
+constants() reads this file to allow the years and page numbers that the submission text cites.
+
+Printed page 8 (PDF page 15), section 3.1.1 Code Signing:
+  The devices that install and execute this code need the ability to verify the signatures on the
+  code. In some cases, it is not feasible to update the code that performs the signature
+  verification after the devices have been manufactured. When this is the case, it is important for
+  the devices to be designed to require quantum-resistant signatures on the executable code if
+  there is a risk that the devices will still be in use after cryptanalytically relevant quantum
+  computers become available.
+
+Printed page 15 (PDF page 22), section 4.1.1, Table 2. Quantum-vulnerable digital signature algorithms:
+  Digital Signature Algorithm Family | Parameters                                 | Transition
+  ECDSA [FIPS186]                    | >= 112 bits of classical security strength | Deprecated after 2030, Disallowed after 2035
+  EdDSA [FIPS186]                    | >= 128 bits of classical security strength | Deprecated after 2030, Disallowed after 2035
+  RSA [FIPS186]                      | >= 112 bits of classical security strength | Deprecated after 2030, Disallowed after 2035

@@ -1,0 +1,603 @@
+{
+ "file": "evidence/stage1.json",
+ "task": "QX11 stage 1 verdict",
+ "generated": "2026-11-16 22:41 KST",
+ "by": "python3 -I conformance/stage1.py --auto --write",
+ "verdict": "pass",
+ "verdict_reason": "all checks passed",
+ "decision_day": "2026-11-23 (final.json checkpoint 11/22, one day later because the PQC final is 11/16)",
+ "criteria": [
+  "target uname says QNX, x86_64, round mode qnx",
+  "upstream test_kem and test_sig PASS for ML-KEM-512/768/1024 and ML-DSA-44/65/87 (6/6)",
+  "kat_kem/kat_sig stdout sha256 equals liboqs 0.16.0 tests/KATs kats.json for 6 algorithms x single/all (12/12)",
+  "ACVP-Server public vectors ML-KEM-768 and ML-DSA-65 through the library path: every tcId once, FAIL 0, PASS + N/A = N, exit 0",
+  "mutated copy (expected values flipped by one bit): PASS 0 of N, exit non-zero",
+  "recount equals acvp-summary.txt and SUMMARY.json"
+ ],
+ "reference": {
+  "kats": "ext/liboqs-0.16.0.tar.gz sha256=162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae tests/KATs/{kem,sig}/kats.json",
+  "acvp_cases": "remote/linux-base/work/acvp/cases (vectors 975de31eb83d87039ec88934fdc47d8c312b892d)",
+  "acvp_N_per_test": {
+   "dsa.keygen": 25,
+   "dsa.siggen.det": 15,
+   "dsa.sigver.internal": 15,
+   "dsa.sigver.mu": 15,
+   "dsa.sigver.prehash": 15,
+   "dsa.sigver.pure": 15,
+   "kem.decap": 10,
+   "kem.dkcheck": 10,
+   "kem.ekcheck": 10,
+   "kem.encap": 25,
+   "kem.keygen": 25
+  },
+  "acvp_N": 180,
+  "acvp_vector_recount": {
+   "dir": "$KAT_KIT/vectors",
+   "commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+   "sha256_mismatch": [],
+   "N": 180,
+   "tcId_sets_equal_case_tsv": true,
+   "per_test_equal": {
+    "dsa.keygen": true,
+    "dsa.siggen.det": true,
+    "dsa.sigver.internal": true,
+    "dsa.sigver.mu": true,
+    "dsa.sigver.prehash": true,
+    "dsa.sigver.pure": true,
+    "kem.decap": true,
+    "kem.dkcheck": true,
+    "kem.ekcheck": true,
+    "kem.encap": true,
+    "kem.keygen": true
+   },
+   "commit_equals_cases": true
+  }
+ },
+ "target_cells": {
+  "qnx_version": "8.0.0",
+  "accel": "kvm",
+  "qcc": [
+   "cc: targets available in ~/qnx800/host/linux/x86_64/etc/qcc:",
+   "12.2.0,gcc_ntox86_64_cxx"
+  ],
+  "per_alg": {
+   "ML-KEM-512": {
+    "unit_test": "PASS",
+    "kat_single": "PASS",
+    "kat_all": "PASS"
+   },
+   "ML-KEM-768": {
+    "unit_test": "PASS",
+    "kat_single": "PASS",
+    "kat_all": "PASS"
+   },
+   "ML-KEM-1024": {
+    "unit_test": "PASS",
+    "kat_single": "PASS",
+    "kat_all": "PASS"
+   },
+   "ML-DSA-44": {
+    "unit_test": "PASS",
+    "kat_single": "PASS",
+    "kat_all": "PASS"
+   },
+   "ML-DSA-65": {
+    "unit_test": "PASS",
+    "kat_single": "PASS",
+    "kat_all": "PASS"
+   },
+   "ML-DSA-87": {
+    "unit_test": "PASS",
+    "kat_single": "PASS",
+    "kat_all": "PASS"
+   }
+  },
+  "acvp_library_path_n_of_N": "180/180",
+  "acvp_mutated_PASS_of_N": "0/180"
+ },
+ "target_round": {
+  "target": {
+   "round": "20261116-223856-r1",
+   "evidence_dir": "evidence/raw/20261116-223856-r1",
+   "mode": "qnx",
+   "evidence_kind": "QNX target",
+   "uname": "QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+   "qnx_version": "8.0.0",
+   "arch": "x86_64",
+   "arch_from": "x86_64 in uname",
+   "qcc": [
+    "cc: targets available in ~/qnx800/host/linux/x86_64/etc/qcc:",
+    "12.2.0,gcc_ntox86_64_cxx"
+   ],
+   "accel": "kvm",
+   "env_dir": "evidence/raw/2026-11-16-env",
+   "host_accel": "kvm",
+   "hello": [
+    "hello from QNX 8.0.0 2026/10/30-09:10:05EDT x86pc",
+    "built with qcc, __QNX__=800"
+   ],
+   "sdp_point_release": "not measured"
+  },
+  "tests": {
+   "per_alg": {
+    "ML-KEM-512": "PASS",
+    "ML-KEM-768": "PASS",
+    "ML-KEM-1024": "PASS",
+    "ML-DSA-44": "PASS",
+    "ML-DSA-65": "PASS",
+    "ML-DSA-87": "PASS"
+   },
+   "lines": [
+    "TEST test_kem ML-KEM-512 PASS rc=0 0s",
+    "TEST test_kem ML-KEM-768 PASS rc=0 0s",
+    "TEST test_kem ML-KEM-1024 PASS rc=0 1s",
+    "TEST test_sig ML-DSA-44 PASS rc=0 5s",
+    "TEST test_sig ML-DSA-65 PASS rc=0 7s",
+    "TEST test_sig ML-DSA-87 PASS rc=0 9s"
+   ],
+   "pass": 6,
+   "total": 6
+  },
+  "kat": {
+   "per_alg": {
+    "ML-KEM-512": {
+     "single": {
+      "result": "PASS",
+      "sha256": "c70041a761e01cd6426fa60e9fd6a4412c2be817386c8d0f3334898082512782",
+      "expected": "c70041a761e01cd6426fa60e9fd6a4412c2be817386c8d0f3334898082512782",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "all": {
+      "result": "PASS",
+      "sha256": "74b470e797cbdbd589a31d387d36c72aad5033446ab5159bf4014c24652b1173",
+      "expected": "74b470e797cbdbd589a31d387d36c72aad5033446ab5159bf4014c24652b1173",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "result": "PASS"
+    },
+    "ML-KEM-768": {
+     "single": {
+      "result": "PASS",
+      "sha256": "5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3",
+      "expected": "5352539586b6c3df58be6158a6250aeff402bd73060b0a3de68850ac074c17c3",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "all": {
+      "result": "PASS",
+      "sha256": "e5d6911117c708d8342702db222f66bef5ac5b0314fb8bc36eb22a536c9b34fb",
+      "expected": "e5d6911117c708d8342702db222f66bef5ac5b0314fb8bc36eb22a536c9b34fb",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "result": "PASS"
+    },
+    "ML-KEM-1024": {
+     "single": {
+      "result": "PASS",
+      "sha256": "f580d851e5fb27e6876e5e203fa18be4cdbfd49e05d48fec3d3992c8f43a13e6",
+      "expected": "f580d851e5fb27e6876e5e203fa18be4cdbfd49e05d48fec3d3992c8f43a13e6",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "all": {
+      "result": "PASS",
+      "sha256": "81d1ae0468f62154885b6f2a293c0eb48f9339645357a88bbbc186c57ab0ace0",
+      "expected": "81d1ae0468f62154885b6f2a293c0eb48f9339645357a88bbbc186c57ab0ace0",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "result": "PASS"
+    },
+    "ML-DSA-44": {
+     "single": {
+      "result": "PASS",
+      "sha256": "9a196e7fb32fbc93757dc2d8dc1924460eab66303c0c08aeb8b798fb8d8f8cf3",
+      "expected": "9a196e7fb32fbc93757dc2d8dc1924460eab66303c0c08aeb8b798fb8d8f8cf3",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "all": {
+      "result": "PASS",
+      "sha256": "54322d25c05b96941aec73eb3ee27a975d38a34bfb53ef4cb9fd4a8e9cab554c",
+      "expected": "54322d25c05b96941aec73eb3ee27a975d38a34bfb53ef4cb9fd4a8e9cab554c",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "result": "PASS"
+    },
+    "ML-DSA-65": {
+     "single": {
+      "result": "PASS",
+      "sha256": "7cb96242eac9907a55b5c84c202f0ebd552419c50b2e986dc2e28f07ecebf072",
+      "expected": "7cb96242eac9907a55b5c84c202f0ebd552419c50b2e986dc2e28f07ecebf072",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "all": {
+      "result": "PASS",
+      "sha256": "47e1ca6d4a45e9853e381954cf97206eca22993deade3cade45bd9d9457c93f9",
+      "expected": "47e1ca6d4a45e9853e381954cf97206eca22993deade3cade45bd9d9457c93f9",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "result": "PASS"
+    },
+    "ML-DSA-87": {
+     "single": {
+      "result": "PASS",
+      "sha256": "4537905d2aabcf302fab2f242baed293459ecda7c230e6a67063b02c7e2840ed",
+      "expected": "4537905d2aabcf302fab2f242baed293459ecda7c230e6a67063b02c7e2840ed",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "all": {
+      "result": "PASS",
+      "sha256": "12382114979d5b64436aebfe6db02d61c07859429233105e936752cb77cc585a",
+      "expected": "12382114979d5b64436aebfe6db02d61c07859429233105e936752cb77cc585a",
+      "rc": 0,
+      "expected_column_matches_kats_json": true
+     },
+     "result": "PASS"
+    }
+   },
+   "pass": 12,
+   "total": 12
+  },
+  "acvp": {
+   "normal": {
+    "n": 180,
+    "N": 180,
+    "rows": 180,
+    "fail": 0,
+    "na": 0,
+    "exit": 0,
+    "vectors_commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+    "per_test": {
+     "dsa.keygen": {
+      "N": 25,
+      "pass": 25,
+      "fail": 0,
+      "na": 0,
+      "result_line": "25/25",
+      "result_line_matches": true
+     },
+     "dsa.siggen.det": {
+      "N": 15,
+      "pass": 15,
+      "fail": 0,
+      "na": 0,
+      "result_line": "15/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.internal": {
+      "N": 15,
+      "pass": 15,
+      "fail": 0,
+      "na": 0,
+      "result_line": "15/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.mu": {
+      "N": 15,
+      "pass": 15,
+      "fail": 0,
+      "na": 0,
+      "result_line": "15/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.prehash": {
+      "N": 15,
+      "pass": 15,
+      "fail": 0,
+      "na": 0,
+      "result_line": "15/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.pure": {
+      "N": 15,
+      "pass": 15,
+      "fail": 0,
+      "na": 0,
+      "result_line": "15/15",
+      "result_line_matches": true
+     },
+     "kem.decap": {
+      "N": 10,
+      "pass": 10,
+      "fail": 0,
+      "na": 0,
+      "result_line": "10/10",
+      "result_line_matches": true
+     },
+     "kem.dkcheck": {
+      "N": 10,
+      "pass": 10,
+      "fail": 0,
+      "na": 0,
+      "result_line": "10/10",
+      "result_line_matches": true
+     },
+     "kem.ekcheck": {
+      "N": 10,
+      "pass": 10,
+      "fail": 0,
+      "na": 0,
+      "result_line": "10/10",
+      "result_line_matches": true
+     },
+     "kem.encap": {
+      "N": 25,
+      "pass": 25,
+      "fail": 0,
+      "na": 0,
+      "result_line": "25/25",
+      "result_line_matches": true
+     },
+     "kem.keygen": {
+      "N": 25,
+      "pass": 25,
+      "fail": 0,
+      "na": 0,
+      "result_line": "25/25",
+      "result_line_matches": true
+     }
+    }
+   },
+   "selftest": {
+    "n": 0,
+    "N": 180,
+    "rows": 180,
+    "fail": 180,
+    "na": 0,
+    "exit": 1,
+    "vectors_commit": "975de31eb83d87039ec88934fdc47d8c312b892d",
+    "per_test": {
+     "dsa.keygen": {
+      "N": 25,
+      "pass": 0,
+      "fail": 25,
+      "na": 0,
+      "result_line": "0/25",
+      "result_line_matches": true
+     },
+     "dsa.siggen.det": {
+      "N": 15,
+      "pass": 0,
+      "fail": 15,
+      "na": 0,
+      "result_line": "0/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.internal": {
+      "N": 15,
+      "pass": 0,
+      "fail": 15,
+      "na": 0,
+      "result_line": "0/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.mu": {
+      "N": 15,
+      "pass": 0,
+      "fail": 15,
+      "na": 0,
+      "result_line": "0/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.prehash": {
+      "N": 15,
+      "pass": 0,
+      "fail": 15,
+      "na": 0,
+      "result_line": "0/15",
+      "result_line_matches": true
+     },
+     "dsa.sigver.pure": {
+      "N": 15,
+      "pass": 0,
+      "fail": 15,
+      "na": 0,
+      "result_line": "0/15",
+      "result_line_matches": true
+     },
+     "kem.decap": {
+      "N": 10,
+      "pass": 0,
+      "fail": 10,
+      "na": 0,
+      "result_line": "0/10",
+      "result_line_matches": true
+     },
+     "kem.dkcheck": {
+      "N": 10,
+      "pass": 0,
+      "fail": 10,
+      "na": 0,
+      "result_line": "0/10",
+      "result_line_matches": true
+     },
+     "kem.ekcheck": {
+      "N": 10,
+      "pass": 0,
+      "fail": 10,
+      "na": 0,
+      "result_line": "0/10",
+      "result_line_matches": true
+     },
+     "kem.encap": {
+      "N": 25,
+      "pass": 0,
+      "fail": 25,
+      "na": 0,
+      "result_line": "0/25",
+      "result_line_matches": true
+     },
+     "kem.keygen": {
+      "N": 25,
+      "pass": 0,
+      "fail": 25,
+      "na": 0,
+      "result_line": "0/25",
+      "result_line_matches": true
+     }
+    }
+   },
+   "cross_check": [
+    "normal: recount (180, 180, 180, 0, 0), acvp-summary (180, 180, 180, 0, 0), SUMMARY.json (180, 180, 180, 0, 0)",
+    "selftest: recount (180, 180, 0, 180, 0), acvp-summary (180, 180, 0, 180, 0), SUMMARY.json (180, 180, 0, 180, 0)"
+   ]
+  },
+  "speed_raw": {
+   "speed_kem.txt": {
+    "present": true,
+    "lines": 33,
+    "exit": "0"
+   },
+   "speed_sig.txt": {
+    "present": true,
+    "lines": 33,
+    "exit": "0"
+   }
+  },
+  "summary_stages": {
+   "env": "PASS",
+   "fetch": "PASS",
+   "build": "PASS",
+   "pqcd": "PASS",
+   "target": "PASS",
+   "push": "PASS",
+   "tests": "PASS",
+   "kat": "PASS",
+   "speed": "PASS",
+   "acvp": "PASS"
+  },
+  "checks": [
+   {
+    "check": "target is QNX (uname, mode qnx, evidence_kind 'QNX target')",
+    "ok": true,
+    "detail": "uname 'QNX qnx-pqc 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64', mode qnx, kind QNX target"
+   },
+   {
+    "check": "target arch x86_64",
+    "ok": true,
+    "detail": "x86_64 (x86_64 in uname)"
+   },
+   {
+    "check": "QNX release 8.x",
+    "ok": true,
+    "detail": "8.0.0"
+   },
+   {
+    "check": "upstream test_kem/test_sig 6/6",
+    "ok": true,
+    "detail": "6/6, 6 lines"
+   },
+   {
+    "check": "KAT 12/12 hashes equal kats.json (6 algorithms x single/all)",
+    "ok": true,
+    "detail": "12/12, 12 KAT lines, failing: none"
+   },
+   {
+    "check": "ACVP normal: every tcId once",
+    "ok": true,
+    "detail": "rows 180, expected 180, duplicates 0, missing 0, unexpected 0"
+   },
+   {
+    "check": "ACVP normal: RESULT lines agree with CASE lines",
+    "ok": true,
+    "detail": "all agree"
+   },
+   {
+    "check": "ACVP normal: FAIL 0 and PASS + N/A = N",
+    "ok": true,
+    "detail": "PASS 180, FAIL 0, N/A 0, N 180"
+   },
+   {
+    "check": "ACVP normal: exit 0",
+    "ok": true,
+    "detail": "exit=0"
+   },
+   {
+    "check": "ACVP mutated: every tcId once",
+    "ok": true,
+    "detail": "rows 180, expected 180, duplicates 0, missing 0, unexpected 0"
+   },
+   {
+    "check": "ACVP mutated: RESULT lines agree with CASE lines",
+    "ok": true,
+    "detail": "all agree"
+   },
+   {
+    "check": "ACVP mutated: mutated copy PASS 0",
+    "ok": true,
+    "detail": "PASS 0, FAIL 180, N/A 0, N 180"
+   },
+   {
+    "check": "ACVP mutated: mutated copy exit non-zero",
+    "ok": true,
+    "detail": "exit=1"
+   },
+   {
+    "check": "ACVP vectors commit",
+    "ok": true,
+    "detail": "975de31eb83d87039ec88934fdc47d8c312b892d vs 975de31eb83d87039ec88934fdc47d8c312b892d"
+   },
+   {
+    "check": "ACVP normal recount equals acvp-summary.txt and SUMMARY.json",
+    "ok": true,
+    "detail": "normal: recount (180, 180, 180, 0, 0), acvp-summary (180, 180, 180, 0, 0), SUMMARY.json (180, 180, 180, 0, 0)"
+   },
+   {
+    "check": "ACVP selftest recount equals acvp-summary.txt and SUMMARY.json",
+    "ok": true,
+    "detail": "selftest: recount (180, 180, 0, 180, 0), acvp-summary (180, 180, 0, 180, 0), SUMMARY.json (180, 180, 0, 180, 0)"
+   }
+  ],
+  "pass": true,
+  "failed_checks": []
+ },
+ "fallback": {
+  "state": "not needed (stage 1 passed)",
+  "rule": "11/23 (one day later because of the PQC final, tasks.json defaults_applied): if the failing file is under src/common or CMake, switch to mlkem-native/mldsa-native v2.0.0 (pinned commits in 'switch_to'); if it is under src/kem/ml_kem or src/sig/ml_dsa the code is the same, so change build options first; environment failures never trigger a switch. The /dev/pqc plan stays either way",
+  "switch_to": {
+   "mlkem-native": {
+    "tag": "v2.0.0",
+    "commit": "d1b2fe782888bdb761a50336012923180be7f502",
+    "url": "https://github.com/pq-code-package/mlkem-native",
+    "released": "2026-08-07"
+   },
+   "mldsa-native": {
+    "tag": "v2.0.0",
+    "commit": "834a90d5e846ffa1e1611bd24e160bb2e9b86d35",
+    "url": "https://github.com/pq-code-package/mldsa-native",
+    "released": "2026-08-07"
+   },
+   "already_in_liboqs_0_16_0": "ML-KEM is mlkem-native 0ba906c (2026-06-20), ML-DSA is mldsa-native 9b0ee84 (2026-05-23); both are ancestors of v2.0.0 (prep/research-2026-11.json R5)"
+  }
+ },
+ "readme_not_measured": [
+  "QNX version",
+  "Target",
+  "Toolchain",
+  "qcc binary runs on QNX",
+  "liboqs self tests on target",
+  "KAT output hash vs upstream",
+  "ACVP-Server public vectors",
+  "/dev/pqc sign and verify",
+  "ACVP-Server sigVer through /dev/pqc",
+  "IETF ML-DSA certificates through /dev/pqc",
+  "Client priority carried to the server thread",
+  "ECU key only in the service process",
+  "Latency vs P2 deadline"
+ ],
+ "readme_not_measured_other_tables": [
+  "Build host",
+  "QNX SDP",
+  "Target",
+  "qcc"
+ ],
+ "rerun": "after QX10 pulls a QNX round: python3 -I conformance/stage1.py --auto --write --g0 prep/G0-2026-11-24.json"
+}

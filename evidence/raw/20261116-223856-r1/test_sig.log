@@ -1,0 +1,72 @@
+### test_sig ML-DSA-44
+Testing signature algorithms using liboqs version 0.16.0
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+Extended tests enabled
+================================================================================
+Sample computation for signature ML-DSA-44
+Testing EUF-CMA by flipping 50 random bits of the message
+Testing SUF-CMA by flipping 50 random bits of the signature
+Version source: FIPS204
+================================================================================
+verification passes as expected
+### test_sig ML-DSA-65
+Testing signature algorithms using liboqs version 0.16.0
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+Extended tests enabled
+================================================================================
+Sample computation for signature ML-DSA-65
+Testing EUF-CMA by flipping 50 random bits of the message
+Testing SUF-CMA by flipping 50 random bits of the signature
+Version source: FIPS204
+================================================================================
+verification passes as expected
+### test_sig ML-DSA-87
+Testing signature algorithms using liboqs version 0.16.0
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+Extended tests enabled
+================================================================================
+Sample computation for signature ML-DSA-87
+Testing EUF-CMA by flipping 50 random bits of the message
+Testing SUF-CMA by flipping 50 random bits of the signature
+Version source: FIPS204
+================================================================================
+verification passes as expected

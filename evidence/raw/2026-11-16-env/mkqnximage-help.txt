@@ -1,0 +1,455 @@
+
+
+Builtin options:
+
+--help=[<option>]
+    Helpful information.  If an option is provided, only help for that option is
+    output.
+
+--clean
+    Clean output directory prior to building. This can be useful in cases where an
+    image might not have been built correctly due to changes in files that
+    mkqnximage was unaware of, for example following an update to the package
+    containing mkqnximage.  Other than taking slightly longer, --clean should always
+    be safe to use and is useful if there is some doubt as to what was built.
+
+--wipe
+    Attempts to remove all traces of the virtual machine. The virtual machine is
+    stopped if running. If possible the vm is unregistered from whatever
+    virtualisation environments it has been registered with. Finally the local and
+    output directories are deleted.
+
+--noprompt
+    Don't ever prompt for anything and instead fail if a prompt is required. This is
+    not usually wanted unless running in an environment where it is not possible to
+    request information.
+
+--run=[<options>]
+    Requests that the virtual machine be run, possibly after rebuilding. If no
+    options are changed, using --run will stop any existing virtual machine and
+    restart it without a rebuild.  Options are passed to the runimage script. The
+    only option currently supported is '-h' which means run in a 'headless' manner
+    which for VMWare and VirtualBox means without a visible window and for QEMU
+    means to run in the background.
+
+--stop
+    Stop any running virtual machine.
+
+--getip
+    Attempt to get the IP address of a running virtual machine.
+
+--build=[<partitions>]
+    If --run is specified, --build can be used to force a rebuild of the virtual
+    machine prior to running it, otherwise the virtual machine is rebuilt only if
+    options are changed. This can be useful if, for example, binaries that are
+    included in the image are rebuilt.
+
+    If --part-sizes is not set to full, <partitions> may be passed to selectively
+    build individual partitions. This should be a string containing 'b', 's'
+    and/or 'd' to build the boot, system or data partition or the string 'all'
+    to build all. If omitted, all partitions are built.
+
+--force
+    By default mkqnximage will not create a new virtual machine image in a non-empty
+    directory. The --force option allows you to override this.
+
+--options
+    Provides a full list of the options being used and exits.
+
+--config=<path>[:<path>...]
+    A colon separated list of paths. These should contain values of options similar
+    to local/options. This allows an easy way to set a set of options.
+
+--defaults=[<option>]
+    Reset all or a single option to its default.
+
+--verbose=[yes|no]
+    If yes, output additional information while building images. Omitting the value
+    is equivalent to using --verbose=yes. The option must be respecified each time
+    mkqnximage is run to have an effect.
+
+--type=[qemu|vmware|vbox|qvm|...]
+    Build an image for a particular target type.  QEMU allows for a greater
+    selection of architectures but doesn't support graphics, and might not operate
+    on all platforms.  VMWare supports graphics. VirtualBox is free.  QVM is for a
+    qvm guest OS.
+
+    The default is qemu.
+
+--boot-size=<size>
+    Extra space expressed in Mbytes to allocate for boot partition beyond initial
+    requirements.
+
+--sys-size=<size>
+    Extra space expressed in Mbytes to allocate for system partition beyond initial
+    requirements.
+
+--sys-inodes=<size>
+    Number of inodes in system partition
+
+--data-size=<size>
+    Extra space expressed in Mbytes to allocate for data partition beyond initial
+    requirements.
+
+--data-inodes=<size>
+    Number of inodes in data partition
+
+--repos=<path>[:<path>]...
+    A colon separated list of directories to be used by mkifs and mkqnx6fsimg to
+    search for files.  This option may contain environment variables such as
+    $QNX_TARGET.  These are expanded at build time.  Defaults to
+    "$QNX_STAGE_nto:$QNX_TARGET".
+
+--aslr=[yes|no]
+    If yes, use Address Space Layout Randomization. This should be used on a
+    shipping system as it improves security.
+
+    The default is yes.
+
+--secure-procfs=[yes|no]
+    If yes, permissions for /proc/<pid> will be restricted to prevent access by
+    other processes unless they have XPROCESS_QUERY or XPROCESS_DEBUG abilities.
+
+--ip=[dhcp|<ip-address>]
+    Static IP address to use or dhcp to obtain an address using DHCP.
+
+    The default is dhcp.
+
+--hostname=<hostname>
+    Hostname for system.
+
+--union=[yes|no]
+    If yes, use the traditional QNX organisation that has the ifs mounted at /.  If
+    no, a union free system is created. With no unions, opens are slightly faster as
+    only a single resource manager has to be queried for any path.
+
+    The default is yes.
+
+--certicom=[yes|no]
+    If yes, include Certicom libraries.  The default is no.
+
+--tz=<timezone_config>
+    The time zone the target is used in.  The format is as specified by the POSIX TZ
+    format (e.g.  stdoffset[dst[offset][,start[/time],end[/time]]]), and accepts the
+    zoneinfo style as well (e.g.  America/Montreal), though in that case, the
+    --zoneinfo option needs to be configured.  To configure, for example, Eastern
+    Time, you would use EST5EDT,M3.2.0/2,M11.1.0/2.
+
+    The default is UTC.
+
+--extra-dirs=[none|<directory-list>]
+    A colon separated list of extra content directories to search for mkqnximage
+    option and other files. If the directories are preceded by a '+' or '-', they
+    are added or removed from the existing set of extra directories. The directories
+    may be absolute paths, relative to the directory mkqnximage is run in or
+    relative to any 'extras' directory in any current content directory. If 'none',
+    only the standard mkqnximage directory and local are used.
+
+--secure-data=[no|nosuid|noexec]
+    If no, the default, the /data directory allows executables to be run from
+    it. For a secure system, ideally this should not be allowed or at a minimum suid
+    binaries should be disallowed which the options, noexec and nosuid enable (see
+    mount utility for details).
+
+--macaddr=[xx:xx:xx:xx:xx:xx]
+    The MAC address for the network interface. You do not usually want to set this
+    option in which case it is set to a randomly chosen value.
+
+--root=[yes|no]
+    If no, have services drop root after start-up if they support it.  This is
+    usually what you want.
+
+    The default is no.
+
+--ablelock=[yes|no]
+    If yes, allow abilities to be locked without causing failures in procmgr_ability
+    calls that reference them. If no, locked abilities will cause procmgr_ability
+    calls to fail if they refer to a locked ability.
+
+    The default is yes.
+
+--tomcrypt=[yes|no]
+    If yes, include Tomcrypt library.  The default is no.
+
+--io-sock-diag[no|yes]
+    If yes, use the version of io-sock with extra diagnostics (io-sock-diag)
+
+ --sanitizers=[yes|no]
+    If set to yes, sanitizer libraries will be loaded on the system (libubsan.so,
+    libasan.so, etc.).
+
+--cpu=[1|2|3|4]
+    Set the number of CPUs. The default is 2 CPUs and the maximum is 4. An
+    exception is when running arm or aarch64 and the QEMU version is 2.*, it will
+    only use 1 CPU. If your QEMU version is 3+, running aarch64 with multiple
+    CPUs may require a newer version of QEMU for it to work.
+
+--proc=no|<procnto>
+    Set the name of the procnto executable to use. If not set then the name
+    is either procnto-smp-instr for the standard build or
+    procnto-smp-instr-safety for the safety build.
+
+--ram=<X>[M|G]
+    Set the amount of RAM dedicated to the image where <X> is the amount.
+    M is megabytes and G is gigabytes.
+    default: 1G
+
+--users=[+][<user1>[/<password1>][:<user2>[/<password2>]
+    List of users. This controls the contents of the passwd, group and shadow
+    files as well home directories. The value is a colon separated list of user
+    names. Each user name may be followed by a '/' and the user's password. If the
+    password is omitted and it was not previously set, one will be created that
+    matches the user name. To instead  have no password, a password of '-' can
+    be specified.
+    If the value is preceded by a '+', the list of users represents new
+    users to add or passwords to change if the user already exists.
+
+    The first non-root user is given a UID of 1000 with each subsequent one
+    incremented by one. If a user name is given as '-', no user is created but
+    the next UID is still incremented.
+
+    On setting the option, the new value becomes the list of users with passwords
+    omitted. The passwords are contained in local/misc_files/shadow, this file
+    may be deleted to remove remembered passwords.
+
+--part-sizes=full|boot:sys[:data]
+    If set to full, partitions are sized based on contents and --sys-size
+    and --data-size options. Alternatively, fixed sizes can be specified
+    for the boot, system and data partitions (in MB). This permits individual
+    partitions to be updated selectively (see --copy and --update options).
+    This is primarily useful when the data will be written to some external
+    media such as SD cards for booting a real target. When the image will
+    be written to an SD card, the data size can be omitted in which case the
+    data partition will be made to fill the available space.
+
+--copy-dest=none|<path>
+    Path to device to write files to when the --copy option is used. This is
+    used when updating an SD card when using a real target. You need to check
+    carefully about what you use so you don't overwrite something you don't
+    intend to. By default this is 'none' meaning that mkqnximage will generate
+    an image file in the output directory.
+
+--time-servers=<server>[:<server2>...]
+    Colon-separated list of NTP servers to set time by on boot. This applies
+    only for targets that do not have access to a real-time clock.
+
+    The default is pool.ntp.org. This may have to be changed to a local server
+    if the target is run on a network that blocks NTP traffic.
+
+--copy=[<partitions>]
+    Update one or more existing partitions on the selected path (see --copy-dest)
+    or, if --copy-dest is none, generate a new image file. To use this option
+    requires that the image is using fixed size partitions (see --part-sizes
+    option) and is not applicable to virtual targets.
+
+    The value <partitions> may be passed to selectively copy individual
+    partitions. This should be a string containing 'b', 's' and/or 'd' to
+    copy the boot, system or data partition or the string 'all' to copy all.
+    The value for the option may be omitted in which case the previous value
+    is used.
+
+--update=[<partitions>]
+    Perform an over-the-air update of a target. To use this option requires
+    that the image is using fixed size partitions (see --part-sizes
+    option).
+
+    The value <partitions> may be passed to selectively update individual
+    partitions. This should be a string containing 'b', 's' and/or 'd' to
+    update the boot, system or data partition or the string 'all' to update
+    all. It the list of partitions is omitted, the same partitions will be
+    updated as the last time the --update option was used.
+
+--assumed-ip=<ip-address>
+   Use the provided IP address rather than trying to resolve it. If set
+   to 'none', normal resolution occurs.
+
+--boot-mode=[default|uefi|qemu]
+    Allows changes to how booting is performed. The mode 'uefi'
+    generates a GPT disk image and attempts to use UEFI firmware. The
+    mode 'qemu' generates a disk that omits the IFS since that is
+    provided to QEMU in a different manner and omitting it saves space.
+
+--aarch64-version=[8|8.2|9]
+    This option is used to specify one of the following AArch64 version presets.
+    Specifying one of these presets will cause preselected '-machine' and '-cpu'
+    arguments to be used for the corresponding version.
+
+    This option only has an effect for QEMU AArch64 VMs.
+
+    Supported AArch64 version presets include the following:
+        8:   ARMv8-A    (-machine virt-4.2 -cpu cortex-a57)
+        8.2: ARMv8.2-A  (-machine virt-7.2 -cpu cortex-a76)
+        9:   ARMv9.0-A  (-machine virt-8.2 -cpu cortex-a710)
+
+    Note that the cortex-a76 and cortex-a710 CPUs may require you to update your
+    QEMU version. We recommend upgrading to QEMU v9.2+.
+
+    If unspecified, the default AArch64 version preset is '8'.
+
+--arch=[x86_64|aarch64le]
+    Architecture to build for.  For VMWare and VirtualBox, only x86_64 is supported.
+
+    The default is x86_64.
+
+--cryptodev=[yes|no]
+    If yes, the system will have a /dev/crypto enabled device
+
+    The default is no.
+
+--graphics=[yes|no]
+    Include graphics related libraries and binaries.  This will also start screen on boot.
+
+    The default is no.
+
+
+--nfs=[<host>:<export>|no]
+    To have a directory exported by a host mounted on a target specify the host
+    name or IP address and the exported directory in the form "<host>:<export>".
+    This will be mounted at /fs/qnx.
+
+    The default is "no" which results in no directory being mounted via NFS.
+
+--pathtrust=[no|yes]
+    If set to yes, the pathtrust feature will be enabled. This causes the setuid/setgid
+    bits of binaries to be ignored unless they are on a trusted file system and
+    requires any process that tries to execute a binary or load a shared object from
+    an untrusted file system have the untrusted_exec ability. It also allows the
+    function fchecktrust to distinguish trusted and untrusted files.
+
+    By default, only the ifs will be trusted. If the --qtd option is set to yes, the
+    system partition will also be trusted.
+
+    The default is no.
+
+--perl=[yes|no]
+    If yes, perl is included.
+
+    The default is no.
+
+--pkcs11=[yes|no]
+    If yes, the system will have PKCS#11 support installed
+
+    The default is no.
+
+--policy=[none|<path>]
+    The path to the security policy file to compile and include at /proc/boot/secpol.bin or none
+    to not include a security policy. This does not by itself cause the policy to be used, the use
+    of policies is controlled by the --secpol option. The --secpol option can also be used to
+    help generate the policy file as there is none by default.
+
+    The default is none.
+
+--python=[yes|no]
+    If yes, python is included.
+
+    The default is no.
+
+--qaudit=[yes|no]
+    If yes, the qaudit framework is included in the image.
+
+    The default is no.
+
+--qcfs=[yes|no|lz4hc|zstd]
+    If not 'no', the system partition is read-only and uses the QNX Compressed Filesystem driver.
+    'yes': use the lz4hc algorithm.
+    'lz4hc': use the lz4hc algorithm.
+    'zstd': use the zstd algorithm.
+
+    The default is no.
+
+--qfim=[yes|no]
+    If yes, include QFIM (QNX Framework for Integrity Measurement) libraries,
+    daemon and command line utility and launch the daemon at startup. Option
+    --tcg=yes or --tcg=cmdline is also required.
+
+    The default is no.
+
+--qh_config=[no|<progname1>=<verbosity1>:<progname2>=<verbosity2>:...]
+    mkqnximage will convert the configuration provided in the argument and set
+    logging configuration in both command-line and non command-line mode for slog2.
+
+    The default is no.
+
+--qtd=[yes|no]
+    If yes, the system partition is read-only and protected by wrapping in a QTD container.  This
+    is a good idea for a released system but may be inconvenient in cases where security is not
+    important.
+
+    The default is no.
+
+--qtsafefs=[yes|no]
+    If yes, the system partition is read-only and uses the QNX trusted
+    filesystem for safety driver (qtsafefsd).
+
+    The default is no.
+
+
+--secpol=[no|develop|open|secure]
+    If no, don't use security polices. May also be 'secure' to use a policy in secure mode,
+    'develop' to use in normal developer mode or 'open' to be unrestricted by default.
+
+    The default is no.
+
+--slm=[yes|no]
+    If yes, start system using slm instead of a shell script.  The default is no.
+
+--ssh-ident=[prompt|none|<path>]
+    Path to an ssh identity public key file needed to enable root login.  This will usually be
+    ~/.ssh/id_ed25519.pub or ~/.ssh/id_rsa.pub.  If you don't have one you can generate a new
+    public/private key pair using:
+          ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/id_ed25519
+
+    If set to prompt, mkqnximage just annoys you each time you run it telling you to set the
+    option since you really want to. If you don't want an ssh identify file you can just set
+    the option to none.
+
+    The default is prompt.
+
+--sshd-pregen=[yes|no]
+    If yes, private keys for sshd are generated once for sshd and included with the image.
+    If no, the keys are created on first boot. Pre-generating the keys allows them to remain
+    the same when the image is regenerated. This avoids complaints from ssh about potential
+    man in the middle attacks and the need to remove keys from your known_hosts file.  This is
+    not something that is recommended for a real system but for a local one running in a virtual
+    machine it is harmless.
+
+    The default is yes.
+
+--tcg=[yes|no|cmdline]
+    If yes, include TCG (Trusted Computing Group) related libraries and
+    services to support the use of a TPM (Trusted Platform Module). If cmdline,
+    also include utilities to enable configuration and control of the TPM from
+    the command line.
+
+    The default is no.
+
+--usb=[yes|no]
+    If yes, enable USB.
+
+    Default is yes.
+
+--valgrind=[yes|no]
+    If yes, valgrind will be part of the image and the chosen binaries will have their symbols
+    stored in /data/valgrind. To execute with valgrind, run the command as:
+    "valgrind <binary> ..."
+
+    Edit the local/valgrind.files file to add the binaries for which you
+    need the symbols.
+
+    The default is no.
+
+--zoneinfo=[no|yes|<path>]
+    This option is used to load the zoneinfo TZ database on the device from
+    either a default location of usr/share/zoneinfo off of one of the OPT_REPOS
+    paths (yes) or a full path to the zoneinfo database (<path>)
+
+    The zoneinfo database can be downloaded from https://www.iana.org/time-zones
+
+    Generating the database can be done using these instructions on Linux
+    see 6.9.2.2 from http://www.linuxfromscratch.org/lfs/view/development/chapter06/glibc.html
+
+    The default is no.
+
+
+Local options:
+

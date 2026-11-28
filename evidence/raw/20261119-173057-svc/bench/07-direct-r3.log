@@ -1,0 +1,16 @@
+authentications=500 requests=1000 positive=1000 negative=0 unexpected=0 no_response=0 conn_error=0 late_starts=0
+Case                 Expected     Got          Result   ms        
+-----------------------------------------------------------------
+valid                positive     positive     PASS     0.455     
+write_unauth         0x34         0x34         PASS     0.875     
+pown_without_cert    0x24         0x24         PASS     0.822     
+tampered_sig         0x51         0x51         PASS     1.070     
+wrong_issuer         0x52         0x52         PASS     0.847     
+expired              0x50         0x50         PASS     0.861     
+garbage              0x54         0x54         PASS     0.800     
+wrong_type           0x53         0x53         PASS     0.807     
+bad_proof            0x58         0x58         PASS     0.414     
+short_proof          0x58         0x58         PASS     0.213     
+Config       Auths   Reqs     WithinP2         Needed0x78   P2*Exceed    Negative   Errors   p50(ms)    p99(ms)    max(ms)   
+--------------------------------------------------------------------------------------------------------------
+direct       500     1000     1000 (100.0%)    0            0            0          0        2.849      9.3        10.159    

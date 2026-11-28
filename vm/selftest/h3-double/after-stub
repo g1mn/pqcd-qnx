@@ -1,0 +1,6 @@
+#!/bin/bash
+# Test double for the commands vm/h3.sh runs after the build host passed (cycle.sh, stage1.py, stop.sh).
+# Records its name and arguments in $H3_STUB_LOG and exits with $H3_STUB_RC_<name> (default 0).
+name="$1"; shift
+echo "$name $*" >> "$H3_STUB_LOG"
+v="H3_STUB_RC_$name"; exit "${!v:-0}"

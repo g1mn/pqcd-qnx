@@ -1,0 +1,4 @@
+#!/bin/sh
+# Test double for the target's uname (vm/selftest/qnx-double). Says QNX so loop.sh's target check passes;
+# the hostname 'test-double' marks every line that came from it.
+echo "QNX test-double 8.0.0 2026/11/11-00:00:00UTC x86_64 (test double, Linux host)"

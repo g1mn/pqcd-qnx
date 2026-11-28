@@ -1,0 +1,10 @@
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "valid", "expected": "positive", "got": "positive", "ok": true, "ms": 0.529787}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "write_unauth", "expected": "0x34", "got": "0x34", "ok": true, "ms": 0.649434}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "pown_without_cert", "expected": "0x24", "got": "0x24", "ok": true, "ms": 0.668401}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "tampered_sig", "expected": "0x51", "got": "0x51", "ok": true, "ms": 0.862819}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "wrong_issuer", "expected": "0x52", "got": "0x52", "ok": true, "ms": 0.760914}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "expired", "expected": "0x50", "got": "0x50", "ok": true, "ms": 0.651253}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "garbage", "expected": "0x54", "got": "0x54", "ok": true, "ms": 0.608873}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "wrong_type", "expected": "0x53", "got": "0x53", "ok": true, "ms": 0.64997}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "bad_proof", "expected": "0x58", "got": "0x58", "ok": true, "ms": 0.481049}
+{"kind": "auth", "t_utc": "2026-11-19T08:36:28Z", "label": "devpqc", "case": "short_proof", "expected": "0x58", "got": "0x58", "ok": true, "ms": 0.221869}

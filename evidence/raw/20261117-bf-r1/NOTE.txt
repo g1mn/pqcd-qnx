@@ -1,0 +1,20 @@
+build-files run 20261117-bf-r1 (I43, qnx-ports PR draft)
+date: 2026-11-16T18:19Z to 18:20Z (VM up 18:18Z to 18:21Z, then 18:22Z to 18:23Z for the cleanup below)
+script: bf-run.sh in this folder, as run on the build VM (~/bf-run/bf-run.sh)
+files built: build-files.sha256. All of them are byte-identical to submission/upstream/qnx-ports-pr.diff except
+  ports/liboqs/README.md, which changed after the run (status line and install-location sentence, text only).
+command: make -C build-files/ports/liboqs install JLEVEL=4, cwd ~/bf-run/ws, liboqs cloned at tag 0.16.0 next to build-files
+  (clone.txt; same tree as the r1 tarball, clone-vs-tarball.txt). Default install root $QNX_TARGET.
+results: steps.tsv. Both variants built (build-status.txt). x86_64 test programs from nto-x86_64-o/build-port ran on
+  the mkqnximage target: tests.txt 6/6, kat.txt 12/12. No speed runs and no per-test timings were recorded.
+install count: build-status.txt says 'installed 18 files' for each variant. That is wc -l on install_manifest.txt,
+  whose last line has no trailing newline (the same cause as the cleanup miss below). Each install-manifest-*.txt
+  lists 19 files; the 13 headers under $QNX_TARGET/usr/local/include are the same paths for both variants, 25 paths in all.
+warnings: the 16 'warning:' lines in make-install.log are GNU make lines (overriding recipe for install/check/clean,
+  jobserver -j4 in a submake). No compiler warning.
+oqsconfig.h: x86_64 build is byte-identical to evidence/raw/20261116-223856-r1/oqsconfig.h (sha256 7ac1c6f35b1b43f8a18caabd33452a57f310a64ffa734214eb5dee85f3844aad).
+kept out of git (qnx-private/bf-r1-20261117/, gitignored): test_kem.log, test_sig.log, oqsconfig-nto-x86_64-o.h,
+  oqsconfig-nto-aarch64-le.h. liboqs prints OQS_COMPILE_BUILD_TARGET, which names the VM kernel build.
+cleanup: the run removed 24 of the 25 files the install wrote under $QNX_TARGET. The script's read loop skipped the
+  last manifest line (no trailing newline), so usr/local/include/oqs/oqsconfig.h stayed. It was removed by hand at
+  18:23Z; every liboqs path checked in install-root-before.txt was absent again afterwards. ~/bf-run stays on the VM disk.

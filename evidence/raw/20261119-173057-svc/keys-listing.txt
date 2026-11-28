@@ -1,0 +1,12 @@
+total  56
+-rw-rw-r-- 5429 ca.der
+-rw------- 128 ca.key.pem
+-rw-rw-r-- 5430 ecu.der
+-rw-rw-r-- 1952 ecu.pk
+-rw-rw-r-- 1665 manifest.json
+drwxrwxr-x 4096 neg
+drwxr-xr-x 4096 ota-bundle
+drwxr-xr-x 4096 ota-bundle-tampered
+-rw-r--r-- 1952 ota-signer.pk
+-rw-rw-r-- 5433 tester.der
+-rw------- 128 tester.key.pem

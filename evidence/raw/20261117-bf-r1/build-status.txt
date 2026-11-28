@@ -1,0 +1,21 @@
+make_install_exit 0
+command make -C build-files/ports/liboqs install JLEVEL=4 (cwd ~/bf-run/ws, liboqs at ~/bf-run/ws/liboqs)
+warnings 16
+## nto-x86_64-o
+BIN lib/liboqs.a 193343fa27db9f659f9eba9c83c0269737eb5b1f3abf7866d368f55aab834515
+BIN tests/test_kem 91f89ae3d827eba63616bed36123df50f144fcdc2bec9cb3bceb8b8d7173d306
+BIN tests/test_sig 232951bf3e895351ec2c80b4355f8934c006074ac6c613e07c5c95c11b448a52
+BIN tests/kat_kem 117a6f3181842db8effcf88a173d91a4a79c45ec522f8f68c1ce1b76cf3b2a11
+BIN tests/kat_sig 3cd5bfdc614e0c5b8b3e6f1b019736086a3edfcdfe254b2dba32c0e595da29d5
+BIN include/oqs/oqsconfig.h 7ac1c6f35b1b43f8a18caabd33452a57f310a64ffa734214eb5dee85f3844aad
+file test_kem: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, with debug_info, not stripped
+installed 18 files
+## nto-aarch64-le
+BIN lib/liboqs.a c0bff189915a5c0f57d6b13d6b88c4a7fd6217c0dc44d836cb93d45ed21fd294
+BIN tests/test_kem 209ea2c13bf9da6ccd838c183f03bd9de61c90c0e6d9852cd5cf0aedc670e510
+BIN tests/test_sig 5b114f9c66aa1fd9a4d3916b879d45c5a9ff25caf3a622dcd367f67d524f5e00
+BIN tests/kat_kem f4cd22ae9e2c030610fcd908e0670223a849096c2a886dd70798f1a4fd13c64e
+BIN tests/kat_sig 1bc650c5f265080bfed35f76523c706bf1b73a0c7e2c018a70a1bd9b33718cb9
+BIN include/oqs/oqsconfig.h 8fce04353946dabac014efabeb685f50531707dc3461b40cfcc3e6a568278818
+file test_kem: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, with debug_info, not stripped
+installed 18 files

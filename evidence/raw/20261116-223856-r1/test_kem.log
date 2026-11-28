@@ -1,0 +1,66 @@
+### test_kem ML-KEM-512
+Testing KEM algorithms using liboqs version 0.16.0
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+================================================================================
+sample computation for KEM ML-KEM-512
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal
+### test_kem ML-KEM-768
+Testing KEM algorithms using liboqs version 0.16.0
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+================================================================================
+sample computation for KEM ML-KEM-768
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal
+### test_kem ML-KEM-1024
+Testing KEM algorithms using liboqs version 0.16.0
+Configuration info
+==================
+Target platform:  x86_64-Linux-6.8.0-1073-azure
+Compiler:         gcc (12.2.0)
+Compile options:  []
+OQS version:      0.16.0 (major: 0, minor: 16, patch: 0)
+Git commit:       unknown
+OpenSSL enabled:  No
+AES:              C
+SHA-2:            C
+SHA-3:            C
+OQS build flags:  OQS_LIBJADE_BUILD OQS_OPT_TARGET=generic CMAKE_BUILD_TYPE=Release 
+CPU exts compile-time: 
+
+================================================================================
+sample computation for KEM ML-KEM-1024
+Version source: FIPS203
+================================================================================
+shared secrets are equal
+shared secrets are equal

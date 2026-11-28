@@ -1,0 +1,21 @@
+#!/bin/bash
+# Test double for tmux (vm/selftest/h3-selftest.sh): sessions are pid files under $FAKE_HOME/.tmux-fake/.
+D="$FAKE_HOME/.tmux-fake"; mkdir -p "$D"
+case "${1:-}" in
+    has-session)
+        [ "${2:-}" = -t ] || exit 2
+        p=$(cat "$D/$3" 2>/dev/null) && kill -0 "$p" 2>/dev/null ;;
+    new-session)
+        shift; det=0; n=x
+        while [ $# -gt 1 ]; do
+            case "$1" in -d) det=1; shift ;; -A) shift ;; -s) n="$2"; shift 2 ;; *) break ;; esac
+        done
+        if [ "$det" = 1 ]; then
+            bash -c "$1" > "$D/$n.out" 2>&1 < /dev/null &
+            echo $! > "$D/$n"
+        else
+            echo "fake tmux: attached run" > "$D/$n.attached"
+            bash -c "$1"
+        fi ;;
+    *) echo "fake tmux: unsupported $*" >&2; exit 2 ;;
+esac
