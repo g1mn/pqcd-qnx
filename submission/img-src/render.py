@@ -85,7 +85,7 @@ def dashboard(summary_path, out, label):
     if page_html.count("</head>") != 1:
         sys.exit("dashboard/index.html has no single </head>")
     hide = ", ".join(['#drop-zone'] + [f'section[aria-labelledby="{s}-heading"]'
-                                       for s in ("auth", "ota", "cards", "hist", "table")])
+                                       for s in ("auth", "ota", "cards", "hist", "table", "specb")])
     # 11-16 (Design, rubric P3 'one generic dashboard'): the still now opens with the result a judge looks for,
     # big on-time numbers per setup and the login answers, then the chart. Values come from the same summary.json
     # the page renders (check-captions.py recounts it from tester.csv); key location is the setup's design.

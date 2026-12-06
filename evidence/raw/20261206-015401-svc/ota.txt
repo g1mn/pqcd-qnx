@@ -1,0 +1,11 @@
+## good bundle
+OTA RESULT INSTALLED reason=ok name=liboqs-0.16.0.tar.gz verify_us=470 total_us=505923
+# exit=0
+## tampered bundle
+OTA RESULT REJECTED reason=digest name=liboqs-0.16.0.tar.gz verify_us=202 total_us=51855
+# exit=2
+## installed file sha256 (hashed on the build host)
+162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae  -
+## install dir
+total 18406
+-rw-r--r--  1 root root 9423628 2026-12-05 16:58 liboqs-0.16.0.tar.gz

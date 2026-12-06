@@ -92,8 +92,8 @@ if [[ "$HOST_TARGET" == qnx-* ]]; then
         echo "ERROR: QNX_TARGET environment variable is not set. Source qnxsdp-env.sh first." >&2
         exit 2
     fi
-    if [ ! -x "$QNX_HOST/usr/bin/qcc" ]; then # UNVERIFIED (needs SDP)
-        echo "ERROR: qcc compiler not found or not executable at $QNX_HOST/usr/bin/qcc" >&2 # UNVERIFIED (needs SDP)
+    if [ ! -x "$QNX_HOST/usr/bin/qcc" ]; then
+        echo "ERROR: qcc compiler not found or not executable at $QNX_HOST/usr/bin/qcc" >&2
         exit 2
     fi
 fi
@@ -275,11 +275,11 @@ if [ "$HOST_TARGET" = "linux" ]; then
 else
     ARCH_SUFFIX="${HOST_TARGET#qnx-}"
     # Target names follow qnx-ports common.mk (gcc_nto$(CPUVARDIR)); not yet checked against 'qcc -V' output.
-    COMPILER_TARGET="gcc_nto$ARCH_SUFFIX" # UNVERIFIED (needs SDP)
+    COMPILER_TARGET="gcc_nto$ARCH_SUFFIX"
     "$QNX_HOST/usr/bin/qcc" "-V$COMPILER_TARGET" -std=c11 -O2 -Wall -Wextra "$ACVP_SRC" \
         -I"$BUILD_DIR/include" \
         "$BUILD_DIR/lib/liboqs.a" \
-        -o "$BUILD_DIR/acvp/acvp_oqs" # UNVERIFIED (needs SDP)
+        -o "$BUILD_DIR/acvp/acvp_oqs"
 fi
 
 sha256_calc() {

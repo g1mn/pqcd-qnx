@@ -1,6 +1,6 @@
 # liboqs on QNX 8.0: post-quantum keys behind /dev/pqc
 
-Category: Open-Source Contribution & Ports. Upstream: https://github.com/open-quantum-safe/liboqs (tag 0.16.0). Code: added at submission. Pull request: not opened yet. Video: added at submission.
+Category: Open-Source Contribution & Ports. Upstream: https://github.com/open-quantum-safe/liboqs (tag 0.16.0). Code: https://github.com/g1mn/pqcd-qnx. Pull request: prepared in submission/upstream/, not opened yet. Video: https://youtu.be/26lN_vxnaBI.
 
 ## The short version
 
@@ -36,6 +36,21 @@ The measurement spec (`bench/SPEC.md`) fixes the load, the 50 ms and 5000 ms lim
 It was committed and tagged `spec-frozen` (4d498879e1) before the first target run, and `bench/check.py` refuses any result file older than that tag.
 
 The key scan backs up the first column. After one login on each app, a scan of process memory does not find the ECU key in `diagd` when it uses the service (ABSENT), and finds it in `diagd` when it links liboqs (FOUND).
+
+### With no idle time
+
+In the first spec (`bench/SPEC.md`) the load leaves 2 ms of every 10 ms idle, and all three setups met the 50 ms limit. A second spec (`bench/SPEC-B.md`, prediction committed and tagged `spec-b-frozen` before the run) removes the idle time: SCHED_FIFO 40 on both cores of the target and a client at 60 on the target that signs back to back. `pqcd -F` is the same `/dev/pqc` code on a fixed priority channel, so priority inheritance is the only difference.
+
+| Setup | Thread that signs | Requests over 50 ms, each of 3 runs | Requests per run | Longest |
+|---|---|---|---|---|
+| liboqs linked into the client | client, 60 | 0 | 10,290 to 10,397 | 4.7 ms |
+| `/dev/pqc`, pool threads at the caller's priority | pool thread, 60 | 0 | 10,066 to 10,150 | 3.5 ms |
+| `/dev/pqc` on a fixed priority channel (`-F`) | pool thread, 10 | 1 | 1 | 14.1 s |
+| socket daemon, workers at fixed priority 10 | worker, 10 | 1 | 1 | 14.1 s |
+
+With priority inheritance `/dev/pqc` answered at least 10,066 sign requests per run and none took over 50 ms. On the fixed priority channel its first request waited 14.1 seconds, until the load stopped, in every run. The result matches the prediction. These are round trips inside the target, not the tester's logins in the first table, and the timing is QEMU's, not an ECU's.
+
+![Same /dev/pqc code: priority inheritance against a fixed priority 10 channel](img/5-rtos-contrast.png)
 
 ![Results table](img/3-results.png)
 

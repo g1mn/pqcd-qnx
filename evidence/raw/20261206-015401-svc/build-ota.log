@@ -1,0 +1,12 @@
+make: Entering directory '/home/qnx/qnx-svc/src/ota/agent'
+make -C ../../pqcd libs LIBOQS_PREFIX=/home/qnx/qnx-svc/work/build BUILD=/home/qnx/qnx-svc/work/b/pqcd
+make[1]: Entering directory '/home/qnx/qnx-svc/src/pqcd'
+make[1]: Nothing to be done for 'libs'.
+make[1]: Leaving directory '/home/qnx/qnx-svc/src/pqcd'
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../../pqcd/core -c ota_agent.c -o /home/qnx/qnx-svc/work/b/ota-agent/ota_agent.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../../pqcd/core -c sha256.c -o /home/qnx/qnx-svc/work/b/ota-agent/sha256.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -o /home/qnx/qnx-svc/work/b/ota-agent/ota-agent /home/qnx/qnx-svc/work/b/ota-agent/ota_agent.o /home/qnx/qnx-svc/work/b/ota-agent/sha256.o /home/qnx/qnx-svc/work/b/pqcd/libpqccore.a /home/qnx/qnx-svc/work/b/pqcd/libpqcdirect.a /home/qnx/qnx-svc/work/b/pqcd/libpqcsock.a /home/qnx/qnx-svc/work/b/pqcd/libpqcdevcli.a /home/qnx/qnx-svc/work/b/pqcd/libpqccore.a /home/qnx/qnx-svc/work/build/lib/liboqs.a -pthread -lsocket -lm
+cc: warning: ignoring '-pthread' as it is unnecessary for qnx
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -I. -I../../pqcd/core -c test_sha256.c -o /home/qnx/qnx-svc/work/b/ota-agent/test_sha256.o
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -D_QNX_SOURCE -D_POSIX_C_SOURCE=200809L -o /home/qnx/qnx-svc/work/b/ota-agent/test_sha256 /home/qnx/qnx-svc/work/b/ota-agent/test_sha256.o /home/qnx/qnx-svc/work/b/ota-agent/sha256.o
+make: Leaving directory '/home/qnx/qnx-svc/src/ota/agent'

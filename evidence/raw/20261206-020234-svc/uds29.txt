@@ -1,0 +1,22 @@
+## auth
+step 29-08 positive final_ms=0.998378
+step 29-02 positive final_ms=1.8192
+step 29-03 positive final_ms=0.527046
+step 2E positive final_ms=0.212768
+step 22 positive final_ms=0.225012
+AUTH ACCEPTED
+# exit=0
+## negative
+Case                 Expected     Got          Result   ms        
+-----------------------------------------------------------------
+valid                positive     positive     PASS     0.566     
+write_unauth         0x34         0x34         PASS     1.055     
+pown_without_cert    0x24         0x24         PASS     0.750     
+tampered_sig         0x51         0x51         PASS     1.168     
+wrong_issuer         0x52         0x52         PASS     0.842     
+expired              0x50         0x50         PASS     0.711     
+garbage              0x54         0x54         PASS     0.770     
+wrong_type           0x53         0x53         PASS     0.796     
+bad_proof            0x58         0x58         PASS     0.438     
+short_proof          0x58         0x58         PASS     0.176     
+# exit=0

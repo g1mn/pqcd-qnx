@@ -1,0 +1,26 @@
+## auth
+Traceback (most recent call last):
+  File "/home/qnx/qnx-svc/src/tester/uds_tester.py", line 1350, in <module>
+    main()
+  File "/home/qnx/qnx-svc/src/tester/uds_tester.py", line 1343, in main
+    cmd_auth(args)
+  File "/home/qnx/qnx-svc/src/tester/uds_tester.py", line 631, in cmd_auth
+    sock = open_connection(args.host, args.port)
+  File "/home/qnx/qnx-svc/src/tester/uds_tester.py", line 428, in open_connection
+    s.connect((host, port))
+OSError: [Errno 113] No route to host
+# exit=1
+## negative
+Case                 Expected     Got          Result   ms        
+-----------------------------------------------------------------
+valid                positive     error: [Errno 113] No route to host FAIL     null      
+write_unauth         0x34         error: [Errno 113] No route to host FAIL     null      
+pown_without_cert    0x24         error: [Errno 113] No route to host FAIL     null      
+tampered_sig         0x51         error: [Errno 113] No route to host FAIL     null      
+wrong_issuer         0x52         error: [Errno 113] No route to host FAIL     null      
+expired              0x50         error: [Errno 113] No route to host FAIL     null      
+garbage              0x54         error: [Errno 113] No route to host FAIL     null      
+wrong_type           0x53         error: [Errno 113] No route to host FAIL     null      
+bad_proof            0x58         error: [Errno 113] No route to host FAIL     null      
+short_proof          0x58         error: [Errno 113] No route to host FAIL     null      
+# exit=1

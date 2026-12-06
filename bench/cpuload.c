@@ -120,6 +120,10 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Allocation failure\n");
         return 1;
     }
+    /* With -d the main thread is the timer that stops the load. At the shell's priority it is starved by its own
+     * workers when idle is 0 (12-06 round 20261206-010109-svc never stopped and hung the target), so it runs
+     * one step above them. It sleeps in 100 ms ticks, so it takes almost no CPU. */
+    if (duration_s > 0) pqc_set_thread_priority(prio + 1);
     int n_created = 0;
     for (int i = 0; i < num_threads; i++) {
         args[i].thread_id = i;

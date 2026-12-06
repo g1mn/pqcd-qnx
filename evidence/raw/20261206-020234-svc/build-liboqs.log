@@ -1,0 +1,187 @@
+Configuring liboqs with generator 'Ninja'...
+-- The C compiler identification is QCC 12.2.0
+-- The ASM compiler identification is QCC
+-- Found assembler: /home/qnx/qnx800/host/linux/x86_64/usr/bin/qcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/qnx/qnx800/host/linux/x86_64/usr/bin/qcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- OQS Testing: Pytest parallel workers set to 'auto'
+-- CMAKE_BUILD_TYPE=Release
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK
+-- Performing Test CC_SUPPORTS_WA_NOEXECSTACK - Success
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK
+-- Performing Test LD_SUPPORTS_WL_Z_NOEXECSTACK - Success
+-- Algorithms filtered for KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024;SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for getentropy
+-- Looking for getentropy - not found
+-- Looking for aligned_alloc
+-- Looking for aligned_alloc - found
+-- Looking for posix_memalign
+-- Looking for posix_memalign - found
+-- Looking for memalign
+-- Looking for memalign - found
+-- Looking for explicit_bzero
+-- Looking for explicit_bzero - not found
+-- Looking for explicit_memset
+-- Looking for explicit_memset - not found
+-- Looking for memset_s
+-- Looking for memset_s - found
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/qnx/qnx-svc/work/build
+Verifying /home/qnx/qnx-svc/work/build/include/oqs/oqsconfig.h...
+Configuration check passed: exactly 8 expected OQS_ENABLE_ macros.
+Building liboqs...
+[1/136] Building C object src/CMakeFiles/oqs.dir/sig/sig.c.o
+[2/136] Building C object src/CMakeFiles/oqs.dir/kem/kem.c.o
+[3/136] Building C object src/CMakeFiles/oqs.dir/sig_stfl/sig_stfl.c.o
+[4/136] Building C object src/common/CMakeFiles/common.dir/aes/aes_impl.c.o
+[5/136] Building C object src/common/CMakeFiles/common.dir/aes/aes.c.o
+[6/136] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_impl.c.o
+[7/136] Building C object src/common/CMakeFiles/common.dir/sha2/sha2.c.o
+[8/136] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3.c.o
+[9/136] Building C object src/common/CMakeFiles/common.dir/sha3/xkcp_sha3x4.c.o
+[10/136] Building C object src/common/CMakeFiles/common.dir/sha3/sha3.c.o
+[11/136] Building C object src/common/CMakeFiles/common.dir/sha3/sha3x4.c.o
+[12/136] Building C object src/common/CMakeFiles/common.dir/aes/aes_c.c.o
+[13/136] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202.c.o
+[14/136] Building C object src/common/CMakeFiles/common.dir/common.c.o
+[15/136] Building C object src/common/CMakeFiles/common.dir/rand/rand.c.o
+[16/136] Building C object src/common/CMakeFiles/internal.dir/aes/aes_impl.c.o
+[17/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/sign.c.o
+[18/136] Building C object src/common/CMakeFiles/internal.dir/aes/aes.c.o
+[19/136] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_impl.c.o
+[20/136] Building C object src/common/CMakeFiles/common.dir/pqclean_shims/fips202x4.c.o
+[21/136] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2.c.o
+[22/136] Building C object src/common/CMakeFiles/internal.dir/aes/aes_c.c.o
+[23/136] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3.c.o
+[24/136] Building C object src/common/CMakeFiles/internal.dir/sha3/xkcp_sha3x4.c.o
+[25/136] Building C object src/common/CMakeFiles/common.dir/sha2/sha2_c.c.o
+[26/136] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3.c.o
+[27/136] Building C object src/common/CMakeFiles/internal.dir/sha3/sha3x4.c.o
+[28/136] Building C object src/common/CMakeFiles/internal.dir/common.c.o
+[29/136] Building C object src/common/CMakeFiles/internal.dir/rand/rand_nist.c.o
+[30/136] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600times4_serial.dir/KeccakP-1600times4/serial/KeccakP-1600-times4-on1.c.o
+[31/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/kem_ml_kem_512.c.o
+[32/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/debug.c.o
+[33/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/compress.c.o
+[34/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/indcpa.c.o
+[35/136] Building C object src/common/CMakeFiles/internal.dir/sha2/sha2_c.c.o
+[36/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/kem.c.o
+[37/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly.c.o
+[38/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/poly_k.c.o
+[39/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/verify.c.o
+[40/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/kem_ml_kem_768.c.o
+[41/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/debug.c.o
+[42/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_512_ref.dir/mlkem-native_ml-kem-512_ref/mlkem/src/sampling.c.o
+[43/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/compress.c.o
+[44/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/indcpa.c.o
+[45/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/kem.c.o
+[46/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly.c.o
+[47/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/verify.c.o
+[48/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/kem_ml_kem_1024.c.o
+[49/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/poly_k.c.o
+[50/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/debug.c.o
+[51/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/compress.c.o
+[52/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_768_ref.dir/mlkem-native_ml-kem-768_ref/mlkem/src/sampling.c.o
+[53/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/indcpa.c.o
+[54/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/kem.c.o
+[55/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/poly.c.o
+[56/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/verify.c.o
+[57/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/sig_ml_dsa_44.c.o
+[58/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/ct.c.o
+[59/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/debug.c.o
+[60/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/packing.c.o
+[61/136] Building C object src/common/sha3/xkcp_low/CMakeFiles/xkcp_low_keccakp_1600_plain64.dir/KeccakP-1600/plain-64bits/KeccakP-1600-opt64.c.o
+[62/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/poly_k.c.o
+[63/136] Linking C static library lib/liboqs-internal.a
+[64/136] Building C object src/kem/ml_kem/CMakeFiles/ml_kem_1024_ref.dir/mlkem-native_ml-kem-1024_ref/mlkem/src/sampling.c.o
+[65/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec_lazy.c.o
+[66/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/polyvec.c.o
+[67/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/sig_ml_dsa_65.c.o
+[68/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/debug.c.o
+[69/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/ct.c.o
+[70/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/packing.c.o
+[71/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly.c.o
+[72/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/polyvec.c.o
+[73/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/polyvec_lazy.c.o
+[74/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_44_ref.dir/mldsa-native_ml-dsa-44_ref/mldsa/src/poly_kl.c.o
+[75/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/poly.c.o
+[76/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/ct.c.o
+[77/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/sig_ml_dsa_87.c.o
+[78/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/debug.c.o
+[79/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/packing.c.o
+[80/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/poly_kl.c.o
+[81/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/polyvec.c.o
+[82/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/polyvec_lazy.c.o
+[83/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_65_ref.dir/mldsa-native_ml-dsa-65_ref/mldsa/src/sign.c.o
+[84/136] Building C object tests/CMakeFiles/test_aes.dir/test_aes.c.o
+[85/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/poly.c.o
+[86/136] Building C object tests/CMakeFiles/test_hash.dir/test_hash.c.o
+[87/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/poly_kl.c.o
+[88/136] Building C object tests/CMakeFiles/example_kem.dir/example_kem.c.o
+[89/136] Building C object src/sig/ml_dsa/CMakeFiles/ml_dsa_87_ref.dir/mldsa-native_ml-dsa-87_ref/mldsa/src/sign.c.o
+[90/136] Building C object tests/CMakeFiles/kat_kem.dir/kat_kem.c.o
+[91/136] Linking C static library lib/liboqs.a
+[92/136] Linking C executable tests/test_aes
+[93/136] Linking C executable tests/test_hash
+[94/136] Linking C executable tests/example_kem
+[95/136] Building C object tests/CMakeFiles/test_sha3.dir/test_sha3.c.o
+[96/136] Linking C executable tests/test_sha3
+[97/136] Building C object tests/CMakeFiles/kat_kem.dir/test_helpers.c.o
+[98/136] Linking C executable tests/kat_kem
+[99/136] Building C object tests/CMakeFiles/test_kem.dir/test_kem.c.o
+[100/136] Building C object tests/CMakeFiles/test_kem.dir/test_helpers.c.o
+[101/136] Linking C executable tests/test_kem
+[102/136] Building C object tests/CMakeFiles/test_kem_mem.dir/test_kem_mem.c.o
+[103/136] Building C object tests/CMakeFiles/speed_common.dir/speed_common.c.o
+[104/136] Linking C executable tests/speed_common
+[105/136] Building C object tests/CMakeFiles/example_sig.dir/example_sig.c.o
+[106/136] Building C object tests/CMakeFiles/test_kem_mem.dir/test_helpers.c.o
+[107/136] Linking C executable tests/example_sig
+[108/136] Building C object tests/CMakeFiles/example_sig_stfl.dir/example_sig_stfl.c.o
+[109/136] Linking C executable tests/test_kem_mem
+[110/136] Linking C executable tests/example_sig_stfl
+[111/136] Building C object tests/CMakeFiles/speed_kem.dir/speed_kem.c.o
+[112/136] Linking C executable tests/speed_kem
+[113/136] Building C object tests/CMakeFiles/kat_sig.dir/test_helpers.c.o
+[114/136] Building C object tests/CMakeFiles/kat_sig.dir/kat_sig.c.o
+[115/136] Building C object tests/CMakeFiles/kat_sig_stfl.dir/kat_sig_stfl.c.o
+[116/136] Linking C executable tests/kat_sig
+[117/136] Building C object tests/CMakeFiles/kat_sig_stfl.dir/test_helpers.c.o
+[118/136] Building C object tests/CMakeFiles/test_sig.dir/test_sig.c.o
+[119/136] Linking C executable tests/kat_sig_stfl
+[120/136] Building C object tests/CMakeFiles/test_sig_mem.dir/test_sig_mem.c.o
+[121/136] Building C object tests/CMakeFiles/test_sig.dir/test_helpers.c.o
+[122/136] Linking C executable tests/test_sig_mem
+[123/136] Linking C executable tests/test_sig
+[124/136] Building C object tests/CMakeFiles/speed_sig.dir/speed_sig.c.o
+[125/136] Linking C executable tests/speed_sig
+[126/136] Building C object tests/CMakeFiles/test_sig_stfl.dir/test_helpers.c.o
+[127/136] Building C object tests/CMakeFiles/test_sig_stfl.dir/test_sig_stfl.c.o
+[128/136] Building C object tests/CMakeFiles/dump_alg_info.dir/dump_alg_info.c.o
+[129/136] Linking C executable tests/test_sig_stfl
+[130/136] Linking C executable tests/dump_alg_info
+[131/136] Building C object tests/CMakeFiles/speed_sig_stfl.dir/speed_sig_stfl.c.o
+[132/136] Linking C executable tests/speed_sig_stfl
+[133/136] Building C object tests/CMakeFiles/vectors_kem.dir/vectors_kem.c.o
+[134/136] Linking C executable tests/vectors_kem
+[135/136] Building C object tests/CMakeFiles/vectors_sig.dir/vectors_sig.c.o
+[136/136] Linking C executable tests/vectors_sig
+Compiling ACVP harness binary (acvp_oqs)...
+Build complete. Artifact report:
+BIN /home/qnx/qnx-svc/work/build/tests/test_kem 390480 2f2a940f239f5ee13896ebb7bf4b34956edeb412d6d7d00a7f64f560d4d37330
+BIN /home/qnx/qnx-svc/work/build/tests/test_sig 289200 fa0348725f3f5e3b34b62b62dde020fc145e3756ae50fc36dc71bc8cc7f1dbf0
+BIN /home/qnx/qnx-svc/work/build/tests/kat_kem 386376 66a3c84266c050d4a35fe6f02091410417e7dcae6440eab467a6800fe5d41766
+BIN /home/qnx/qnx-svc/work/build/tests/kat_sig 285048 fa405ac87d8f87ee52a90ea65851b21067da88693b8881981452aa31580e3cdf
+BIN /home/qnx/qnx-svc/work/build/tests/speed_kem 231480 78679aadda48a4321f72b36480abd8d03118a419894c689fcedda0e83de1d39a
+BIN /home/qnx/qnx-svc/work/build/tests/speed_sig 254944 121b11e3b2cbd73afa86d935f8f9aeb3c88a272e8110c9f119139779367ecbf4
+BIN /home/qnx/qnx-svc/work/build/tests/vectors_kem 231648 4c11e540c413ae3bfbd7db5e7fa82bf211ce93af1ec0b28eee7da8977d9a89ad
+BIN /home/qnx/qnx-svc/work/build/tests/vectors_sig 259480 a1aa117cca4930e01ee3262267f1d7f2d5d2ec0394aeab63fa16f8e8f95c071b
+BIN /home/qnx/qnx-svc/work/build/acvp/acvp_oqs 368904 56f4598b8c38a364a2b015b0eddf6f2419f90e13ac886dc5e7f882b9904764c6
+BIN /home/qnx/qnx-svc/work/build/lib/liboqs.a 633232 4f3755c3ecbf5724af47089b076fbb9598b09d52d65c7a1aa6bfa270546e50ce

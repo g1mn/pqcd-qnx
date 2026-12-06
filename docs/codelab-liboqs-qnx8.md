@@ -5,8 +5,8 @@ in one resource manager.
 
 Status: draft written during the submission period. Steps 1 to 7 follow the first QNX round of this project
 (2026-11-16, round `20261116-223856-r1`), and every output below is copied from a file under `evidence/raw/`.
-Step 8 builds the resource manager with qcc. It runs on the target in the next round, so I marked its outputs
-"not run yet" until then.
+Step 8 builds the resource manager with qcc in that round and runs it on the target in the service round
+(2026-11-19, `20261119-173057-svc`).
 
 ## What you get
 
@@ -250,8 +250,8 @@ passing:
 - `thread_pool_create()` with a fixed number of threads, each with a 1 MiB stack, because ML-DSA-87 signing
   keeps large arrays on the stack
 - the client's priority from `ctp->info.priority`; QNX runs the receiving thread at the sender's priority, so a
-  diagnostic client at 60 and an update agent at 10 should each be served at their own level (the next round
-  measures this with `pidin`)
+  diagnostic client at 60 and an update agent at 10 are each served at their own level (step 8's stats below
+  show it)
 
 Two points the QNX 8.0 docs settled before the first qcc build (`docs/qnx-api-doccheck-2026-11-12.json`):
 
@@ -273,15 +273,42 @@ make -C pqcd qnx QNX_ARCH=x86_64 QNX_LIBOQS_PREFIX=<liboqs install dir>
 `evidence/raw/20261116-223856-r1/pqcd-qnx.log`: `pqcd-resmgr` is 271,680 bytes, built with `-Wall -Wextra`, and
 the only messages from qcc were `cc: warning: ignoring '-pthread' as it is unnecessary for qnx`.
 
-Run it on the target (next round, `vm/svc.sh`; not run yet):
+Run it on the target (`vm/svc.sh` does this in the service round):
 
 ```sh
 ./bin/pqcd -t 4 -P 10 -k 0:ML-DSA-65:ecu.sk:ecu.pk -g 1:ML-DSA-87:slot1.pk &
 cat /dev/pqc/stats
 ```
 
-The output of `cat /dev/pqc/stats` and of the key scan (`pqc-keyscan`, which reads `/proc/<pid>/as` of each
-process) go here from `evidence/` after that round.
+`evidence/raw/20261119-173057-svc/pqcd-start.log`:
+
+```text
+pqcd started: threads=4 pool_prio=10 prio_mode=inherit ctl=/dev/pqc/ctl stats=/dev/pqc/stats
+```
+
+`evidence/raw/20261119-173057-svc/devpqc-stats.txt` (first lines). Requests from the priority 60 client ran on
+threads at 60, and requests from the priority 10 client on threads at 10:
+
+```text
+prio count stored p50_us p99_us max_us over_p2 errors svc_p50_us svc_p99_us
+10 2 2 170 173 173 0 0 163 165
+60 15 15 203 1553 1553 0 2 196 1551
+prio_trace client_prio 10 requests 2 thread_prio_min 10 thread_prio_max 10 assigned_min 10 assigned_max 10
+prio_trace client_prio 60 requests 15 thread_prio_min 60 thread_prio_max 60 assigned_min 60 assigned_max 60
+```
+
+The key scan (`pqc-keyscan` reads `/proc/<pid>/as` of each process) finds the private key only in processes
+that load it. The diagnostic app that asks `/dev/pqc` to sign has none of it
+(`evidence/raw/20261119-173057-svc/keyscan.txt`):
+
+```text
+KEYSCAN pid 12177430 name diagd regions 25 bytes 2994176 unreadable 1 hits K=0 s1=0 t0=0 ABSENT
+KEYSCAN pid 12156949 name pqcd regions 33 bytes 7970816 unreadable 5 hits K=1 s1=1 t0=1 FOUND
+KEYSCAN pid 12189719 name diagd regions 25 bytes 4050944 unreadable 1 hits K=1 s1=1 t0=1 FOUND
+```
+
+The first line is the diagnostic app using `/dev/pqc`, the second is the service, and the third is the same
+diagnostic app built with liboqs linked in directly, kept as a baseline.
 
 ## Where each output comes from
 
@@ -292,7 +319,7 @@ process) go here from `evidence/` after that round.
 | 5 | `evidence/raw/2026-11-16-env/target-smoke.txt`, `mkqnximage-cmd.txt`, `qemu-cmdline.txt`, `qemu-console-minimal.txt`, `target-uname.txt`, `hello.txt` |
 | 6 | `evidence/raw/20261116-223856-r1/push.txt`, `tests.txt`, `kat.txt` |
 | 7 | `evidence/raw/20261116-223856-r1/acvp-summary.txt`, `speed_sig.txt` |
-| 8 | `evidence/raw/20261116-223856-r1/pqcd-qnx.log`, `docs/qnx-api-doccheck-2026-11-12.json` |
+| 8 | `evidence/raw/20261116-223856-r1/pqcd-qnx.log`, `docs/qnx-api-doccheck-2026-11-12.json`, `evidence/raw/20261119-173057-svc/pqcd-start.log`, `devpqc-stats.txt`, `keyscan.txt` |
 
 `conformance/stage1.py` recounts steps 5 to 7 from those files and writes `evidence/stage1.json`.
 

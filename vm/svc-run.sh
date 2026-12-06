@@ -27,6 +27,8 @@ case "$HARDEN:$SCAN_UID" in [01]:[0-9]*) ;; *) echo "QNX_SVC_HARDEN must be 0 or
 # 11-19: QNX_SVC_PRIO_PROBE=1 builds the root cause probe into pqcd (vm/svc.sh), same launch env list
 PROBE="${QNX_SVC_PRIO_PROBE:-0}"
 case "$PROBE" in [01]) ;; *) echo "QNX_SVC_PRIO_PROBE must be 0 or 1" >&2; exit 2 ;; esac
+CONTRAST="${QNX_SVC_CONTRAST:-0}"
+case "$CONTRAST" in [01]) ;; *) echo "QNX_SVC_CONTRAST must be 0 or 1" >&2; exit 2 ;; esac
 STATE="$REPO/.cycle/svc"; mkdir -p "$STATE"
 LOG="$STATE/svc-run.log"
 say() { echo "$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S KST') $*" | tee -a "$LOG"; }
@@ -88,9 +90,9 @@ for d in port pqcd diag ota bench tester conformance/acvp vm; do
         "$REPO/$d/" "$RHOST:$RH/src/$d/" || { say "STOP rsync $d"; exit 4; }
 done
 id="$(TZ=Asia/Seoul date +%Y%m%d-%H%M%S)-svc"
-R "cd $RH || exit 1; setsid nohup $WRAP env QNX_LOOP_MODE=$MODE QNX_LOOP_HOME=\$HOME/$RH QNX_SVC_BENCH=$BENCH QNX_SVC_HARDEN=$HARDEN QNX_SVC_SCAN_UID=$SCAN_UID QNX_SVC_PRIO_PROBE=$PROBE bash src/vm/svc.sh $id > out/$id.nohup 2>&1 < /dev/null &" \
+R "cd $RH || exit 1; setsid nohup $WRAP env QNX_LOOP_MODE=$MODE QNX_LOOP_HOME=\$HOME/$RH QNX_SVC_BENCH=$BENCH QNX_SVC_HARDEN=$HARDEN QNX_SVC_SCAN_UID=$SCAN_UID QNX_SVC_PRIO_PROBE=$PROBE QNX_SVC_CONTRAST=$CONTRAST bash src/vm/svc.sh $id > out/$id.nohup 2>&1 < /dev/null &" \
     || { say "STOP launch"; exit 4; }
-say "ROUND $id launched target=$TARGET mode=$MODE bench=$BENCH harden=$HARDEN probe=$PROBE"
+say "ROUND $id launched target=$TARGET mode=$MODE bench=$BENCH harden=$HARDEN probe=$PROBE contrast=$CONTRAST"
 t0=$(date +%s); misses=0
 while :; do
     sleep 60

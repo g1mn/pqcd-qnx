@@ -1,0 +1,2 @@
+QEMU Command: qemu-system-x86_64 -smp 2 --enable-kvm --cpu host -m 1G -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 -netdev bridge,br=virbr0,id=net0 -device virtio-net-pci,netdev=net0,mac=52:54:00:32:8e:87 -pidfile output/qemu.pid -nographic -kernel output/ifs.bin -serial file:output/qemu.out -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 -nographic
+qemu-system-x86_64: terminating on signal 15 from pid 7040 (/bin/bash)

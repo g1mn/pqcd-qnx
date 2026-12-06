@@ -2,11 +2,11 @@
 
 This directory provides QNX build-files integration for liboqs 0.16.0, laid out like other CMake ports in qnx-ports/build-files.
 
-Status: written before an SDP was available. Nothing here has been built with qcc yet.
+Status: built with QNX SDP 8.0 (qcc 12.2.0) for `nto-x86_64-o` and `nto-aarch64-le`. The x86_64 test programs pass on a QNX 8.0.0 target. The aarch64le build has not been run on a target yet.
 
 ## Prerequisites
 
-1. QNX Software Development Platform (SDP) 8.0 installed on a Linux host. Which host OS releases a given SDP 8.0.x supports is not checked here; follow the SDP release notes.
+1. QNX Software Development Platform (SDP) 8.0 installed on a Linux host. Check the SDP 8.0 release notes for supported host OS releases.
 2. Host tools: CMake 3.15 or newer (liboqs 0.16.0 `cmake_minimum_required`; 3.18 only with CUDA, which this port does not use), GNU Make.
 
 ## Environment Setup
@@ -47,6 +47,12 @@ Clone liboqs version 0.16.0 alongside `build-files`:
 git clone --branch 0.16.0 https://github.com/open-quantum-safe/liboqs.git
 ```
 
+To build a liboqs checkout from another location, set `QNX_PROJECT_ROOT`:
+
+```bash
+QNX_PROJECT_ROOT=/path/to/liboqs make -C build-files/ports/liboqs install JLEVEL=4
+```
+
 ## Build and Installation
 
 From the workspace root or build-files tree, invoke make:
@@ -66,7 +72,7 @@ make -C build-files/ports/liboqs/nto-aarch64-le install JLEVEL=4
 make -C build-files/ports/liboqs/nto-x86_64-o install JLEVEL=4
 ```
 
-Installed artifacts will be placed in `$INSTALL_ROOT/$CPUVARDIR/usr/local/` (defaulting to `$QNX_TARGET/$CPUVARDIR/usr/local/`).
+The install step puts `liboqs.a`, the CMake package files and `liboqs.pc` in `$QNX_TARGET/<cpu>/usr/local/lib` and the headers in `$QNX_TARGET/usr/local/include`.
 
 ## Minimal Generic C Build Configuration
 
@@ -98,4 +104,4 @@ for a in ML-KEM-512 ML-KEM-768 ML-KEM-1024; do ./test_kem "$a"; done
 for a in ML-DSA-44 ML-DSA-65 ML-DSA-87; do ./test_sig "$a"; done
 ```
 
-NIST ACVP vector checks (`acvp_oqs`) are not part of this port. They live in the project repository (`conformance/acvp/`) and are built there by `port/build-liboqs.sh`.
+ACVP vector checks are outside this port.

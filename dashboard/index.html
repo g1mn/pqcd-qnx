@@ -600,7 +600,22 @@ select:hover, button:hover {
       </table>
     </div>
   </section>
+
+  <section class="dashboard-section" aria-labelledby="specb-heading" id="specb-section" hidden>
+    <h2 id="specb-heading"></h2>
+    <p id="specb-intro"></p>
+    <div class="table-container">
+      <table class="data-table">
+        <thead><tr><th id="th-b-cfg"></th><th id="th-b-thread"></th><th id="th-b-over"></th><th id="th-b-req"></th><th id="th-b-max"></th></tr></thead>
+        <tbody id="specb-tbody"></tbody>
+      </table>
+    </div>
+    <p id="specb-note"></p>
+  </section>
 </div>
+
+<!-- Spec B (bench/SPEC-B.md), measured, not sample. prep/submit/devpost.py render writes it from evidence/rtos-contrast.txt and check compares it. -->
+<script type="application/json" id="spec-b">{"runs": "3", "cores": "2", "rows": [{"cfg": "direct", "label": "direct", "over": "0", "req_min": "10,290", "req_max": "10,397", "max": "4.7", "unit": "ms"}, {"cfg": "devpqc", "label": "devpqc", "over": "0", "req_min": "10,066", "req_max": "10,150", "max": "3.5", "unit": "ms"}, {"cfg": "devpqc-F", "label": "devpqc -F", "over": "1", "req_min": "1", "req_max": "1", "max": "14.1", "unit": "s"}, {"cfg": "sockd", "label": "sockd", "over": "1", "req_min": "1", "req_max": "1", "max": "14.1", "unit": "s"}]}</script>
 
 <!-- A copy of this page with a summary.json pasted in here shows that data instead of the sample (submission/img-src/render.py). -->
 <script type="application/json" id="embedded-summary"></script>
@@ -629,6 +644,18 @@ select:hover, button:hover {
     "latency_chart_title": "Request Latency Series",
     "histograms_title": "Latency Distribution Histograms",
     "data_table_title": "Benchmark Numerical Data Table",
+    "specb_title": "With no idle time (spec B, measured)",
+    "specb_intro": "A FIFO 40 load with no idle time on each of the {cores} cores for 15 s, and one sign client at priority 60 on the target. Not the sample above: these rows are from evidence/rtos-contrast.txt.",
+    "specb_col_cfg": "Setup",
+    "specb_col_thread": "Thread that signs",
+    "specb_col_over": "Requests over 50 ms, each of {runs} runs",
+    "specb_col_req": "Requests per run",
+    "specb_col_max": "Longest",
+    "specb_thread_direct": "client, 60",
+    "specb_thread_devpqc": "pool thread, inherits 60",
+    "specb_thread_devpqc-F": "pool thread, fixed 10",
+    "specb_thread_sockd": "worker, fixed 10",
+    "specb_note": "Round trips inside the target, timed by QEMU, not an ECU.",
     "col_config": "Configuration",
     "col_case": "Test Case",
     "col_expected": "Expected",
@@ -717,6 +744,18 @@ select:hover, button:hover {
     "latency_chart_title": "요청 지연시간 추이",
     "histograms_title": "지연시간 분포 히스토그램",
     "data_table_title": "측정 수치 종합 표",
+    "specb_title": "쉬는 틈이 없을 때 (명세 B, 실측)",
+    "specb_intro": "코어 {cores}개마다 FIFO 40 부하를 쉬는 틈 없이 15초 돌리고, 대상 안에서 우선순위 60 서명 클라이언트 하나가 요청합니다. 위의 예시 값이 아니라 evidence/rtos-contrast.txt 에서 온 값입니다.",
+    "specb_col_cfg": "구성",
+    "specb_col_thread": "서명하는 스레드",
+    "specb_col_over": "50 ms 넘은 요청, {runs}회 각각",
+    "specb_col_req": "회당 요청 수",
+    "specb_col_max": "가장 긴 왕복",
+    "specb_thread_direct": "클라이언트, 60",
+    "specb_thread_devpqc": "풀 스레드, 60 상속",
+    "specb_thread_devpqc-F": "풀 스레드, 10 고정",
+    "specb_thread_sockd": "작업 스레드, 10 고정",
+    "specb_note": "대상 안의 왕복 시간이고 QEMU 시계로 쟀습니다. ECU 실측이 아닙니다.",
     "col_config": "구성",
     "col_case": "시험 사례",
     "col_expected": "기대 응답",
@@ -1816,6 +1855,35 @@ select:hover, button:hover {
     return true;
   }
 
+  function renderSpecB() {
+    const el = document.getElementById("spec-b");
+    let b = null;
+    try { b = el && el.textContent.trim() ? JSON.parse(el.textContent) : null; } catch (err) { b = null; }
+    const sec = document.getElementById("specb-section");
+    sec.hidden = !b;
+    if (!b) return;
+    const fill = (k) => t(k).replace("{cores}", b.cores).replace("{runs}", b.runs);
+    document.getElementById("specb-heading").textContent = fill("specb_title");
+    document.getElementById("specb-intro").textContent = fill("specb_intro");
+    document.getElementById("specb-note").textContent = fill("specb_note");
+    [["cfg", "specb_col_cfg"], ["thread", "specb_col_thread"], ["over", "specb_col_over"],
+     ["req", "specb_col_req"], ["max", "specb_col_max"]].forEach(([id, k]) => {
+      document.getElementById("th-b-" + id).textContent = fill(k);
+    });
+    const tb = document.getElementById("specb-tbody");
+    tb.innerHTML = "";
+    b.rows.forEach((r) => {
+      const tr = document.createElement("tr");
+      const req = r.req_min === r.req_max ? r.req_min : r.req_min + "~" + r.req_max;
+      [r.label, t("specb_thread_" + r.cfg), r.over, req, r.max + " " + r.unit].forEach((v) => {
+        const td = document.createElement("td");
+        td.textContent = String(v);
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+
   function renderDashboard() {
     paintBanners();
     if (!currentData) return;
@@ -2049,6 +2117,8 @@ select:hover, button:hover {
 
     document.getElementById("hist-heading").textContent = t("histograms_title");
     renderHistograms();
+
+    renderSpecB();
 
     document.getElementById("table-heading").textContent = t("data_table_title");
     document.getElementById("th-sum-cfg").textContent = t("col_config");

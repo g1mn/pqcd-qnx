@@ -21,6 +21,10 @@
 #   locked by procmgr_ability) and scans it once as root and once as QNX_SVC_SCAN_UID (default 1000), the view of
 #   a diagd that does not run as root. Output evidence/keyscan-harden.txt and one svc.txt line; it never changes
 #   stages.tsv, so stage2.py and the measured rounds are the same with it on or off.
+# QNX_SVC_CONTRAST=1 (12-06, default 0, qnx mode only): bench/SPEC-B.md, the RTOS contrast. Four configurations
+#   (direct, sockd fixed 10, devpqc with priority inheritance, devpqc -F fixed 10) x 3 repetitions, a priority 60
+#   pqc-stress client on the target under cpuload at FIFO 40 with no idle time. Output evidence/rtos-contrast.txt and
+#   one svc.txt line; it never changes stages.tsv.
 # QNX_SVC_PRIO_PROBE=1 (11-19, default 0, qnx mode only, root cause round for the priority check): builds pqcd with
 #   -DPQCD_PRIO_PROBE, which adds prio_probe lines to /dev/pqc/stats (priority read with the ctl attribute lock
 #   held, after the unlock and after the crypto call, and a waiter book for that lock). Its numbers are a probe,
@@ -43,6 +47,7 @@ GETIP_TIMEOUT="${GETIP_TIMEOUT:-600}"
 BENCH="${QNX_SVC_BENCH:-1}"
 HARDEN="${QNX_SVC_HARDEN:-0}"
 PROBE="${QNX_SVC_PRIO_PROBE:-0}"
+CONTRAST="${QNX_SVC_CONTRAST:-0}"
 SCAN_UID="${QNX_SVC_SCAN_UID:-1000}"
 MIN_FREE_KB=$((5 * 1024 * 1024))
 UDS_PORT=18030
@@ -406,6 +411,53 @@ if [ "$HARDEN" = 1 ] && [ "$MODE" = qnx ]; then
     hv=$(grep -E '^KEYSCAN pid' "$OUT/keyscan-harden.txt" \
         | awk '{ r = ($NF == "FOUND" || $NF == "ABSENT") ? $NF : (/ DENIED / ? "DENIED" : "ERROR"); print r }' | tr '\n' ' ')
     log "HARDEN lockdown=$(grep -c 'lockdown: every root ability denied' "$OUT/keyscan-harden.txt") scans: ${hv:-none} (want FOUND DENIED)"
+fi
+
+# ---- optional RTOS contrast (QNX_SVC_CONTRAST=1, qnx only, not a stage; values in bench/SPEC-B.md) -----------
+# The client runs on the target, not through the network: with no idle time the load starves anything under 40,
+# and spec A's direct histogram (signing at 60, yet spread over 0 to 10 ms) says the network path is under 40.
+# pqc-stress starts first, then cpuload in the same shell: once cpuload runs, the shell (priority 10) is starved
+# until cpuload -d ends, so nothing may be started after it.
+if [ "$CONTRAST" = 1 ] && [ "$MODE" = qnx ]; then
+    CT_S=8; CT_LOAD_S=15; CT_P2=50   # client: start 0 s, key read, first sign at 2 s, last at 10 s; load 1 s to 16 s
+    ct_run() {  # ct_run <backend>
+        trunt 120 "cd $TDIR || exit 1; ./bin/pqc-stress -b $1 -c 1 -p 60 -w 2000 -t $CT_S -x 0 -D $CT_P2 > $TDIR/ct.txt 2>&1 < /dev/null & sleep 1; ./bin/cpuload -p 40 -b 10 -i 0 -d $CT_LOAD_S > $TDIR/ct-load.txt 2>&1 < /dev/null; wait; cat $TDIR/ct.txt; tail -2 $TDIR/ct-load.txt" 2>&1
+        echo "# exit=$?"
+    }
+    sockd_start() {
+        trun "rm -f $TDIR/ct.sock"
+        SVC_PID=$(trun "cd $TDIR || exit 1; ./bin/pqcd-sockd -s $TDIR/ct.sock -t 4 -P 10 -k 0:ML-DSA-65:$TK/ecu.sk:$TK/ecu.pk > $TDIR/ct-sockd.log 2>&1 < /dev/null & echo \$!")
+        for _ in $(seq 1 50); do trun "test -S $TDIR/ct.sock" && return 0; sleep 0.1; done
+        return 1
+    }
+    {
+        echo "# QNX_SVC_CONTRAST $(date -u '+%Y-%m-%dT%H:%M:%SZ'): pqc-stress -c 1 -p 60 -w 2000 -t $CT_S -x 0 -D $CT_P2, cpuload -p 40 -b 10 -i 0 -d $CT_LOAD_S started 1 s later"
+        trun "pidin info" 2>&1 | head -4
+        svc_stop
+        for rep in 1 2 3; do
+            for cfg in direct sockd devpqc devpqc-F; do
+                echo "### rep $rep config $cfg"
+                be=""
+                case "$cfg" in
+                    direct) be="direct:0:ML-DSA-65:$TK/ecu.sk:$TK/ecu.pk" ;;
+                    sockd) sockd_start && be="sock:$TDIR/ct.sock" ;;
+                    devpqc) svc_start && be="devpqc:/dev/pqc/ctl" ;;
+                    devpqc-F) svc_start -F && be="devpqc:/dev/pqc/ctl" ;;
+                esac
+                if [ -n "$be" ]; then ct_run "$be"; else echo "### $cfg did not start"; fi
+                trunt 20 true > /dev/null 2>&1 || { echo "### target unreachable after $cfg, contrast stopped"; break 2; }
+                svc_stop
+                sleep 1
+            done
+        done
+        svc_start > /dev/null || echo "### restart failed"
+    } > "$OUT/rtos-contrast.txt" 2>&1
+    cv=$(awk '/^### rep/ {c=$5} /^STRESS over_ms/ {split($3,a,"="); s[c]+=a[2]; n[c]++} END {for (k in s) printf "%s=%d/%d ", k, s[k], n[k]}' "$OUT/rtos-contrast.txt")
+    log "CONTRAST over_50ms per config (sum/runs): ${cv:-none}"
+    if grep -q '^### target unreachable' "$OUT/rtos-contrast.txt"; then
+        log "CONTRAST target unreachable, round ends here (later steps need the target)"
+        SVC_PID=""; exit 1
+    fi
 fi
 
 # ---- 11. UDS 0x29 authentication and the negative suite, tester here, diagd on the target -------------------

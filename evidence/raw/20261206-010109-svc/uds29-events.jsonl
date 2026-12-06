@@ -1,0 +1,10 @@
+{"kind": "auth", "t_utc": "2026-12-05T16:48:24Z", "label": "target", "case": "valid", "expected": "positive", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:27Z", "label": "target", "case": "write_unauth", "expected": "0x34", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:30Z", "label": "target", "case": "pown_without_cert", "expected": "0x24", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:33Z", "label": "target", "case": "tampered_sig", "expected": "0x51", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:36Z", "label": "target", "case": "wrong_issuer", "expected": "0x52", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:39Z", "label": "target", "case": "expired", "expected": "0x50", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:42Z", "label": "target", "case": "garbage", "expected": "0x54", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:45Z", "label": "target", "case": "wrong_type", "expected": "0x53", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:49Z", "label": "target", "case": "bad_proof", "expected": "0x58", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}
+{"kind": "auth", "t_utc": "2026-12-05T16:48:52Z", "label": "target", "case": "short_proof", "expected": "0x58", "got": "error: [Errno 113] No route to host", "ok": false, "ms": null}

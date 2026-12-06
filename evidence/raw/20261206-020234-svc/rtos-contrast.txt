@@ -1,0 +1,89 @@
+# QNX_SVC_CONTRAST 2026-12-05T17:03:59Z: pqc-stress -c 1 -p 60 -w 2000 -t 8 -x 0 -D 50, cpuload -p 40 -b 10 -i 0 -d 15 started 1 s later
+CPU:X86_64 Release:8.0.0  FreeMem:847MB/1023MB BootTime:Dec 05 17:02:51 UTC 2026
+Processes: 22, Threads: 120
+Processor1: 393902 Intel 686 F6M106S6 2793MHz FPU 
+Processor2: 393902 Intel 686 F6M106S6 2793MHz FPU 
+### rep 1 config direct
+CLIENT 0 prio_req 60 prio_run 60 requests 10323 ok 10323 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 510 p99_us 1909 max_us 3406
+CLIENT 0 over_ms 50 over 0
+STRESS backend=direct clients=1 requests=10323 ok=10323 errors=0 PASS
+STRESS over_ms=50 over_deadline=0
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 1 config sockd
+CLIENT 0 prio_req 60 prio_run 60 requests 1 ok 1 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 14056129 p99_us 14056129 max_us 14056129
+CLIENT 0 over_ms 50 over 1
+STRESS backend=sockd clients=1 requests=1 ok=1 errors=0 PASS
+STRESS over_ms=50 over_deadline=1
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 1 config devpqc
+CLIENT 0 prio_req 60 prio_run 60 requests 10066 ok 10066 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 523 p99_us 1923 max_us 3276
+CLIENT 0 over_ms 50 over 0
+STRESS backend=devpqc clients=1 requests=10066 ok=10066 errors=0 PASS
+STRESS over_ms=50 over_deadline=0
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 1 config devpqc-F
+CLIENT 0 prio_req 60 prio_run 60 requests 1 ok 1 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 14056038 p99_us 14056038 max_us 14056038
+CLIENT 0 over_ms 50 over 1
+STRESS backend=devpqc clients=1 requests=1 ok=1 errors=0 PASS
+STRESS over_ms=50 over_deadline=1
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 2 config direct
+CLIENT 0 prio_req 60 prio_run 60 requests 10290 ok 10290 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 508 p99_us 1955 max_us 3857
+CLIENT 0 over_ms 50 over 0
+STRESS backend=direct clients=1 requests=10290 ok=10290 errors=0 PASS
+STRESS over_ms=50 over_deadline=0
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 2 config sockd
+CLIENT 0 prio_req 60 prio_run 60 requests 1 ok 1 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 14053808 p99_us 14053808 max_us 14053808
+CLIENT 0 over_ms 50 over 1
+STRESS backend=sockd clients=1 requests=1 ok=1 errors=0 PASS
+STRESS over_ms=50 over_deadline=1
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 2 config devpqc
+CLIENT 0 prio_req 60 prio_run 60 requests 10150 ok 10150 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 518 p99_us 1871 max_us 3533
+CLIENT 0 over_ms 50 over 0
+STRESS backend=devpqc clients=1 requests=10150 ok=10150 errors=0 PASS
+STRESS over_ms=50 over_deadline=0
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 2 config devpqc-F
+CLIENT 0 prio_req 60 prio_run 60 requests 1 ok 1 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 14055566 p99_us 14055566 max_us 14055566
+CLIENT 0 over_ms 50 over 1
+STRESS backend=devpqc clients=1 requests=1 ok=1 errors=0 PASS
+STRESS over_ms=50 over_deadline=1
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 3 config direct
+CLIENT 0 prio_req 60 prio_run 60 requests 10397 ok 10397 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 504 p99_us 1858 max_us 4699
+CLIENT 0 over_ms 50 over 0
+STRESS backend=direct clients=1 requests=10397 ok=10397 errors=0 PASS
+STRESS over_ms=50 over_deadline=0
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 3 config sockd
+CLIENT 0 prio_req 60 prio_run 60 requests 1 ok 1 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 14056912 p99_us 14056912 max_us 14056912
+CLIENT 0 over_ms 50 over 1
+STRESS backend=sockd clients=1 requests=1 ok=1 errors=0 PASS
+STRESS over_ms=50 over_deadline=1
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 3 config devpqc
+CLIENT 0 prio_req 60 prio_run 60 requests 10150 ok 10150 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 516 p99_us 1911 max_us 3121
+CLIENT 0 over_ms 50 over 0
+STRESS backend=devpqc clients=1 requests=10150 ok=10150 errors=0 PASS
+STRESS over_ms=50 over_deadline=0
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0
+### rep 3 config devpqc-F
+CLIENT 0 prio_req 60 prio_run 60 requests 1 ok 1 sign_err 0 verify_bad 0 tamper_accepted 0 p50_us 14056263 p99_us 14056263 max_us 14056263
+CLIENT 0 over_ms 50 over 1
+STRESS backend=devpqc clients=1 requests=1 ok=1 errors=0 PASS
+STRESS over_ms=50 over_deadline=1
+cpuload: threads=2 prio=40 busy_ms=10 idle_ms=0 duration_s=15
+# exit=0

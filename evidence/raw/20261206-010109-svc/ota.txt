@@ -1,0 +1,11 @@
+## good bundle
+ssh: connect to host 192.168.122.138 port 22: No route to host
+# exit=255
+## tampered bundle
+ssh: connect to host 192.168.122.138 port 22: No route to host
+# exit=255
+## installed file sha256 (hashed on the build host)
+ssh: connect to host 192.168.122.138 port 22: No route to host
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  -
+## install dir
+ssh: connect to host 192.168.122.138 port 22: No route to host

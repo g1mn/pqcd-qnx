@@ -8,9 +8,9 @@ include $(QNX_MK_ROOT)/qmacros.mk
 
 NAME := liboqs
 
-# Upstream source directory cloned alongside build-files
-LIBOQS_SRC_DIR ?= $(PRODUCT_ROOT)/../../$(NAME)
-QNX_PROJECT_ROOT := $(LIBOQS_SRC_DIR)
+# Upstream liboqs source, cloned next to build-files by default.
+# Set QNX_PROJECT_ROOT (environment or make command line) to use a checkout elsewhere.
+QNX_PROJECT_ROOT ?= $(PRODUCT_ROOT)/../../$(NAME)
 
 DEST_INSTALL_ROOT ?= $(INSTALL_ROOT_$(OS))
 INSTALL_ROOT := $(DEST_INSTALL_ROOT)
@@ -29,8 +29,8 @@ include $(QNX_MK_ROOT)/qtargets.mk
 SEARCH_ROOTS := $(QNX_TARGET);$(QNX_TARGET)/$(CPUVARDIR);$(DEST_INSTALL_ROOT)/$(CPUVARDIR)
 FIND_MODULE_DIRS := $(QNX_TARGET)/$(CPUVARDIR)/$(PREFIX)/lib/cmake;$(DEST_INSTALL_ROOT)/$(CPUVARDIR)/$(PREFIX)/lib/cmake
 
-PORT_C_FLAGS := $(FLAGS) -I$(QNX_TARGET)/$(PREFIX)/include -I$(DEST_INSTALL_ROOT)/$(PREFIX)/include -D_QNX_SOURCE # UNVERIFIED (needs SDP)
-PORT_LD_FLAGS := -Wl,--build-id=md5 # UNVERIFIED (needs SDP)
+PORT_C_FLAGS := $(FLAGS) -I$(QNX_TARGET)/$(PREFIX)/include -I$(DEST_INSTALL_ROOT)/$(PREFIX)/include -D_QNX_SOURCE
+PORT_LD_FLAGS := -Wl,--build-id=md5
 
 BUILD_SHARED_LIBS ?= OFF
 
