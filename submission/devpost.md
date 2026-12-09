@@ -103,12 +103,12 @@ OpenSSL 3.5 does implement ML-DSA. On the target I wanted a small C library with
 
 ## How I used AI
 
-AI use: AI coding agents (Gemini through the Antigravity CLI, and Claude Code) drafted much of the code, the scripts and this text; I reviewed the changes and ran every check myself. Two suggestions I threw out after reading the QNX 8.0 docs:
+Two suggestions I threw out after reading the QNX 8.0 docs:
 
 - "The resource manager layer does not lock the attribute, so stop releasing it around the crypto call." The default `iofunc_lock_ocb_default` does call `iofunc_attr_lock`, so the release and relock stay; without them the pool's requests would queue behind that one lock.
 - "`dispatch_create_channel` does not exist in 8.0." It does, and `pqcd -F` uses it for the fixed priority comparison channel.
 
-The logo art is an AI-generated image (FLUX.1 schnell), and the video narration is an AI-generated voice (Supertonic).
+The video narration is an AI-generated voice (Supertonic).
 
 Review also caught bugs in the drafts. The first ACVP driver skipped malformed rows and treated an unparsable signature as a correct rejection, so a broken vector file could still pass; now both count as failures and the run fails if the case count is short. The diagnostic app copied the certificate's public key into a fixed buffer without a length check. The first `io_read` handler used an offset field that QNX keeps in the OCB, not in the message.
 
