@@ -8,7 +8,7 @@
 # liboqs on QNX 8.0 with a /dev/pqc resource manager
 
 **Post-quantum signing for QNX, kept inside one process.** QNX Global Hackathon 2026, Open-Source Contribution & Ports.
-Video: https://youtu.be/uAPtmZNesZU. Submission text: `submission/devpost.md`.
+Video: https://youtu.be/3zYBy7Yi64I. Submission text: `submission/devpost.md`.
 
 On the QNX 8.0 target (QEMU x86_64, KVM) all three setups answered 3,000 of 3,000 requests within the 50 ms deadline
 with 0 waits (0x78). Linking liboqs into the app puts the ECU key in every app; `/dev/pqc` keeps it in one process

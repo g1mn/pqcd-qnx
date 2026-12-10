@@ -1,6 +1,6 @@
 # liboqs on QNX 8.0: post-quantum keys behind /dev/pqc
 
-Category: Open-Source Contribution & Ports. Upstream: https://github.com/open-quantum-safe/liboqs (tag 0.16.0). Code: https://github.com/g1mn/pqcd-qnx. Pull request: #351 (https://github.com/qnx-ports/build-files/pull/351). Video: https://youtu.be/uAPtmZNesZU.
+Category: Open-Source Contribution & Ports. Upstream: https://github.com/open-quantum-safe/liboqs (tag 0.16.0). Code: https://github.com/g1mn/pqcd-qnx. Pull request: #351 (https://github.com/qnx-ports/build-files/pull/351). Video: https://youtu.be/3zYBy7Yi64I.
 
 ## The short version
 
